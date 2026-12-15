@@ -298,7 +298,7 @@
       cache[c.id] = { html: x, at: Date.now() };
     }
     if (pending && pending.F !== F) return;
-    F.srcdoc = x.replace(/<head>/i, '<head><base href="' + new URL("apps/", location.href).href + '">');
+    F.srcdoc = x.replace(/<head>/i, '<head><base href="' + C.supabaseUrl + "/storage/v1/object/public/assets/" + c.id + "/" + '">');
   }
 
   window.BDGA = {
