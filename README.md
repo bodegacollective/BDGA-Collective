@@ -1,4 +1,4 @@
-# Bodega Collective · BDGA Studio
+# Bodega Collective
 
 Monorepo de **Bodega Collective**: la web (tienda, galería, eventos y colectivo) y todas las apps interactivas del colectivo. La web es la entrada a todo: cada app se abre desde **Interactive** en `index.html`.
 
@@ -6,7 +6,7 @@ Todo es HTML, CSS y JS sin build. **El código de las apps no está en este repo
 
 ## Abrirlo
 
-- **GitHub Pages:** Settings → Pages → Branch `main` / `root`. Queda en `https://bodegacollective.github.io/BDGA-Studio/`.
+- **GitHub Pages:** Settings → Pages → Branch `main` / `root`. Queda en `https://bodegacollective.github.io/Bodega-Collective/`.
 - **En local:** hay que servir la carpeta (el navegador no hace `fetch` desde `file://`):
 
   ```sh
@@ -52,7 +52,15 @@ select id from auth.users where email = 'correo@ejemplo.com';
 
 ### Actualizar una app
 
-En Supabase → **Storage → apps**, reemplaza el archivo (`studio.html`, etc.) por la versión nueva con el mismo nombre. Las rutas relativas de la app resuelven contra `apps/` de este sitio (miniaturas `apps/p/`, modelos `apps/models/`).
+El código de las apps vive solo en Supabase (bucket privado `apps`). Con `supabase/apps.sh`:
+
+```sh
+supabase/apps.sh pull /tmp/apps          # baja las 7 apps
+# … editar /tmp/apps/studio.html …
+supabase/apps.sh push /tmp/apps/studio.html
+```
+
+`push` guarda antes la versión anterior en el bucket privado `apps-backup` (`<app>/<fecha>.html`), así que siempre se puede volver atrás. Las rutas relativas de la app resuelven contra `apps/` de este sitio (miniaturas `apps/p/`, modelos `apps/models/`).
 
 ### Límites que conviene saber
 
