@@ -202,7 +202,7 @@
       if (ev === "PASSWORD_RECOVERY") { show("recovery"); return; }
       if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "USER_UPDATED") {
         await refresh();
-        if (ev === "SIGNED_OUT") { cache = {}; adminRows = null; if (!ov.hidden) show("signin"); }
+        if (ev === "SIGNED_OUT") { cache = {}; idbClear(); adminRows = null; if (!ov.hidden) show("signin"); }
         if (ev === "SIGNED_IN" && !ov.hidden && (view === "signin" || view === "signup")) {
           if (pending) hide(); else show("account");
         }
@@ -238,22 +238,64 @@
   }
 
   /* Abre una app en el iframe F de la web. c = {id, title}. */
+  /* Copia local de cada app (IndexedDB), para no descargarla en cada visita.
+     Antes de usarla siempre se pregunta a Supabase (object/info, que respeta los
+     permisos) qué versión hay: si la persona ya no tiene permiso, no se abre y se borra. */
+  var IDB = null;
+  function idb() {
+    if (!IDB) IDB = new Promise(function (ok) {
+      try {
+        var q = indexedDB.open("bdga-apps", 1);
+        q.onupgradeneeded = function () { q.result.createObjectStore("apps"); };
+        q.onsuccess = function () { ok(q.result); };
+        q.onerror = q.onblocked = function () { ok(null); };
+      } catch (e) { ok(null); }
+    });
+    return IDB;
+  }
+  async function idbDo(mode, fn) {
+    var db = await idb(); if (!db) return null;
+    return new Promise(function (ok) {
+      try {
+        var tx = db.transaction("apps", mode), r = fn(tx.objectStore("apps"));
+        tx.oncomplete = function () { ok(r && r.result); };
+        tx.onerror = tx.onabort = function () { ok(null); };
+      } catch (e) { ok(null); }
+    });
+  }
+  function idbGet(k) { return idbDo("readonly", function (s) { return s.get(k); }); }
+  function idbPut(k, v) { return idbDo("readwrite", function (s) { return s.put(v, k); }); }
+  function idbDel(k) { return idbDo("readwrite", function (s) { return s.delete(k); }); }
+  function idbClear() { return idbDo("readwrite", function (s) { return s.clear(); }); }
+
+  async function denied(c, F) {
+    delete cache[c.id]; idbDel(c.id);
+    await refresh();
+    var allowed = c.id === "sampler" || (access && (access.active || access.is_admin));
+    if (pending && pending.F === F) F.srcdoc = gate(session ? (allowed ? "error" : "member") : "login", c);
+  }
+
+  /* Abre una app en el iframe F de la web. c = {id, title}. */
   async function openApp(c, F) {
     pending = { c: c, F: F };
     if (!session) await refresh();
     if (!session) { F.srcdoc = gate("login", c); return; }
-    var x = cache[c.id];
-    if (!x) {
+    var path = c.id + ".html", mem = cache[c.id], x = null;
+    if (mem && Date.now() - mem.at < 300000) x = mem.html;
+    else {
       F.srcdoc = gate("loading", c);
-      var r = await sb.storage.from("apps").download(c.id + ".html");
-      if (r.error || !r.data) {
-        await refresh();
-        var allowed = c.id === "sampler" || (access && (access.active || access.is_admin));
-        F.srcdoc = gate(session ? (allowed ? "error" : "member") : "login", c);
-        return;
+      var inf = await sb.storage.from("apps").info(path);
+      if (inf.error || !inf.data) return denied(c, F);
+      var d = inf.data, ver = [d.etag || d.eTag || "", d.version || "", d.lastModified || d.last_modified || "", d.size || ""].join("|");
+      var st = await idbGet(c.id);
+      if (st && st.ver === ver && st.html) x = st.html;
+      else {
+        var r = await sb.storage.from("apps").download(path);
+        if (r.error || !r.data) return denied(c, F);
+        x = await r.data.text();
+        idbPut(c.id, { ver: ver, html: x });
       }
-      x = await r.data.text();
-      cache[c.id] = x;
+      cache[c.id] = { html: x, at: Date.now() };
     }
     if (pending && pending.F !== F) return;
     F.srcdoc = x.replace(/<head>/i, '<head><base href="' + new URL("apps/", location.href).href + '">');
