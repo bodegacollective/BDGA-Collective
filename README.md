@@ -1,4 +1,4 @@
-# Bodega Collective · BDGA Studio
+# Bodega Collective
 
 Monorepo de **Bodega Collective**: la web (tienda, galería, eventos y colectivo) y todas las apps interactivas del colectivo. La web es la entrada a todo: cada app se abre desde **Interactive** en `index.html`.
 
@@ -6,7 +6,7 @@ Todo es HTML, CSS y JS sin build. **El código de las apps no está en este repo
 
 ## Abrirlo
 
-- **GitHub Pages:** Settings → Pages → Branch `main` / `root`. Queda en `https://bodegacollective.github.io/BDGA-Studio/`.
+- **GitHub Pages:** Settings → Pages → Branch `main` / `root`. Queda en `https://bodegacollective.github.io/Bodega-Collective/`.
 - **En local:** hay que servir la carpeta (el navegador no hace `fetch` desde `file://`):
 
   ```sh

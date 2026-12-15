@@ -10,7 +10,7 @@
 # estaba se guarda en el bucket privado "apps-backup" como <app>/<fecha>.html.
 #
 # Necesita la llave de acceso de Supabase (Account → Access Tokens):
-#   - en una sesión de Claude con el entorno BDGA-Studio, el proxy la pone sola;
+#   - en una sesión de Claude con el entorno Bodega-Collective, el proxy la pone sola;
 #   - en otro lado: export SUPABASE_ACCESS_TOKEN=... antes de correrlo.
 # La llave secreta del proyecto se pide en cada uso y nunca se guarda ni se imprime.
 set -euo pipefail

@@ -11,7 +11,7 @@ Respuestas en español. Claude es quien mantiene y actualiza las apps.
 - Membresía: `supabase/migrations/`, `js/bdga-membership.js`, `js/bdga-config.js`.
 
 ## Actualizar una app
-1. La sesión debe correr en el entorno **BDGA-Studio** (permite `api.supabase.com` y el
+1. La sesión debe correr en el entorno **Bodega-Collective** (permite `api.supabase.com` y el
    proyecto, y el proxy inyecta la llave de acceso). Si `supabase/apps.sh list` da 401,
    la llave venció: pide una nueva con request_credential para `api.supabase.com`.
 2. `supabase/apps.sh pull <carpeta-temporal>` (fuera del repo, p. ej. el scratchpad).
