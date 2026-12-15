@@ -17,7 +17,7 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
   });
 
-  var session = null, access = null, cache = {}, pending = null, view = "signin", msg = null, busy = false, adminQ = "", adminRows = null, armed = null;
+  var session = null, access = null, cache = {}, pending = null, shown = null, opening = null, view = "signin", msg = null, busy = false, adminQ = "", adminRows = null, armed = null;
 
   /* ── Idioma ── */
   function es() { try { return String(window.lang || document.documentElement.lang || "en").slice(0, 2) === "es"; } catch (e) { return false; } }
@@ -272,25 +272,54 @@
     delete cache[c.id]; idbDel(c.id);
     await refresh();
     var allowed = c.id === "sampler" || (access && (access.active || access.is_admin));
-    if (pending && pending.F === F) F.srcdoc = gate(session ? (allowed ? "error" : "member") : "login", c);
+    if (pending && pending.F === F) put(F, c, session ? (allowed ? "error" : "member") : "login");
   }
 
-  /* Abre una app en el iframe F de la web. c = {id, title}. */
-  async function openApp(c, F) {
+  function uid() { return session && session.user ? session.user.id : null; }
+  /* Pone en el marco una pantalla (gate) o la app, y recuerda qué quedó. */
+  function put(F, c, kind, html) {
+    F.srcdoc = html != null ? html : gate(kind, c);
+    shown = { F: F, id: c.id, uid: uid(), kind: kind };
+  }
+  /* Pide algo a Supabase; si falla, renueva la sesión y lo intenta una vez más
+     (p. ej. cuando la llave de sesión venció con la pestaña en segundo plano). */
+  async function twice(fn) {
+    var r = await fn();
+    if (r.error || !r.data) {
+      try { await sb.auth.refreshSession(); } catch (e) {}
+      r = await fn();
+    }
+    return r;
+  }
+
+  /* Abre una app en el iframe F de la web. c = {id, title}.
+     Si la app ya está abierta en ese marco para la misma cuenta, no la recarga:
+     Supabase avisa "SIGNED_IN" cada vez que la pestaña vuelve a estar visible,
+     y recargar borraría lo que la persona estaba haciendo. force = recargar igual. */
+  function openApp(c, F, force) {
+    pending = { c: c, F: F };
+    if (!force && shown && shown.F === F && shown.id === c.id && shown.kind === "app" && shown.uid && shown.uid === uid()) return Promise.resolve();
+    if (opening && opening.F === F && opening.id === c.id) return opening.p;
+    var p = load(c, F).finally(function () { if (opening && opening.p === p) opening = null; });
+    opening = { F: F, id: c.id, p: p };
+    return p;
+  }
+
+  async function load(c, F) {
     pending = { c: c, F: F };
     if (!session) await refresh();
-    if (!session) { F.srcdoc = gate("login", c); return; }
+    if (!session) { put(F, c, "login"); return; }
     var path = c.id + ".html", mem = cache[c.id], x = null;
     if (mem && Date.now() - mem.at < 300000) x = mem.html;
     else {
-      F.srcdoc = gate("loading", c);
-      var inf = await sb.storage.from("apps").info(path);
+      if (!(shown && shown.F === F && shown.id === c.id && shown.kind === "app")) put(F, c, "loading");
+      var inf = await twice(function () { return sb.storage.from("apps").info(path); });
       if (inf.error || !inf.data) return denied(c, F);
       var d = inf.data, ver = [d.etag || d.eTag || "", d.version || "", d.lastModified || d.last_modified || "", d.size || ""].join("|");
       var st = await idbGet(c.id);
       if (st && st.ver === ver && st.html) x = st.html;
       else {
-        var r = await sb.storage.from("apps").download(path);
+        var r = await twice(function () { return sb.storage.from("apps").download(path); });
         if (r.error || !r.data) return denied(c, F);
         x = await r.data.text();
         idbPut(c.id, { ver: ver, html: x });
@@ -298,14 +327,14 @@
       cache[c.id] = { html: x, at: Date.now() };
     }
     if (pending && pending.F !== F) return;
-    F.srcdoc = x.replace(/<head>/i, '<head><base href="' + C.supabaseUrl + "/storage/v1/object/public/assets/" + c.id + "/" + '">');
+    put(F, c, "app", x.replace(/<head>/i, '<head><base href="' + C.supabaseUrl + "/storage/v1/object/public/assets/" + c.id + "/" + '">'));
   }
 
   window.BDGA = {
     client: sb,
     openApp: openApp,
     account: function (v) { show(v === "account" && !session ? "signin" : v || (session ? "account" : "signin")); },
-    retry: function () { if (pending && pending.F && pending.F.isConnected) { delete cache[pending.c.id]; openApp(pending.c, pending.F); } }
+    retry: function () { if (pending && pending.F && pending.F.isConnected) { delete cache[pending.c.id]; openApp(pending.c, pending.F, true); } }
   };
 
   (window.BDGA_Q || []).forEach(function (q) { if (q[1] && q[1].isConnected) openApp(q[0], q[1]); });
