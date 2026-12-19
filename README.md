@@ -4,7 +4,7 @@ La web de **Bodega Collective** (tienda, galería, eventos y colectivo) y su sis
 
 Todo es HTML, CSS y JS sin build. **El código de las apps no está aquí**: cada app tiene su propio repo privado y se publica en un almacenamiento privado de Supabase, que solo la entrega a quien tiene permiso.
 
-- Sitio: `https://bodega-collective.pages.dev` (Cloudflare Pages, publica `main`; cada pull request tiene su link de vista previa).
+- Sitio: `https://bodegacollective.net` (dominio comprado en Cloudflare; Cloudflare Pages, proyecto `bodega-collective`, publica `main`; cada pull request tiene su link de vista previa).
   Cloudflare corre `sh build.sh`, que arma `dist/` solo con lo público (sin README, CLAUDE.md, docs ni migraciones);
   cabeceras en `_headers`. Los links viejos (GitHub Pages y Netlify) mandan al sitio nuevo.
 - En local: `python3 -m http.server 8000` y abrir `http://localhost:8000`.
