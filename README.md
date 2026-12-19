@@ -4,8 +4,9 @@ La web de **Bodega Collective** (tienda, galería, eventos y colectivo) y su sis
 
 Todo es HTML, CSS y JS sin build. **El código de las apps no está aquí**: cada app tiene su propio repo privado y se publica en un almacenamiento privado de Supabase, que solo la entrega a quien tiene permiso.
 
-- Sitio: `https://bdga-collective.netlify.app` (Netlify, publica `main`; cada pull request tiene su link de vista previa).
-  Configuración en `netlify.toml`. El link viejo de GitHub Pages queda solo mientras se apaga.
+- Sitio: `https://bodega-collective.pages.dev` (Cloudflare Pages, publica `main`; cada pull request tiene su link de vista previa).
+  Cloudflare corre `sh build.sh`, que arma `dist/` solo con lo público (sin README, CLAUDE.md, docs ni migraciones);
+  cabeceras en `_headers`. Los links viejos (GitHub Pages y Netlify) mandan al sitio nuevo.
 - En local: `python3 -m http.server 8000` y abrir `http://localhost:8000`.
 
 ## Apps
@@ -25,7 +26,7 @@ Cada repo de app tiene `app.html`, sus archivos públicos en `assets/` (modelos 
 ## Cómo encaja todo
 
 ```
-Esta web (repo público, Netlify)
+Esta web (repo público, Cloudflare Pages)
   └─ Interactive → la app pide su código a Supabase con la sesión de la persona
         Supabase (proyecto yvhwadoirepjjolabmfb)
           apps/<app>.html          privado: solo con permiso (regla can_open_app)
