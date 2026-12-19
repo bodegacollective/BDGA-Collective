@@ -117,7 +117,9 @@
             : "<b>" + T("No membership", "Sin membresía") + "</b><br><small>" + T("Free account: BDGA Sampler", "Cuenta gratis: BDGA Sampler") + "</small>") + "</div></div>";
       if (!on) h += "<p>" + T("The Bodega membership opens every app for <b>" + esc(PRICE) + " a month</b>. Online payment is coming soon; for now the Bodega team activates it.",
                                 "La membresía Bodega abre todas las apps por <b>" + esc(PRICE) + " al mes</b>. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.") + "</p>";
-      if (access && access.is_admin) h += '<button class="bm-b" data-a="admin">' + T("Membership panel", "Panel de membresías") + "</button>";
+      h += '<button class="bm-b o" data-a="go" data-h="account">' + T("My orders", "Mis pedidos") + "</button>";
+      if (access && access.is_admin) h += '<button class="bm-b" data-a="go" data-h="inventory">' + T("Manage the shop", "Administrar la tienda") + "</button>" +
+        '<button class="bm-b" data-a="admin">' + T("Membership panel", "Panel de membresías") + "</button>";
       h += '<button class="bm-b o" data-a="signout">' + T("Sign out", "Cerrar sesión") + "</button>" + msgHtml();
     } else if (view === "admin") {
       h += "<h2>" + T("Memberships", "Membresías") + "</h2><p>" + T("Find a person by email and add a month, or remove their membership.", "Busca a alguien por correo y súmale un mes, o quítale la membresía.") + "</p>" +
@@ -149,6 +151,7 @@
     if (a === "close") return hide();
     if (a === "signin" || a === "signup" || a === "forgot" || a === "account") return show(a);
     if (a === "admin") { view = "admin"; msg = null; return loadAdmin(); }
+    if (a === "go") { hide(); location.hash = b.dataset.h; return; }
     if (a === "signout") { await sb.auth.signOut(); return; }
     if (a === "grant") {
       b.disabled = true;
@@ -191,7 +194,7 @@
   /* El botón de cuenta del encabezado abre este panel (fuera de claude.ai). */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#acct");
-    if (!b || window.claude) return;
+    if (!b || (window.claude && !window.claude.__bdga)) return; // en claude.ai, la cuenta del artifact
     e.preventDefault(); e.stopImmediatePropagation();
     show(session ? "account" : "signin");
   }, true);

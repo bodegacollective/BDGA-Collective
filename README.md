@@ -53,6 +53,18 @@ La web abre cada app en un iframe con `<base href=".../object/public/assets/<app
   select id from auth.users where email = 'correo@ejemplo.com';
   ```
 
+## Tienda
+
+- **Dónde vive:** productos, eventos y pedidos en la tabla `shop_docs` de Supabase (migración `0004_tienda.sql`);
+  fotos en el bucket público `shop`. `js/bdga-shop.js` conecta la tienda de `index.html` con Supabase
+  (antes usaba la base de datos del artifact de Claude).
+- **Quién la maneja:** las cuentas admin (tabla `admins`). En la web: botón de cuenta → *Administrar la tienda*.
+  Desde ahí se crean y editan productos y eventos (fotos incluidas), se cambia el stock y el orden,
+  y se ven los pedidos y su estado.
+- **Pedidos:** el cliente necesita una cuenta. Cada cliente ve solo sus pedidos; los admins ven todos.
+  El pago todavía no es en línea (se acuerda con el cliente).
+- **Fotos:** se achican en el navegador antes de subir (máx. 1600 px, WebP).
+
 ## Archivos
 
 ```
