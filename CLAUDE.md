@@ -26,5 +26,6 @@ Respuestas en español. Claude mantiene la web y las apps.
 - No imprimir ni guardar la llave secreta del proyecto.
 - Cambios de base de datos: nueva migración numerada en `supabase/migrations/` y aplicarla con la
   Management API (`POST /v1/projects/<ref>/database/query`).
+- Pagos con Wompi: `0005_wompi.sql` + Edge Function `wompi-webhook`. Llaves y precios desde la web (cuenta → Pagos), nunca por chat.
 - Agregar una app nueva: tile en `COLL` de `index.html` (id, title, sub, cover), portada en `img/`,
   repo propio y, si no es gratis, nada más: `can_open_app` ya exige membresía.

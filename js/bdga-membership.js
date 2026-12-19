@@ -25,6 +25,31 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmtDate(d) { try { return new Date(d).toLocaleDateString(es() ? "es-CO" : "en-US", { year: "numeric", month: "long", day: "numeric" }); } catch (e) { return String(d); } }
   var PRICE = C.price || "30.000 COP";
+  /* Pagos con Wompi: precio y estado vienen de la base (pay_public_info). */
+  var pay = null, payCfg = null, payRef = null, payTries = 0;
+  var WEBHOOK = C.supabaseUrl + "/functions/v1/wompi-webhook";
+  function cop(n) { return Number(n || 0).toLocaleString("es-CO") + " COP"; }
+  async function loadPay() {
+    var r = await sb.rpc("pay_public_info");
+    if (!r.error && r.data) { pay = r.data; PRICE = cop(pay.membership_price); }
+    return pay;
+  }
+  function payOn() { return !!(pay && pay.enabled); }
+  /* Lleva al checkout de Wompi con lo que devolvió la base (monto y firma). */
+  function goWompi(d) {
+    var back = location.origin + location.pathname + "?pago=" + encodeURIComponent(d.reference);
+    var q = [["public-key", d.public_key], ["currency", d.currency], ["amount-in-cents", d.amount_cents], ["reference", d.reference],
+             ["signature:integrity", d.signature], ["redirect-url", back]];
+    var em = session && session.user && session.user.email; if (em) q.push(["customer-data:email", em]);
+    location.href = "https://checkout.wompi.co/p/?" + q.map(function (x) { return encodeURIComponent(x[0]) + "=" + encodeURIComponent(x[1]); }).join("&");
+  }
+  async function payStart(fn, args) {
+    if (!session) await refresh();
+    if (!session) { show("signin"); throw new Error("sign_in_required"); }
+    var r = await sb.rpc(fn, args || {});
+    if (r.error) throw r.error;
+    goWompi(r.data);
+  }
 
   /* ── Estilos ── */
   var css = document.createElement("style");
@@ -63,6 +88,7 @@
     var r = await sb.auth.getSession();
     session = r.data.session;
     access = null;
+    try { await loadPay(); } catch (e) {}
     if (session) {
       var a = await sb.rpc("my_access");
       if (!a.error) access = a.data;
@@ -79,6 +105,15 @@
     if (/rate limit|too many/i.test(m)) return T("Too many emails sent. Try again in an hour.", "Se enviaron demasiados correos. Intenta de nuevo en una hora.");
     if (/password/i.test(m) && /least|short|characters/i.test(m)) return T("Use at least 8 characters.", "Usa al menos 8 caracteres.");
     if (/fetch|network/i.test(m)) return T("No connection. Try again.", "Sin conexión. Inténtalo de nuevo.");
+    if (/bad_public_key/.test(m)) return T("The public key must start with pub_test_ or pub_prod_.", "La llave pública debe empezar por pub_test_ o pub_prod_.");
+    if (/bad_integrity_secret/.test(m)) return T("The integrity secret must start with test_integrity_ or prod_integrity_.", "El secreto de integridad debe empezar por test_integrity_ o prod_integrity_.");
+    if (/bad_events_secret/.test(m)) return T("The events secret must start with test_events_ or prod_events_.", "El secreto de eventos debe empezar por test_events_ o prod_events_.");
+    if (/keys_mixed_environments/.test(m)) return T("All three keys must be from the same mode (test or production). Paste the three again.", "Las tres llaves deben ser del mismo modo (pruebas o producción). Pega las tres de nuevo.");
+    if (/payments_not_configured/.test(m)) return T("Online payment isn’t available yet.", "El pago en línea todavía no está disponible.");
+    if (/order_already_paid/.test(m)) return T("This order is already paid.", "Este pedido ya está pagado.");
+    if (/order_cancelled/.test(m)) return T("This order was cancelled.", "Este pedido fue cancelado.");
+    if (/product_unavailable/.test(m)) return T("A product in your order is no longer available.", "Un producto de tu pedido ya no está disponible.");
+    if (/check constraint|membership_price/.test(m)) return T("Check the numbers: the price must be at least 1.500 COP.", "Revisa los números: el precio debe ser de al menos 1.500 COP.");
     return m || T("Something went wrong.", "Algo salió mal.");
   }
 
@@ -86,12 +121,18 @@
   function show(v, m) { view = v || view; msg = m || null; ov.hidden = false; render(); var f = P.querySelector("input,button.bm-b"); if (f) try { f.focus(); } catch (e) {} }
   function hide() { ov.hidden = true; msg = null; armed = null; }
 
+  /* Vuelve a pintar el panel sin perder lo que la persona escribió en los campos. */
+  function render0() {
+    var keep = {}; P.querySelectorAll("input[id]").forEach(function (i) { keep[i.id] = i.value; });
+    render();
+    for (var k in keep) { var i = P.querySelector("#" + k); if (i && !i.readOnly) i.value = keep[k]; }
+  }
   function msgHtml() { return msg ? '<div class="bm-m ' + (msg.k || "") + '" role="status">' + esc(msg.t) + "</div>" : ""; }
   function appName() { return pending && pending.c ? pending.c.title : ""; }
 
   function render() {
     var h = '<button class="bm-x" data-a="close" aria-label="' + T("Close", "Cerrar") + '">×</button>';
-    P.classList.toggle("wide", view === "admin");
+    P.classList.toggle("wide", view === "admin" || view === "paycfg");
     if (view === "signin" || view === "signup") {
       var up = view === "signup";
       h += "<h2>" + (up ? T("Create account", "Crear cuenta") : T("Sign in", "Iniciar sesión")) + "</h2>";
@@ -115,12 +156,48 @@
         '<div class="bm-st"><span class="bm-dot' + (on ? " on" : "") + '"></span><div>' +
         (on ? "<b>" + T("Membership active", "Membresía activa") + "</b><br><small>" + T("Until ", "Hasta el ") + esc(fmtDate(access.period_end)) + "</small>"
             : "<b>" + T("No membership", "Sin membresía") + "</b><br><small>" + T("Free account: BDGA Sampler", "Cuenta gratis: BDGA Sampler") + "</small>") + "</div></div>";
-      if (!on) h += "<p>" + T("The Bodega membership opens every app for <b>" + esc(PRICE) + " a month</b>. Online payment is coming soon; for now the Bodega team activates it.",
+      if (payOn()) {
+        if (!on) h += "<p>" + T("The Bodega membership opens every app for <b>" + esc(PRICE) + " a month</b>. Pay with card, Nequi, PSE and more.",
+                                  "La membresía Bodega abre todas las apps por <b>" + esc(PRICE) + " al mes</b>. Paga con tarjeta, Nequi, PSE y más.") + "</p>";
+        h += '<button class="bm-b" data-a="paymem"' + (busy ? " disabled" : "") + ">" + (on ? T("Add a month", "Sumar un mes") : T("Pay membership", "Pagar membresía")) + " · " + esc(PRICE) + "</button>";
+        if (pay.test) h += '<p><small>' + T("Test mode: no real money is charged.", "Modo de pruebas: no se cobra dinero de verdad.") + "</small></p>";
+      } else if (!on) h += "<p>" + T("The Bodega membership opens every app for <b>" + esc(PRICE) + " a month</b>. Online payment is coming soon; for now the Bodega team activates it.",
                                 "La membresía Bodega abre todas las apps por <b>" + esc(PRICE) + " al mes</b>. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.") + "</p>";
       h += '<button class="bm-b o" data-a="go" data-h="account">' + T("My orders", "Mis pedidos") + "</button>";
       if (access && access.is_admin) h += '<button class="bm-b" data-a="go" data-h="inventory">' + T("Manage the shop", "Administrar la tienda") + "</button>" +
-        '<button class="bm-b" data-a="admin">' + T("Membership panel", "Panel de membresías") + "</button>";
+        '<button class="bm-b" data-a="admin">' + T("Membership panel", "Panel de membresías") + "</button>" +
+        '<button class="bm-b" data-a="paycfg">' + T("Payments (Wompi)", "Pagos (Wompi)") + "</button>";
       h += '<button class="bm-b o" data-a="signout">' + T("Sign out", "Cerrar sesión") + "</button>" + msgHtml();
+    } else if (view === "paying") {
+      var st = payRef && payRef.status, kd = payRef && payRef.kind;
+      if (!st || st === "PENDING") h += "<h2>" + T("Checking your payment", "Verificando tu pago") + "</h2><p>" + (payTries > 45
+          ? T("Wompi hasn’t confirmed it yet. If you paid with PSE or Nequi it can take a few minutes: you’ll see it in your account.", "Wompi todavía no lo confirma. Con PSE o Nequi puede tardar unos minutos: lo verás en tu cuenta.")
+          : T("One moment, Wompi is confirming it…", "Un momento, Wompi lo está confirmando…")) + "</p>";
+      else if (st === "APPROVED") h += "<h2>" + T("Payment approved", "Pago aprobado") + "</h2><p>" + (kd === "membership"
+          ? T("Your membership is active until ", "Tu membresía está activa hasta el ") + esc(fmtDate(access && access.period_end)) + "."
+          : T("Your order is paid. We’ll contact you about delivery.", "Tu pedido quedó pagado. Te contactamos para la entrega.")) + "</p>";
+      else h += "<h2>" + T("Payment not completed", "El pago no se completó") + "</h2><p>" + (kd === "order"
+          ? T("Wompi didn’t approve it, so the order was cancelled and nothing was charged. You can order again.", "Wompi no lo aprobó, así que el pedido se canceló y no se cobró nada. Puedes pedir de nuevo.")
+          : T("Wompi didn’t approve it and nothing was charged. You can try again.", "Wompi no lo aprobó y no se cobró nada. Puedes intentarlo de nuevo.")) + "</p>";
+      h += (kd === "order" ? '<button class="bm-b" data-a="go" data-h="account">' + T("My orders", "Mis pedidos") + "</button>" : '<button class="bm-b" data-a="account">' + T("My account", "Mi cuenta") + "</button>") + msgHtml();
+    } else if (view === "paycfg") {
+      var c = payCfg;
+      h += "<h2>" + T("Payments (Wompi)", "Pagos (Wompi)") + "</h2>";
+      if (!c) h += "<p>" + T("Loading…", "Cargando…") + "</p>" + msgHtml();
+      else {
+        var ok = c.public_key && c.has_integrity && c.has_events, test = /^pub_test_/.test(c.public_key || "");
+        h += '<div class="bm-st"><span class="bm-dot' + (ok ? " on" : "") + '"></span><div><b>' + (ok ? (test ? T("Connected · test mode", "Conectado · modo de pruebas") : T("Connected · charging real money", "Conectado · cobrando de verdad")) : T("Not connected yet", "Todavía sin conectar")) + "</b><br><small>" +
+          T("Wompi → Developers. Keys stay in the database; nobody can read the secrets back.", "Wompi → Desarrolladores. Las llaves quedan en la base; nadie puede volver a leer los secretos.") + "</small></div></div>" +
+          '<form data-f="paycfg"><label for="bm-pk">' + T("Public key", "Llave pública") + ' (pub_test_… / pub_prod_…)</label><input id="bm-pk" autocomplete="off" spellcheck="false" value="' + esc(c.public_key || "") + '">' +
+          '<label for="bm-is">' + T("Integrity secret", "Secreto de integridad") + '</label><input id="bm-is" type="password" autocomplete="off" placeholder="' + (c.has_integrity ? T("Saved ✓ (leave empty to keep)", "Guardado ✓ (déjalo vacío para no cambiarlo)") : "test_integrity_…") + '">' +
+          '<label for="bm-es">' + T("Events secret", "Secreto de eventos") + '</label><input id="bm-es" type="password" autocomplete="off" placeholder="' + (c.has_events ? T("Saved ✓ (leave empty to keep)", "Guardado ✓ (déjalo vacío para no cambiarlo)") : "test_events_…") + '">' +
+          '<label for="bm-mp">' + T("Membership price (COP per month)", "Precio de la membresía (COP al mes)") + '</label><input id="bm-mp" type="number" min="1500" step="100" value="' + esc(c.membership_price) + '">' +
+          '<label for="bm-sh">' + T("Shop shipping (COP)", "Envío de la tienda (COP)") + '</label><input id="bm-sh" type="number" min="0" step="100" value="' + esc(c.shipping) + '">' +
+          '<label for="bm-ff">' + T("Free shipping from (COP)", "Envío gratis desde (COP)") + '</label><input id="bm-ff" type="number" min="0" step="1000" value="' + esc(c.free_shipping_from) + '">' +
+          '<button class="bm-b" type="submit"' + (busy ? " disabled" : "") + ">" + T("Save", "Guardar") + "</button></form>" + msgHtml() +
+          '<label for="bm-wh">' + T("Events URL (paste it in Wompi → Developers → Events URL)", "URL de eventos (pégala en Wompi → Desarrolladores → URL de eventos)") + '</label><input id="bm-wh" readonly value="' + esc(WEBHOOK) + '" onclick="this.select()">';
+      }
+      h += '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
     } else if (view === "admin") {
       h += "<h2>" + T("Memberships", "Membresías") + "</h2><p>" + T("Find a person by email and add a month, or remove their membership.", "Busca a alguien por correo y súmale un mes, o quítale la membresía.") + "</p>" +
         '<form data-f="adminq"><label for="bm-q">' + T("Search by email", "Buscar por correo") + '</label><input id="bm-q" type="search" value="' + esc(adminQ) + '"></form>' + msgHtml() +
@@ -151,6 +228,12 @@
     if (a === "close") return hide();
     if (a === "signin" || a === "signup" || a === "forgot" || a === "account") return show(a);
     if (a === "admin") { view = "admin"; msg = null; return loadAdmin(); }
+    if (a === "paycfg") { view = "paycfg"; msg = null; payCfg = null; render(); var g0 = await sb.rpc("admin_pay_settings_get"); if (g0.error) msg = { k: "e", t: errText(g0.error) }; else payCfg = g0.data; return render(); }
+    if (a === "paymem") {
+      busy = true; msg = null; render();
+      try { await payStart("pay_membership_start"); } catch (x) { busy = false; msg = { k: "e", t: errText(x) }; render(); }
+      return;
+    }
     if (a === "go") { hide(); location.hash = b.dataset.h; return; }
     if (a === "signout") { await sb.auth.signOut(); return; }
     if (a === "grant") {
@@ -172,6 +255,15 @@
     e.preventDefault();
     var f = e.target.dataset.f, em = P.querySelector("#bm-em"), pw = P.querySelector("#bm-pw");
     if (f === "adminq") { adminQ = P.querySelector("#bm-q").value.trim(); return loadAdmin(); }
+    if (f === "paycfg") {
+      var v = function (i) { return P.querySelector(i).value.trim(); }, n = function (i) { var x = v(i); return x === "" ? null : Math.round(Number(x)); };
+      busy = true; msg = null; render0();
+      var sv = await sb.rpc("admin_pay_settings_set", { public_key: v("#bm-pk") || null, integrity_secret: v("#bm-is") || null, events_secret: v("#bm-es") || null,
+        membership_price: n("#bm-mp"), shipping: n("#bm-sh"), free_shipping_from: n("#bm-ff") });
+      busy = false;
+      if (sv.error) { msg = { k: "e", t: errText(sv.error) }; return render0(); }
+      payCfg = sv.data; await loadPay(); msg = { k: "k", t: T("Saved.", "Guardado.") }; return render();
+    }
     busy = true; msg = null; render();
     var emv = em ? em.value.trim() : "", pwv = pw ? pw.value : "";
     var back = location.origin + location.pathname;
@@ -225,9 +317,10 @@
       btns = '<button onclick="parent.BDGA.account(\'signup\')">' + T("Create account", "Crear cuenta") + '</button><button class="o" onclick="parent.BDGA.account(\'signin\')">' + T("Sign in", "Iniciar sesión") + "</button>";
     } else if (kind === "member") {
       t = title;
-      p = T("This app is part of the Bodega membership: every app for " + esc(PRICE) + " a month. Online payment is coming soon; for now the Bodega team activates it.",
+      p = payOn() ? T("This app is part of the Bodega membership: every app for " + esc(PRICE) + " a month.", "Esta app es parte de la membresía Bodega: todas las apps por " + esc(PRICE) + " al mes.")
+        : T("This app is part of the Bodega membership: every app for " + esc(PRICE) + " a month. Online payment is coming soon; for now the Bodega team activates it.",
             "Esta app es parte de la membresía Bodega: todas las apps por " + esc(PRICE) + " al mes. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.");
-      btns = '<button onclick="parent.BDGA.account(\'account\')">' + T("My account", "Mi cuenta") + "</button>";
+      btns = '<button onclick="parent.BDGA.account(\'account\')">' + (payOn() ? T("Become a member", "Hazte miembro") : T("My account", "Mi cuenta")) + "</button>";
     } else {
       t = title; p = T("We couldn’t open the app. Check your connection and try again.", "No pudimos abrir la app. Revisa tu conexión e inténtalo de nuevo.");
       btns = '<button onclick="parent.BDGA.retry()">' + T("Try again", "Reintentar") + "</button>";
@@ -337,6 +430,9 @@
     client: sb,
     openApp: openApp,
     account: function (v) { show(v === "account" && !session ? "signin" : v || (session ? "account" : "signin")); },
+    payInfo: function () { return payOn() ? pay : null; },
+    payReady: function () { return pay ? Promise.resolve(pay) : loadPay(); },
+    payOrder: function (oid) { return payStart("pay_order_start", { oid: oid }); },
     retry: function () { if (pending && pending.F && pending.F.isConnected) { delete cache[pending.c.id]; openApp(pending.c, pending.F, true); } }
   };
 
@@ -344,6 +440,23 @@
   window.BDGA_Q = [];
 
   refresh().then(function () {
-    if (/[?&]code=/.test(location.search)) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    var pm = /[?&]pago=([A-Za-z0-9-]+)/.exec(location.search);
+    if (/[?&](code|pago)=/.test(location.search)) try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    if (pm && session) checkPay(pm[1]);
   });
+
+  /* Al volver de Wompi (?pago=<referencia>): espera el aviso y muestra el resultado. */
+  async function checkPay(ref) {
+    payRef = { reference: ref }; payTries = 0; show("paying");
+    while (payTries++ < 90) {
+      var r = await sb.from("payments").select("status,kind").eq("reference", ref).maybeSingle();
+      if (!r.error && r.data) {
+        payRef = { reference: ref, status: r.data.status, kind: r.data.kind };
+        if (r.data.status !== "PENDING") { await refresh(); break; }
+      }
+      if (view === "paying" && !ov.hidden) render(); else return;
+      await new Promise(function (ok) { setTimeout(ok, payTries < 20 ? 2000 : 5000); });
+    }
+    if (view === "paying" && !ov.hidden) render();
+  }
 })();
