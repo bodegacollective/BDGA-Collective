@@ -4,8 +4,10 @@ Respuestas en español. Claude mantiene la web y las apps.
 
 ## Dónde está cada cosa
 - Este repo (`bodegacollective/BDGA-Collective`, **público**): la web (`index.html`) y la membresía
-  (`js/bdga-membership.js`, `js/bdga-config.js`, `supabase/migrations/`). Sitio en Netlify (`bdga-collective.netlify.app`) desde `main`;
-  cada PR tiene vista previa. Netlify se maneja por su API (`api.netlify.com`, la llave la pone el proxy).
+  (`js/bdga-membership.js`, `js/bdga-config.js`, `supabase/migrations/`). Sitio en Cloudflare Pages
+  (`bodega-collective.pages.dev`, proyecto `bodega-collective`) desde `main`, con `sh build.sh` → `dist/`;
+  cada PR tiene vista previa. Se maneja por la API de Cloudflare (`api.cloudflare.com`, la llave la pone el proxy).
+  Netlify quedó congelado solo para redirigir el link viejo.
 - Antes de hacer push en este repo, revisar `git remote get-url origin`: debe ser `BDGA-Collective`.
   Al reanudar la sesión a veces vuelve a `BDGA-Studio`, que ahora es el repo privado de la app Studio.
 - **Cada app tiene su repo privado** (`bdga-sampler`, `bdga-tee-studio`, `bdga-studio`, `bdga-master-bus`,
