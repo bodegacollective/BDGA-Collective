@@ -97,3 +97,11 @@ docs/                      Contexto de la web
 
 - Props 3D del Studio: [Poly Haven](https://polyhaven.com) (CC0).
 - Prendas 3D de Tee Studio: modelos de Sketchfab con licencia CC BY 4.0; créditos dentro de la app.
+
+## Pagos (Wompi)
+- Tienda y membresía se cobran con Wompi (tarjeta, Nequi, PSE…). Migración `supabase/migrations/0005_wompi.sql`
+  y función `supabase/functions/wompi-webhook` (publicada sin verificación de JWT).
+- Las llaves, el precio de la membresía y el envío se ponen en la web: cuenta → **Pagos (Wompi)** (solo admins).
+  Los secretos quedan en la tabla privada `pay_settings` y no se pueden volver a leer.
+- En Wompi → Desarrolladores, la **URL de eventos** es `https://yvhwadoirepjjolabmfb.supabase.co/functions/v1/wompi-webhook`.
+- Pago aprobado: membresía +1 mes, o pedido en estado "paid". Rechazado: pedido "cancelled" (libera el inventario).
