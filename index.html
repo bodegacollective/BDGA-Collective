@@ -51,15 +51,6 @@ main{width:100%;padding:clamp(12px,2vw,28px)}
 .add{flex:none;background:#000;color:#fff;border:2px solid #000;padding:7px 14px;font-weight:600}
 .add:hover{background:#fff;color:#000;border-color:#000}
 .tag{position:absolute;top:10px;left:10px;background:#000;color:#fff;border:1px solid #000;font-size:12px;padding:3px 9px}
-/* artes */
-.a1{background:radial-gradient(circle at 50% 50%,var(--c2) 0 9%,#000 9% 11%,var(--c2) 11% 30%,#000 30% 31%,var(--c1) 31% 60%,#000 60% 61%,var(--c1) 61%)}
-.a2{background:repeating-linear-gradient(135deg,var(--c1) 0 22px,var(--c2) 22px 44px)}
-.a3{background:linear-gradient(var(--c1) 0 55%,var(--c2) 55%);}
-.a3::after{content:"";position:absolute;left:50%;top:22%;width:34%;aspect-ratio:1;border-radius:50%;background:var(--c3);transform:translateX(-50%)}
-.a4{background:conic-gradient(from 20deg,var(--c1) 0 25%,var(--c2) 25% 50%,var(--c1) 50% 75%,var(--c2) 75%)}
-.a5{background:repeating-linear-gradient(0deg,var(--c1) 0 8px,#0000 8px 16px),var(--c2)}
-.a6{background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%);}
-.a6::after{content:"";position:absolute;inset:22% 22% 34%;border:6px solid #fff;mix-blend-mode:difference}
 [hidden]{display:none!important}
 .tile.link{cursor:pointer}
 .tile.link:hover{outline:1px solid var(--ink)}
@@ -68,10 +59,7 @@ main{width:100%;padding:clamp(12px,2vw,28px)}
 .dhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:clamp(10px,1.4vw,20px)}
 .dhead div{flex:1;min-width:200px}
 .dhead h2{font-size:clamp(20px,3vw,34px);line-height:1;font-weight:800}
-.views{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:22vw;grid-auto-flow:dense;gap:clamp(10px,1.4vw,20px)}
 .v{border:1px solid var(--line);display:flex;align-items:flex-end;padding:12px;font-size:13px}
-.big{grid-column:span 2;grid-row:span 2}.wide{grid-column:span 2}.tall{grid-row:span 2}
-@media (max-width:700px){.views{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}}
 #cartpage{width:100%;padding:clamp(12px,2vw,28px)}
 .cartwrap{display:grid;grid-template-columns:1fr 340px;gap:clamp(20px,4vw,56px);align-items:start}
 .line{display:grid;grid-template-columns:96px 1fr auto;gap:16px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -94,12 +82,6 @@ main{width:100%;padding:clamp(12px,2vw,28px)}
 h1{cursor:pointer;line-height:0}
 footer{padding:clamp(24px,4vw,56px) clamp(12px,2vw,28px) 24px;border-top:1px solid var(--line);margin-top:clamp(24px,4vw,56px)}
 footer .logo{height:34px}
-.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
-.fgrid p{margin:6px 0}
-.fbrand p{max-width:30ch;margin-top:16px}
-.copy{margin-top:40px;font-size:13px}
-@media (max-width:700px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
-@media (max-width:520px){.hide-s{display:none}}
 
 :root{color-scheme:light}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -162,8 +144,6 @@ footer{display:flex;flex-direction:column;align-items:center;gap:20px}
 .dhead h2{letter-spacing:2pt}
 .back{display:flex;align-items:center;padding:4px 6px 4px 0}
 .back svg{display:block}
-.mviews{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,20px)}
-.mviews .v{aspect-ratio:1/1}
 .mtext{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin-top:clamp(20px,3vw,40px)}
 .mtext h3{font-size:13px;font-weight:700;margin-bottom:10px}
 .mtext p{max-width:60ch;line-height:1.5;font-size:16px;margin-bottom:12px}
@@ -173,13 +153,8 @@ footer{display:flex;flex-direction:column;align-items:center;gap:20px}
 .spec dt,.spec dd{padding:10px 0;border-bottom:1px solid var(--line)}
 .spec dt{font-size:13px;font-weight:700;padding-right:24px}
 .spec dd{text-align:right}
-.fviews{column-count:3;column-gap:clamp(10px,1.4vw,20px)}
-.fviews .v{break-inside:avoid;margin-bottom:clamp(10px,1.4vw,20px);width:100%}
-.fviews .v:nth-child(3n+1){aspect-ratio:3/4}
-.fviews .v:nth-child(3n+2){aspect-ratio:2/3}
-.fviews .v:nth-child(3n){aspect-ratio:4/5}
 textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:9px 10px;width:100%;resize:vertical}
-@media (max-width:700px){.mviews,.mtext{grid-template-columns:1fr}.fviews{column-count:2}}
+@media (max-width:700px){.mtext{grid-template-columns:1fr}}
 .logo{filter:invert(1)}
 /* motion */
 button{transition:border-color .2s ease,background-color .2s ease,color .2s ease,opacity .2s ease,transform .15s ease}
@@ -249,9 +224,6 @@ body.lock{overflow:hidden}
 #account .bar input{width:220px}
 #account .oh{margin-top:40px}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
-.arow{display:grid;grid-template-columns:1.2fr 1fr .8fr 1.2fr 200px;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
-.arow.ih{font-size:12px;padding-top:0}
-@media (max-width:900px){.arow{grid-template-columns:1fr}.arow.ih{display:none}}
 #account .dhead,#inventory .dhead,#evup .dhead{gap:16px 20px}
 #account .dhead h2,#inventory .dhead h2,#evup .dhead h2{font:800 clamp(26px,4.4vw,52px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;font-style:normal;letter-spacing:-.02em;text-transform:uppercase;margin:0}
 #account .dhead,#inventory .dhead,#evup .dhead,#gallery .dhead{padding-top:10px}
@@ -261,7 +233,6 @@ body.lock{overflow:hidden}
 #inventory .dhead{flex-wrap:nowrap;align-items:center;margin-bottom:8px}
 #inventory .dhead div{min-width:0}
 .istats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 20px}
-.istats.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .ist{border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .ist span{font:400 11px/1.3 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 .ist b{font-size:20px;line-height:1.1;font-weight:700;overflow-wrap:anywhere}
@@ -353,7 +324,6 @@ header.hd{grid-template-columns:auto 1fr auto;grid-template-areas:"logo nav tool
 
 #gallery{width:100%;padding:clamp(12px,2vw,28px)}
 #collections{width:100%;padding:0}
-.cintro{max-width:60ch;margin:12px 0 24px;font-size:16px;line-height:1.5}
 .clist{display:flex;flex-direction:column;gap:0}
 .cban{position:relative;display:block;width:100%;height:clamp(240px,36vw,440px);padding:0;border:0;overflow:hidden;background:#000;color:#fff;text-align:left;cursor:pointer}
 .cban:hover{border:0}
@@ -442,12 +412,12 @@ body.hascur [data-cur] button:not(.cban){cursor:pointer}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
 .banner,.intro,.cban,.lb,.strip{position:relative}
 .intro,.lb{position:fixed}
-.ab-hero::after,.ab-cta::after,.banner::after,.intro::after,.cban .cov::after,.lb::after,.strip::after,html[data-theme="dark"] body::after{content:"";position:absolute;inset:-60%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;opacity:.13;mix-blend-mode:screen;pointer-events:none;animation:grain .9s steps(1) infinite}
+.ab-cta::after,.banner::after,.intro::after,.cban .cov::after,.lb::after,.strip::after,html[data-theme="dark"] body::after{content:"";position:absolute;inset:-60%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;opacity:.13;mix-blend-mode:screen;pointer-events:none;animation:grain .9s steps(1) infinite}
 .intro::after{opacity:.16}
 .cban .cov{overflow:hidden}
 .lb::after{position:fixed;inset:-60%}
 html[data-theme="dark"] body::after{position:fixed;opacity:.055;z-index:90}
-@media (max-width:700px){.ab-hero::after,.ab-cta::after,.banner::after,.intro::after,.cban .cov::after,.lb::after,.strip::after,html[data-theme="dark"] body::after{background-size:160px 160px}}
+@media (max-width:700px){.ab-cta::after,.banner::after,.intro::after,.cban .cov::after,.lb::after,.strip::after,html[data-theme="dark"] body::after{background-size:160px 160px}}
 /* gallery view menu */
 .dhead .gview{position:relative;margin-left:auto;align-self:flex-start;flex:none;min-width:0}
 .dhead .gview .menu{flex:none;min-width:150px}
@@ -471,18 +441,7 @@ html[data-theme="dark"] body::after{position:fixed;opacity:.055;z-index:90}
 
 /* ===== About ===== */
 #about{overflow:hidden}
-.ab-hero,.ab-cta{position:relative}
-.ab-hero{min-height:min(92vh,900px);background:#000;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:clamp(16px,3vw,40px);overflow:hidden}
-.ab-top{display:flex;justify-content:space-between;font:400 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d8d8d8}
-.ab-big{display:flex;flex-direction:column;will-change:transform,opacity}
-.ab-b1{font:italic 400 clamp(88px,26vw,380px)/.82 "Times New Roman",Times,serif;letter-spacing:-.025em}
-.ab-b2{font:italic 400 clamp(34px,8.5vw,128px)/1 "Times New Roman",Times,serif;margin-left:clamp(18px,10vw,160px);margin-top:.1em}
-.ab-tag{max-width:36ch;font:400 12px/1.7 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfcfcf;margin:0}
-.ab-seal{position:absolute;right:clamp(14px,5vw,80px);top:clamp(56px,11vw,150px);width:clamp(104px,15vw,210px);height:auto}
-.ab-seal text{fill:#fff;font:600 11.5px "Courier New",Courier,monospace;letter-spacing:.2em}
-.ab-spin{transform-origin:100px 100px;animation:abspin 24s linear infinite}
-.ab-bb{font:italic 400 64px "Times New Roman",Times,serif!important;letter-spacing:0!important}
-@keyframes abspin{to{transform:rotate(360deg)}}
+.ab-cta{position:relative}
 .ab-man{padding:clamp(70px,13vw,190px) clamp(16px,4vw,60px)}
 .ab-man p{font:italic 400 clamp(28px,5.2vw,76px)/1.1 "Times New Roman",Times,serif;max-width:19em;margin:0}
 .ab-man2{padding-top:clamp(50px,9vw,120px);padding-bottom:clamp(40px,6vw,80px)}.ab-man2 p{font-size:clamp(22px,3.6vw,52px);max-width:22em}.ab-ints{padding-top:clamp(10px,2vw,20px)}.ab-ints>.ab-lab{padding-bottom:18px}.ab-ints .igrid{border-top:1px solid var(--ink)}.ab-man .w{opacity:.13;transition:opacity .4s ease}
@@ -509,8 +468,6 @@ html[data-theme="dark"] body::after{position:fixed;opacity:.055;z-index:90}
 .abr.on{opacity:1;transform:none;filter:none}
 .ab-row.abr{transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1),filter 1s ease,color .4s}
 @media (max-width:760px){
-.ab-hero{min-height:84vh}
-.ab-seal{top:clamp(46px,14vw,90px);width:104px}
 .ab-row{grid-template-columns:34px 1fr 30px;grid-template-areas:"i t b" ". d d";gap:8px 12px}
 .ab-row i{grid-area:i}.ab-rt{grid-area:t}.ab-rd{grid-area:d}.ab-row b{grid-area:b}
 }
@@ -607,24 +564,12 @@ html:not([data-theme="dark"]) .hd #aboutlink:hover{color:#fff}
 @media (min-width:821px){#events{padding:36px 28px 48px}.elh{font-size:12px}}
 .elist{max-width:none;margin:0}
 .elh{display:flex;justify-content:space-between;padding:0 0 12px;border-bottom:1px solid var(--ink);font:400 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.evrow{position:relative;display:grid;grid-template-columns:120px 300px minmax(0,1fr) auto;gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(16px,2vw,24px) 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background-color .25s ease,padding .35s cubic-bezier(.2,.7,.2,1)}
-.evrow:hover{background:color-mix(in srgb,var(--ink) 4%,transparent);padding-left:12px;padding-right:12px}
-.evrow:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.evdt{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
-.evdt b{font:italic 700 clamp(48px,6vw,72px)/.9 "Times New Roman",Times,serif}
-.evdt span{margin-top:8px;font:400 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.evdt em{margin-top:4px;font-style:normal;font-size:12px;opacity:.6;text-transform:capitalize}
-.evth{position:relative;aspect-ratio:1080/1350;border:1px solid var(--line);overflow:hidden;background:var(--bg)}
-.evrow:hover .cover{transform:scale(1.06)}
 .evcat{display:inline-block;background:#000;color:#fff;border:1px solid #000;font-size:12px;padding:3px 9px}
 html[data-theme="dark"] .evcat{background:#fff;color:#000;border-color:#fff}
-.evmain h2{font:italic 700 clamp(28px,3.4vw,46px)/1.05 "Times New Roman",Times,serif;letter-spacing:0;text-transform:none;margin:12px 0 4px}
 .evsub{font-size:15px;opacity:.7;margin:0}
 .evmeta{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 .evmeta li{display:flex;align-items:center;gap:10px;font-size:14px}
 .evmeta svg{flex:none;opacity:.7}
-.evact{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-.evpr{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
 .evtop{display:flex;align-items:center;gap:12px;margin-bottom:clamp(16px,2vw,28px);font:400 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .evd{display:grid;grid-template-columns:minmax(0,520px) minmax(0,760px);gap:clamp(28px,5vw,96px);align-items:start;max-width:1400px}
 .evflyer{position:sticky;top:96px;aspect-ratio:1080/1350;border:1px solid var(--line);overflow:hidden;background:var(--bg)}
@@ -660,15 +605,7 @@ html[data-theme="dark"] .evcat{background:#fff;color:#000;border-color:#fff}
  .evbar .evtk{border:0;padding:0;flex-wrap:nowrap}.evbar .evb2{display:none}
 }
 @media (max-width:700px){
- .evrow{grid-template-columns:104px minmax(0,1fr);gap:6px 16px;align-items:start}
- .evdt{display:none}
- .evth{grid-row:1;grid-column:1}
- .evmain{grid-column:2}
- .evmain h2{font-size:26px;margin-top:8px}
  .evmeta{margin-top:10px;gap:6px}.evmeta li{font-size:13px}
- .evact{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;margin-top:8px}
- .evact .add{flex:1;max-width:160px}
- .evrow:hover{padding-left:0;padding-right:0}
 }
 /* events grid */
 .evgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);padding-top:24px}
@@ -741,12 +678,8 @@ html[data-theme="dark"] .evcat{background:#fff;color:#000;border-color:#fff}
 .upbar .add{background:var(--ink);color:var(--bg)}
 .upmsg{margin-right:auto;font-size:13px;color:#c0392b;min-height:1em}
 @media (max-width:900px){.up{grid-template-columns:1fr}.upv{position:static;max-width:420px}.upg,.upg3{grid-template-columns:1fr}.upg3{grid-template-columns:repeat(2,minmax(0,1fr))}.upg3 label:first-child{grid-column:1/-1}.upf input,.upf textarea{font-size:16px}}
-.acev{margin-top:28px}
 .upg label{justify-content:flex-end}.upg label>span{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.3}.upg label>span em{margin-left:0}.upf input[type=date],.upf input[type=time]{min-width:0;height:46px;-webkit-appearance:none;appearance:none}.up,.upf{max-width:100%;overflow-x:clip}
 .acard{align-items:center}.acard .acinv{margin-left:16px}@media (max-width:700px){.acard .acinv{margin-left:auto}}
-.xah .oh,.xah h2,.xah h3{margin:0;line-height:1.2}
-.xah .add{align-self:center}
-#account .xah .oh{margin:0}
 button{text-transform:capitalize}
 
 /* team */
@@ -783,9 +716,6 @@ button{text-transform:capitalize}
 /* interactive hub */
 #interactive{width:100%;padding:0}
 .ihub{padding:0}
-.ihead{padding:clamp(18px,2.4vw,32px) clamp(12px,2vw,28px) clamp(14px,1.8vw,22px);display:flex;flex-direction:column;gap:6px}
-.ihead h1{font:800 clamp(26px,4.4vw,52px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0}
-.ihead p{margin:0;font:400 clamp(18px,2.4vw,30px)/1.1 "Times New Roman",serif;font-style:italic;letter-spacing:.03em}
 .igrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
 .itile{position:relative;display:block;overflow:hidden;height:clamp(320px,42vw,620px);padding:0;border:0;border-bottom:1px solid var(--ink);text-align:left;cursor:pointer;isolation:isolate}
 .itile+.itile{border-left:1px solid var(--ink)}
@@ -842,59 +772,7 @@ button{text-transform:capitalize}
 @media (max-width:520px){#inventory .itabs{width:100%}#inventory .itabs button{flex:1}}
 #inventory[data-tab="e"] #iform,#inventory[data-tab="e"] #ilist,#inventory[data-tab="e"] #olist{display:none}
 #inventory:not([data-tab="e"]) #xadm{display:none}
-.xah{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
-.xah h3{margin:0}
-.xrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.xth{position:relative;aspect-ratio:4/5;border:1px solid var(--line);overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
-.xrow .bar{display:flex;gap:8px}
-.xprev{position:relative;width:160px;aspect-ratio:1080/1350;border:1px solid var(--line);overflow:hidden;margin:8px 0 12px}
-.xdrop{display:block;width:160px;aspect-ratio:1080/1350;margin:8px 0 12px;border:1px dashed var(--ink);background:transparent;color:var(--ink);cursor:pointer;font:inherit}
-
-/* events as cards (legacy) */
-.evcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);padding-top:20px}
-.evbd{display:none}
-.elist .evrow{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid var(--line);background:var(--bg);transition:border-color .2s ease,transform .25s ease}
-.elist .evrow:hover{padding:0;background:var(--bg);border-color:var(--ink);transform:translateY(-3px)}
-.elist .evth{grid-area:auto;border:0;border-bottom:1px solid var(--line);width:100%}
-.elist .evdt{display:flex;position:absolute;top:12px;right:12px;z-index:2;flex-direction:row;align-items:baseline;gap:6px;margin:0;padding:8px 12px 7px;background:var(--bg);border:1px solid var(--ink);line-height:1}
-.elist .evdt b{font-size:28px}
-.elist .evdt span{margin:0;font-size:12px}
-.elist .evdt em{display:none}
-.elist .evmain{grid-area:auto;padding:18px 18px 4px}
-.elist .evmain h2{font-size:clamp(28px,2.4vw,38px);margin:12px 0 4px}
 .elist .evmeta{margin-top:14px;gap:8px}
-.elist .evact{grid-area:auto;flex-direction:row;align-items:center;justify-content:space-between;align-self:auto;margin:0;padding:14px 18px 18px}
-.elist .evact .add{flex:none;max-width:none}
-@media (max-width:1100px){.evcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.evcards{grid-template-columns:1fr}}
-.evwides{display:none}
-@media (min-width:821px){
-.evcards{display:none}
-.evwides{display:block}
-.evw{display:grid;grid-template-columns:clamp(300px,27vw,420px) minmax(0,1fr);gap:clamp(32px,4.5vw,80px);padding:clamp(28px,3.4vw,48px) 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background-color .25s ease}
-.evw:hover,.evw:focus-visible{background:color-mix(in srgb,var(--ink) 3%,transparent);outline:0}
-.evwth{position:relative;aspect-ratio:1080/1350;border:1px solid var(--ink);overflow:hidden;align-self:start}
-.evw:hover .cover{transform:scale(1.05)}
-.evwb{display:flex;flex-direction:column;min-width:0}
-.evwtop{display:flex;align-items:center;gap:16px;font:400 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.evwb h2{font:italic 700 clamp(56px,8.4vw,136px)/.92 "Times New Roman",Times,serif;letter-spacing:0;text-transform:none;margin:18px 0 10px}
-.evwb .evsub{font-size:clamp(18px,1.7vw,26px)}
-.evwf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(22px,2.6vw,36px);border:1px solid var(--line)}
-.evwf1{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-left:1px solid var(--line)}
-.evwf1:first-child{border-left:0}
-.evwf1 small{font:400 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.evwf1 b{font-size:clamp(15px,1.3vw,19px)}
-.evwf1 span{font-size:13px;opacity:.7}
-.evwx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);margin-top:clamp(22px,2.6vw,36px)}
-.evwd{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:62ch}
-.evwl small{display:block;margin-bottom:12px;font:400 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.evwl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
-.evwl li{font:italic 700 clamp(18px,1.6vw,24px)/1.2 "Times New Roman",Times,serif}
-.evwc{display:flex;align-items:center;gap:20px;margin-top:auto;padding-top:clamp(24px,3vw,40px)}
-.evwc .add{padding-left:32px;padding-right:32px}
-.evwc .evarr{font-size:clamp(28px,3vw,44px);line-height:1;transition:transform .3s ease}
-.evw:hover .evarr{transform:translateX(10px)}
-}
 @media (max-width:360px){.hd .hnav #shopnow,.hd .hnav #colllink,.hd .hnav #intlink,.hd .hnav #evlink,.hd .hnav #aboutlink{font-size:8px;letter-spacing:.06em}}
 </style>
 <style>
@@ -1129,7 +1007,7 @@ var lang="en";try{lang=localStorage.getItem("bc-lang")||"en"}catch(e){}
 var Z={es:{"All":"Todo","Collective":"Colectivo","Strip":"Tira","View":"Ver","Open":"Abrir","Drag":"Arrastra","View mode":"Modo de vista","Music":"Música","Film":"Film","Merchandise":"Merch","Cart":"Carrito","Continue shopping":"Seguir comprando","Your cart":"Tu carrito","Back to cart":"Volver al carrito","Checkout":"Pagar","Full name":"Nombre completo","Email":"Correo electrónico","Phone":"Teléfono","City":"Ciudad","Address":"Dirección","Notes (optional)":"Notas (opcional)","Payment":"Pago","Pay on delivery":"Pago contra entrega","Bank transfer":"Transferencia bancaria","No card details are collected here. We’ll contact you to confirm payment.":"Aquí no se piden datos de tarjeta. Te contactaremos para confirmar el pago.","Place order":"Hacer pedido","Back to store":"Volver a la tienda","Inventory":"Inventario","New product":"Nuevo producto","Title":"Título","Artist or brand":"Artista o marca","Category":"Categoría","Price (COP)":"Precio (COP)","Available stock":"Stock disponible","Images (up to 9, first is the cover)":"Imágenes (hasta 9, la primera es la portada)","Save product":"Guardar producto","Cancel":"Cancelar","Shop":"Tienda","About":"Nosotros","Shipping":"Envío","Contact":"Contacto","Follow":"Síguenos","Music, film and merchandise made by independent creators.":"Música, Film y merch hechos por creadores independientes.","© 2026 Bodega Collective. All rights reserved.":"© 2026 Bodega Collective. Todos los derechos reservados.","Columns":"Columnas","columns":"columnas","Categories":"Categorías","Change layout":"Cambiar distribución","Language":"Idioma","Toggle dark mode":"Alternar modo oscuro","Account":"Cuenta","Not signed in":"Sin sesión","Visitor":"Visitante","Activation needed":"Falta activar","Blocked":"Bloqueada","Administrator":"Administrador","Master account":"Cuenta maestra","Sign in to see your orders. Admins manage the shop from here.":"Inicia sesión para ver tus pedidos. Los administradores manejan la tienda desde aquí.","This account has no admin access.":"Esta cuenta no tiene acceso de administrador.","This account is blocked. Contact the master account.":"Esta cuenta está bloqueada. Contacta a la cuenta maestra.","That code isn’t active. Check it and try again.":"Ese código no está activo. Revísalo e inténtalo de nuevo.","Enter the access code you received from the master account.":"Ingresa el código de acceso que te dio la cuenta maestra.","Activate":"Activar","Open inventory":"Abrir inventario","Administrator accounts":"Cuentas de administración","Access code":"Código de acceso","Linked to":"Vinculada a","Active":"Activa","Block":"Bloquear","Unblock":"Desbloquear","New provisional account":"Nueva cuenta provisional","No administrator accounts yet.":"Aún no hay cuentas de administración.","Someone":"Alguien","Sign in with an administrator account to manage the inventory.":"Inicia sesión con una cuenta de administración para gestionar el inventario.","Go to account":"Ir a la cuenta","Blocking or deleting an account here cuts off its access to the inventory. To remove someone from the site entirely, also remove them in Claude’s Share menu.":"Bloquear o eliminar una cuenta aquí le quita el acceso al inventario. Para sacar a alguien del sitio por completo, quítalo también en el menú Share de Claude.","Loading":"Cargando","Enter the shop":"Entrar a la tienda","Music, film and merchandise by independent creators":"Música, Film y merch de creadores independientes","Drag to reorder":"Arrastrar para ordenar","First":"Primero","Move up":"Subir","Move down":"Bajar","Order updated":"Orden actualizado","Couldn’t update order":"No se pudo cambiar el orden","Artist":"Artista","Photo":"Foto","Brand":"Marca","Direction":"Dirección","Runtime":"Duración","Edition":"Edición","Materials":"Materiales","Sizes":"Tallas","Color":"Color","Care":"Cuidado","Made in":"Hecho en","Description coming soon.":"Descripción próximamente.","Release date":"Fecha de publicación","Production":"Producción","Mixing":"Mezcla","Mastering":"Masterización","Label":"Sello","Format":"Formato","Genre":"Género","Description":"Descripción","Fabric":"Tela","Fit":"Calce","Styled":"Estilismo","Shop Now":"Comprar","About Bodega":"Sobre Bodega","Bodega Collective is a platform that brings together the work of independent musicians, filmmakers and designers.":"Bodega Collective es una plataforma que reúne el trabajo de músicos, cineastas y diseñadores independientes.","Every record, film and piece of clothing here is made by the people who sell it. We keep the shop small, the catalog curated and the artists in charge.":"Cada disco, película y prenda de aquí la hacen quienes la venden. Mantenemos la tienda pequeña, el catálogo curado y a los artistas al mando.","Questions, collaborations or want to join the collective? Write to us.":"¿Preguntas, colaboraciones o quieres unirte al colectivo? Escríbenos.","Search by title or artist":"Buscar por título o artista","No matching products.":"No hay productos que coincidan.","Add":"Agregar","Back":"Volver","Loading…":"Cargando…","Sign in to view the collection.":"Inicia sesión para ver la colección.","No products yet.":"Aún no hay productos.","Product not found.":"Producto no encontrado.","Sold out":"Agotado","sold out":"agotados","Low stock":"Poco stock","In stock":"En stock","in stock":"en stock","Your cart is empty.":"Tu carrito está vacío.","Browse the collection":"Explorar la colección","Subtotal":"Subtotal","Calculated at checkout":"Se calcula al pagar","Free":"Gratis","Remove":"Quitar","Remove one":"Quitar uno","Add one":"Agregar uno","Add to cart":"Agregar al carrito","Stock for":"Stock de","No more stock available":"No hay más stock disponible","Added":"Agregado","Saved":"Guardado","Deleted":"Borrado","Couldn’t delete":"No se pudo borrar","Stock updated":"Stock actualizado","Couldn’t update stock":"No se pudo actualizar el stock","Only editors can manage the inventory.":"Solo los editores pueden gestionar el inventario.","products":"productos","units in stock":"unidades en stock","stock value":"valor del stock","low":"con poco stock","No products yet. Add the first one.":"Aún no hay productos. Agrega el primero.","Product":"Producto","Price":"Precio","Stock":"Stock","Status":"Estado","Edit":"Editar","Delete":"Borrar","Confirm delete":"Confirmar borrado","Cover":"Portada","Image upload needs editor access.":"Subir imágenes requiere acceso de editor.","Uploading":"Subiendo","Upload failed":"Falló la carga","Add a title.":"Agrega un título.","Add a price.":"Agrega un precio.","Couldn’t save":"No se pudo guardar","Fill in your name, phone, address and city.":"Completa tu nombre, teléfono, dirección y ciudad.","Enter a valid email.":"Ingresa un correo válido.","Not enough stock for":"No hay stock suficiente de","Update your cart.":"Actualiza tu carrito.","Orders can’t be placed right now.":"No se pueden hacer pedidos en este momento.","Placing your order…":"Haciendo tu pedido…","Couldn’t place the order":"No se pudo hacer el pedido","Try again.":"Intenta de nuevo.","Thank you":"Gracias","Order":"Pedido","Delivery to":"Entrega en","You’ll pay on delivery.":"Pagarás contra entrega.","You chose bank transfer.":"Elegiste transferencia bancaria.","We’ll contact you at":"Te contactaremos en","to confirm.":"para confirmar.","No recent order.":"No hay pedidos recientes.","Orders":"Pedidos","No orders yet.":"Aún no hay pedidos.","Total":"Total","Front":"Frente","Rear":"Reverso","Side":"Lateral","Detail":"Detalle","Close-up":"Primer plano","Top":"Superior","Open":"Abierto","Edge":"Borde","In hand":"En mano"}};
 Object.assign(Z.es,{"Pay online (card, Nequi, PSE)":"Pagar en línea (tarjeta, Nequi, PSE)","Online (Wompi)":"En línea (Wompi)","Taking you to Wompi…":"Te llevamos a Wompi…","Online payments go through Wompi; card details never touch this site. Or pay on delivery.":"El pago en línea pasa por Wompi; los datos de tu tarjeta nunca tocan esta página. O paga contra entrega.","Your order was saved, but the payment couldn’t start":"Tu pedido quedó guardado, pero el pago no pudo empezar","We’ll contact you to confirm.":"Te contactamos para confirmarlo.","Art":"Arte","Private drawing atelier":"Atelier privado de dibujo","Sketchbook":"Libreta de bocetos","Beat library & player":"Biblioteca y reproductor de beats","Begin a canvas and draw. Your pieces are kept in the archive.":"Empieza un lienzo y dibuja. Tus piezas se guardan en el archivo.","Open the blackbook and fill its pages.":"Abre el blackbook y llena sus páginas.","Browse the library, play beats and keep your favourites.":"Explora la biblioteca, reproduce beats y guarda tus favoritos.","The shop is only the doorway. Behind it, Bodega is a workshop where we forge tools for those who create, in our own streets and in every corner of the world.":"La tienda es solo la puerta. Detrás, Bodega es un taller donde forjamos herramientas para quienes crean, en nuestras propias calles y en cada rincón del mundo.","Choose an app":"Elige una app","Back to Bodega":"Volver a Bodega","Exit full screen":"Salir de pantalla completa","apps":"apps","Choose an app to launch. Each one opens right here.":"Elige una app para abrir. Cada una se abre aquí mismo.","Launch":"Abrir","Next app":"Próxima app","Coming soon":"Próximamente","Made to be played":"Hecho para jugar","BDGA Interactive":"BDGA Interactivo","Sampler":"Sampler","Tee Studio":"Tee Studio","Sound":"Sonido","Apparel":"Prendas","Photo":"Foto","Photo studio simulator":"Simulador de estudio fotográfico","Enter your studio size, place lights and cameras, and check the exposure before the shoot.":"Ingresa las medidas de tu estudio, ubica luces y cámaras, y revisa la exposición antes de la sesión.","3D apparel designer":"Diseñador 3D de prendas","Sampler & sequencer":"Sampler y secuenciador","Mastering processor":"Procesador de mastering","Load a song, shape it on the rack and export the master.":"Carga una canción, dale forma en el rack y exporta el master.","Sixteen-step sampler & sequencer. Load sounds, build a beat, play it live.":"Sampler y secuenciador de 16 pasos. Carga sonidos, arma un beat y tócalo en vivo.","Design a tee, crewneck or cap in 3D. Drop your artwork, spin it, export a render.":"Diseña una camiseta, buzo o gorra en 3D. Sube tu arte, gíralo y exporta un render.","Drag to turn the garment. Add your PNG art, then export a render.":"Arrastra para girar la prenda. Agrega tu arte PNG y luego exporta un render.","Film Collections":"Colecciones de Film","Interactive":"Interactivo","Interactive instrument":"Instrumento interactivo","Full screen":"Pantalla completa","Close":"Cerrar","Press ENCENDER to start the sound. Works best with the phone sideways.":"Pulsa ENCENDER para activar el sonido. Funciona mejor con el teléfono horizontal.","Who is this admin?":"¿Quién es este admin?","e.g. Laura Gómez":"p. ej. Laura Gómez","Create code":"Crear código","The name helps you know who each code belongs to.":"El nombre te ayuda a saber a quién pertenece cada código.","People who can manage products and events.":"Personas que pueden gestionar productos y eventos.","Add admin":"Agregar admin","Add an admin to get a code":"Agrega un admin para obtener un código","Send them the code":"Envíale el código","They enter it in their Account":"Lo ingresa en su cuenta","Copy":"Copiar","Copied":"Copiado","Not activated yet":"Aún no activado","Products":"Productos","Units in stock":"Unidades en stock","Stock value":"Valor del stock","Low":"Bajo","Low · Sold out":"Bajo · Agotado","Upcoming":"Próximos","Upload an event":"Subir un evento","Edit event":"Editar evento","Publish event":"Publicar evento","Save changes":"Guardar cambios","Delete event":"Eliminar evento","Cancel":"Cancelar","required":"obligatorio","optional":"opcional","Event name":"Nombre del evento","Short subtitle":"Subtítulo corto","Type of event":"Tipo de evento","Write the type":"Escribe el tipo","What is it?":"¿Qué es?","When?":"¿Cuándo?","Where?":"¿Dónde?","Entry":"Entrada","More details":"Más detalles","Starts at":"Empieza a las","Ends at":"Termina a las","With a ticket or price":"Con boleta o precio","Free entry":"Entrada libre","Price or ticket info":"Precio o info de boleta","Description":"Descripción","Program in one line":"Programa en una línea","Type a name and press Enter":"Escribe un nombre y pulsa Enter","Add":"Agregar","Preview":"Vista previa","Card":"Card","On hover":"Al pasar el cursor","This is how it will look on the Events page.":"Así se verá en la página de Eventos.","Add the flyer":"Agrega el flyer","Click or drop an image here":"Haz clic o suelta una imagen aquí","Vertical image, 1080 × 1350 px (4:5). It’s the main picture of your event.":"Imagen vertical, 1080 × 1350 px (4:5). Es la foto principal de tu evento.","This image isn’t 4:5, so it will be cropped on the card.":"Esta imagen no es 4:5, se recortará en la card.","Sign in with an administrator account to upload events.":"Inicia sesión con una cuenta de administrador para subir eventos.","Go to account":"Ir a la cuenta","Missing":"Falta","The end time must be after the start":"La hora de fin debe ser después de la de inicio","Publishing…":"Publicando…","Event published":"Evento publicado","Uploading…":"Subiendo…","e.g. Muros Vivos":"p. ej. Muros Vivos","e.g. Graffiti Jam":"p. ej. Graffiti Jam","e.g. Bodega Yard":"p. ej. Bodega Yard","e.g. Bogotá, Colombia":"p. ej. Bogotá, Colombia","e.g. $30.000":"p. ej. $30.000","e.g. Live painting, DJ sets, food & drinks":"p. ej. Pintura en vivo, DJ sets, comida y bebidas","What will happen? Who is it for?":"¿Qué va a pasar? ¿Para quién es?","Event title":"Título del evento","Other":"Otro","Graffiti":"Graffiti","Music":"Música","Film":"Film","Party":"Fiesta","Market":"Mercado","Workshop":"Taller","Exhibition":"Exposición","View event":"Ver evento","Past":"Pasado","No upcoming events yet.":"Aún no hay eventos próximos.","New event":"Nuevo evento","Save event":"Guardar evento","Subtitle":"Subtítulo","Starts":"Empieza","Ends":"Termina","Flyer":"Flyer","Add flyer":"Agregar flyer","Program (one line)":"Programa (una línea)","Lineup (one per line)":"Line-up (uno por línea)","Vertical flyer, 1080 × 1350 px (4:5), as in the event card.":"Flyer vertical, 1080 × 1350 px (4:5), como en la card del evento.","Pick a date.":"Elige una fecha.","Add a flyer.":"Agrega un flyer.","Products":"Productos","Edit":"Editar","Remove":"Quitar","More events":"Más eventos","My orders":"Mis pedidos","You haven’t placed any orders yet.":"Aún no has hecho pedidos.","New":"Nuevo","Confirmed":"Confirmado","Paid":"Pagado","Shipped":"Enviado","Delivered":"Entregado","Cancelled":"Cancelado","Status":"Estado","Check stock":"Revisar stock","Total doesn’t match the lines":"El total no coincide con las líneas","Cancel this order and release its stock?":"¿Cancelar este pedido y liberar su stock?","Not enough stock for":"No hay stock suficiente de","Update your cart.":"Actualiza tu carrito.","Couldn’t place the order":"No se pudo hacer el pedido","Try again.":"Inténtalo de nuevo.","Some items may no longer be available. We’ll contact you to confirm your order.":"Algunos artículos podrían no estar disponibles. Te contactaremos para confirmar tu pedido.","Fill in your name, phone, address and city.":"Completa nombre, teléfono, dirección y ciudad.","Enter a valid email.":"Ingresa un correo válido.","Enter a valid phone number.":"Ingresa un teléfono válido.","Your cart is empty.":"Tu carrito está vacío.","Orders can’t be placed right now.":"No se pueden hacer pedidos ahora.","Placing your order…":"Haciendo tu pedido…","Add at least one photo.":"Agrega al menos una foto.","You don’t have permission to do this.":"No tienes permiso para hacer esto.","Events":"Eventos","Graffiti":"Graffiti","Details":"Detalles","Event not found.":"Evento no encontrado.","Date":"Fecha","Time":"Hora","Venue":"Lugar","City":"Ciudad","Entry":"Entrada","Program":"Programa","Presented by":"Presenta","Lineup":"Line-up","About the event":"Sobre el evento","RSVP":"Reservar","Upcoming events":"Próximos eventos","Add to calendar":"Agregar al calendario"});
 function t(k){return lang==="es"&&Z.es.hasOwnProperty(k)?Z.es[k]:k}
-var SCAN_SEL=".tile,.dhead,.line,.sum,.v,.slider,.mtext>*,.acard,#account .oh,.arow,.irow,.orow,.iform,.empty,#about p,.cont,.pay,.ft-top,.ft-nav button,.ft-bot,.cban,.gph,.gmeta,.spec,.cartwrap>*,#cartpage .line,.mviews,.fviews,.evrow,.evflyer,.evinfo>*,#interactive .itile",seen={},rvIO=null,redM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var SCAN_SEL=".tile,.dhead,.line,.sum,.v,.slider,.mtext>*,.acard,#account .oh,.irow,.orow,.iform,.empty,#about p,.cont,.pay,.ft-top,.ft-nav button,.ft-bot,.cban,.gph,.gmeta,.spec,.cartwrap>*,#cartpage .line,.evflyer,.evinfo>*,#interactive .itile",seen={},rvIO=null,redM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function scan(){
   if(redM||!("IntersectionObserver" in window))return;
   var iv=document.getElementById("intro");if(iv&&iv.style.display!=="none"&&!iv.classList.contains("out"))return;
@@ -1453,13 +1331,6 @@ function dEnd(e){
   Promise.all(w).then(function(){toast("Order updated");syncP()}).catch(function(){toast("Couldn’t update order")});
 }
 $("ilist").addEventListener("pointerup",dEnd);$("ilist").addEventListener("pointercancel",dEnd);
-function moveP(id,a){
-  var i=P.findIndex(function(p){return p.id===id}),w=[];if(i<0)return;
-  var up=a==="up"?i-1:a==="down"?i+1:0;
-  if(a==="first"){if(i===0)return;w.push([id,(P[0].order||0)+1])}
-  else{if(up<0||up>=P.length)return;var A=P[i],B=P[up],oa=A.order||0,ob=B.order||0;if(oa===ob)ob=oa+(up<i?1:-1);w.push([A.id,ob],[B.id,oa])}
-  Promise.all(w.map(function(x){return db.doc("products/"+x[0]).update({order:x[1]})})).then(function(){toast("Order updated");syncP()}).catch(function(){toast("Couldn’t update order")});
-}
 function openForm(id){
   eid=id||null;var p=id?byId(id):null;fm=p&&p.images?p.images.slice():[];
   $("fn").value=p?p.name:"";$("fa").value=p?p.artist:"";$("fc").value=p?p.cat:"Music";$("fp").value=p?p.price:"";$("fs").value=p?p.stock:"";
@@ -1719,7 +1590,6 @@ var EI={cal:'<path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1
 function evIc(k){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EI[k]+'</svg>'}
 function evCal(e){var d=e.date,p=function(n){return (n<10?"0":"")+n},day=d[0]+p(d[1])+p(d[2]),tm=function(m){m=Math.min(m,1439);return p(Math.floor(m/60))+p(m%60)+"00"},a=e.start==null?0:e.start,b=e.end==null?a+120:e.end;
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.title+(e.sub?" — "+e.sub:""))+"&dates="+day+"T"+tm(a)+"/"+day+"T"+tm(b)+"&ctz=America%2FBogota&location="+encodeURIComponent(e.venue+", "+evL(e.city))+"&details="+encodeURIComponent(evL(e.desc))}
-function evMetaHtml(e){return '<ul class="evmeta"><li>'+evIc("cal")+'<span>'+esc(evDate(e))+'</span></li><li>'+evIc("clock")+'<span>'+esc(evTime(e))+'</span></li><li>'+evIc("pin")+'<span>'+esc(e.venue)+' · '+esc(evL(e.city))+'</span></li></ul>'}
 function evCardHtml(e,cls){
   var mt=(e.start!=null?'<li>'+evIc("clock")+'<span>'+esc(evTime(e))+'</span></li>':'')+(e.venue?'<li>'+evIc("pin")+'<span>'+esc(e.venue)+(e.city?' · '+esc(evL(e.city)):'')+'</span></li>':'')+(e.price?'<li>'+evIc("tix")+'<span>'+esc(evL(e.price))+'</span></li>':'');
   return '<article class="evc'+(e.past?' evpast':'')+(cls?' '+cls:'')+'" data-cur="View" tabindex="0" data-id="'+esc(e.id)+'" aria-label="'+esc(e.title)+'">'+
@@ -1805,7 +1675,6 @@ document.addEventListener("click",function(e){var m=$("gvmenu");if(m&&!m.hidden&
 })();
 
 
-function smpSrc(id){var n=$(id||"smpsrc");return n?n.textContent.replace(/<\\\//g,"</"):""}
 function smpFs(on){var w=$("smpwrap");if(!w)return;w.classList.toggle("fs",on);document.body.classList.toggle("lock",on);var b=$("smpfs");if(b)b.setAttribute("aria-pressed",on);var f=$("smpf");if(f&&on)try{f.focus()}catch(_){}}
 function renderTool(c,G){
   if(G.dataset.tool===c.id&&$("smpf")){return}

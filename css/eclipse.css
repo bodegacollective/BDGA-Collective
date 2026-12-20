@@ -40,28 +40,27 @@ h1{font-weight:600}
 .info h2,.dhead h2,.line h2{font-family:var(--f-s)!important;font-style:normal!important;font-weight:500!important;text-transform:none!important;letter-spacing:-.02em!important}
 .info h2{font-size:clamp(15px,1.4vw,19px)}
 .dhead h2{font-weight:600!important;letter-spacing:-.035em!important}
-.ihead h1,#account .dhead h2,#inventory .dhead h2,#evup .dhead h2{font-weight:600;letter-spacing:-.04em;text-transform:none}
+#account .dhead h2,#inventory .dhead h2,#evup .dhead h2{font-weight:600;letter-spacing:-.04em;text-transform:none}
 .mtext p.aname{font-weight:600;letter-spacing:-.02em}
 .mtext p.dim{color:var(--mute)}
 
 /* Subtítulos de tarjetas y portadas: sin cursiva, gris tranquilo */
-.ihead p,.itile em,.cban h2,#gallery .dhead h2{font-family:var(--f-s)!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.005em!important;text-transform:none!important}
-.ihead p{font-size:clamp(15px,1.6vw,19px);color:var(--mute)}
+.itile em,.cban h2,#gallery .dhead h2{font-family:var(--f-s)!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.005em!important;text-transform:none!important}
 .itile em{font-size:clamp(13px,1.15vw,15px);color:rgba(218,220,223,.62);margin-top:6px}
 .cban h2{font-size:clamp(14px,1.4vw,18px);color:rgba(218,220,223,.7);margin-top:6px}
 #gallery .dhead h2{font-size:clamp(15px,1.6vw,19px);color:var(--mute)}
 
 /* Titulares de eventos, legal y tarjetas: Geist (sin cursiva) */
-.evdt b,.evmain h2,.evinfo .evh,.evlu span,.evcdate b,.evcs,.evcb h2,.lg h1{font-family:var(--f-s)!important;font-style:normal!important;font-weight:600!important;letter-spacing:-.035em!important}
+.evinfo .evh,.evlu span,.evcdate b,.evcs,.evcb h2,.lg h1{font-family:var(--f-s)!important;font-style:normal!important;font-weight:600!important;letter-spacing:-.035em!important}
 .cban h1{font-weight:600;letter-spacing:-.035em}
 .itile h2{font-weight:600;letter-spacing:-.03em}
 
 /* Cursiva fina: solo como acento editorial */
-.ft-nav span,.ab-b1,.ab-b2,.ab-man p,.ab-rt,.ab-cta>p,.ab-cta>h3,.ab-bb{font-family:var(--f-i)!important;font-weight:400}
+.ft-nav span,.ab-man p,.ab-rt,.ab-cta>p,.ab-cta>h3{font-family:var(--f-i)!important;font-weight:400}
 .ab-man p,.ab-cta>h3{font-weight:300}
 
 /* ---- Etiquetas: Geist Mono, mayúsculas, aire ---- */
-.cban .cnum,.cban .cmeta,.gmeta dt,.gph figcaption,.lbc,.elh,.evtop,.evdt span,.evf small,.evpr2 small,.evinfo h3,.evcdate i,.evcv,.ups h3 em,.ab-top,.ab-tag,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption,.ab-seal text{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
+.cban .cnum,.cban .cmeta,.gmeta dt,.gph figcaption,.lbc,.elh,.evtop,.evf small,.evpr2 small,.evinfo h3,.evcdate i,.evcv,.ups h3 em,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
 .itile .itop{font-size:11px;text-transform:uppercase;color:rgba(218,220,223,.8)}
 .gmeta dt,.gph figcaption{color:var(--mute)}
 
@@ -110,8 +109,7 @@ html[data-theme="dark"] .evcat{background:var(--ink);color:var(--bg);border-colo
 .cban .cnum,.cban .cmeta{color:rgba(218,220,223,.75);font-size:11px}
 
 /* ---- Collective, intro y bloques oscuros fijos ---- */
-.ab-hero,.intro{background:#0D0E10;color:#DADCDF}
-.ab-top{color:#8B8E94}
+.intro{background:#0D0E10;color:#DADCDF}
 
 /* ---- Pie ---- */
 .ft-nav{border-top-color:var(--line)}

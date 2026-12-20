@@ -46,7 +46,8 @@ La web abre cada app en un iframe con `<base href=".../object/public/assets/<app
 | Admin | Todas las apps y el panel de membresías. |
 
 - **Cuentas:** correo y contraseña (Supabase Auth). El botón de cuenta del encabezado abre el panel: entrar, crear cuenta, recuperar contraseña y ver la membresía.
-- **Activación manual** (mientras no hay pasarela de pago): un admin abre *Tu cuenta → Panel de membresías*, busca por correo y suma un mes o quita la membresía.
+- **Pago:** la membresía se paga con Wompi y se activa sola por un mes (ver *Pagos*).
+- **Activación manual:** un admin abre *Tu cuenta → Membresías*, busca por correo y suma un mes o quita la membresía.
 - **Hacer admin a alguien** (Supabase → SQL Editor):
 
   ```sql
@@ -63,33 +64,38 @@ La web abre cada app en un iframe con `<base href=".../object/public/assets/<app
   Desde ahí se crean y editan productos y eventos (fotos incluidas), se cambia el stock y el orden,
   y se ven los pedidos y su estado.
 - **Pedidos:** el cliente necesita una cuenta. Cada cliente ve solo sus pedidos; los admins ven todos.
-  El pago todavía no es en línea (se acuerda con el cliente).
+  Se paga en línea con Wompi o se acuerda con el cliente.
 - **Fotos:** se achican en el navegador antes de subir (máx. 1600 px, WebP).
 
 ## Archivos
 
 ```
 index.html                 La web
+404.html                   Página de error
+css/eclipse.css            Estilo Eclipse (capa encima del CSS de index.html)
+fonts/                     Geist, Geist Mono y Cormorant Italic (OFL)
 img/                       Fotos de los rollos, flyer y portadas de las apps (tool-*.jpg)
 js/bdga-config.js          URL de Supabase y llave pública (publishable): pública por diseño
-js/bdga-membership.js      Panel de cuenta, pantallas de acceso y carga de apps
+js/bdga-membership.js      Panel de cuenta, membresías, pagos, pantallas de acceso y carga de apps
+js/bdga-shop.js            Conecta la tienda con Supabase
 js/supabase-2.119.2.js     Cliente oficial de Supabase (MIT)
-supabase/migrations/       Base de datos: membresías, respaldos y archivos públicos
-docs/                      Contexto de la web
+supabase/migrations/       Base de datos: membresías, respaldos, archivos públicos, tienda y pagos
+supabase/functions/        wompi-webhook (avisos de pago de Wompi)
+build.sh, _headers         Arman y configuran lo que publica Cloudflare Pages
+tools/revisar.py           Revisión de código muerto, CSS e imágenes sin uso (solo lee)
+docs/                      Mapa de la web y copia del estilo anterior (estilos-v1/)
 ```
 
 ## Límites que conviene saber
 
 - Quien tiene permiso descarga el código de la app para usarla; una persona con conocimientos puede guardarlo. Lo valioso debe depender de la cuenta (guardar en la nube, exportes, actualizaciones).
 - Lo que fue público antes (versiones viejas de este repo) puede haber sido copiado.
-- Supabase manda por defecto muy pocos correos por hora y solo a miembros del equipo. Para el lanzamiento hay que configurar SMTP propio (Supabase → Authentication → Emails → SMTP).
-- Fuera de claude.ai la tienda, los eventos y los pedidos arrancan vacíos hasta conectarlos a Supabase (ver `docs/contexto-bodega-collective.md` §4).
+- Correos: salen por el SMTP de Resend desde `accounts@bodegacollective.net`, con un límite de 60 por hora.
 
 ## Pendiente
 
-- Conectar la pasarela de pago para que la membresía se active sola al pagar.
-- SMTP propio para los correos.
-- Studio: subir los 44 modelos de props (ver repo `bdga-studio`).
+- Poner las llaves de Wompi en la web y hacer un pago de prueba.
+- Textos legales (términos, privacidad, envíos, contacto): siguen en borrador.
 - Beat Vault: conectar su biblioteca a Supabase (ver repo `bdga-beat-vault`).
 - Optimizar peso de `img/` (~35 MB).
 

@@ -5,6 +5,6 @@
 set -e
 rm -rf dist
 mkdir -p dist
-cp index.html 404.html .nojekyll _headers dist/
+cp index.html 404.html _headers dist/
 cp -R img js css fonts dist/
 echo "dist/ listo: $(find dist -type f | wc -l) archivos"

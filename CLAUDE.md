@@ -30,5 +30,6 @@ Respuestas en español. Claude mantiene la web y las apps.
 - Correos de la cuenta: Supabase → SMTP de Resend (`smtp.resend.com`, remitente `accounts@bodegacollective.net`, dominio verificado con DNS en Cloudflare). Las respuestas a `accounts@` y `hola@` se reenvían al Gmail con Cloudflare Email Routing. La llave de Resend la pone el proxy (`api.resend.com`).
 - Estilo: «Eclipse» (`css/eclipse.css` + `fonts/`), capa encima del CSS de `index.html`. Sin azul y sin cursiva en
   los subtítulos de las tarjetas; la cursiva Cormorant es solo acento (Collective y pie). Copia del estilo anterior en `docs/estilos-v1/`.
+- Antes de publicar un cambio de la web: `python3 tools/revisar.py` (debe decir «Todo limpio»).
 - Agregar una app nueva: tile en `COLL` de `index.html` (id, title, sub, cover), portada en `img/`,
   repo propio y, si no es gratis, nada más: `can_open_app` ya exige membresía.
