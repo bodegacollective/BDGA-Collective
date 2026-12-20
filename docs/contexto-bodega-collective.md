@@ -15,18 +15,24 @@ idioma EN/ES (`var lang`, se guarda en localStorage) y diseño para móvil y esc
    Al elegir una se abre su ticket (`.ws`) con el botón "Enter …".
 4. **SKIP** entra directo. El intro avisa con los eventos `bcreveal`, `bcenter` y `bcreset`.
 
-## 3. Secciones (rutas con `#`, ver `route()`)
-- **Tienda:** `#grid`, ficha `#p-<id>`, `#cart`, `#checkout`, `#order`. Filtros Music / Film / Merchandise.
-- **Gallery:** `#collections`, rollo `#c-<id>` y visor `#lb`. Rollos en `COLL`:
+## 3. Secciones (direcciones limpias, ver `route()`, `h2p()` y `p2h()`)
+Por dentro cada sección tiene una clave corta (`p-<id>`, `events`…). `bcH()` la saca de la dirección y
+`bcGo(clave)` navega con `history.pushState` (evento `bcroute`). Los links viejos con `#` se pasan solos a
+la dirección nueva. `_redirects` hace que Cloudflare sirva `index.html` en estas rutas (lo demás da 404), y
+`<base href="/">` mantiene bien las rutas de `img/`, `js/`, `css/` y `fonts/`.
+- **Tienda:** `/`, ficha `/shop/<id>` (`p-<id>`), `/cart`, `/checkout`, `/order`. Filtros Music / Film / Merchandise.
+- **Gallery:** `/gallery` (`collections`), rollo `/gallery/<id>` (`c-<id>`) y visor `#lb`. Rollos en `COLL`:
   CineStill 800T (`img/r1-01…40`), Fujifilm 200 (`img/r2-01…66`), Kodak Vision 500T (`img/r3-01…36`).
-- **Interactive:** `#interactive`. Cada app es una entrada de `COLL` con `tool:true`; se abre en `#c-<id>`
-  dentro de un iframe (`#smpf`); `js/bdga-membership.js` pinta ahí la pantalla de acceso, revisa el
-  permiso y carga la app desde Supabase o desde la caché del navegador.
-- **Events:** `#events`, evento `#e-<id>`, formularios admin `#upload-event` y `#edit-event-<id>`.
-- **Collective:** `#about`, manifiesto que se enciende con el scroll.
-- **Legal:** `#legal-<terms|privacy|shipping|contact>` (textos todavía en borrador).
-- **Cuenta y admin:** `#account`, `#inventory` (productos, eventos, pedidos). El panel de cuenta,
+- **Interactive:** `/interactive`. Cada app es una entrada de `COLL` con `tool:true`; se abre en
+  `/interactive/<id>` (`c-<id>`) dentro de un iframe (`#smpf`); `js/bdga-membership.js` pinta ahí la
+  pantalla de acceso, revisa el permiso y carga la app desde Supabase o desde la caché del navegador.
+- **Events:** `/events`, evento `/events/<id>` (`e-<id>`), formularios admin `/inventory/new-event`
+  (`upload-event`) y `/inventory/event/<id>` (`edit-event-<id>`).
+- **Collective:** `/collective` (`about`; `/about` también sirve), manifiesto que se enciende con el scroll.
+- **Legal:** `/legal/<terms|privacy|shipping|contact>` (`legal-…`, textos todavía en borrador).
+- **Cuenta y admin:** `/account`, `/inventory` (productos, eventos, pedidos). El panel de cuenta,
   membresías y pagos está en `js/bdga-membership.js`.
+- Sección nueva: agregarla en `route()`, en `h2p()`/`p2h()` si su dirección no es `/<clave>`, y en `_redirects`.
 
 ## 4. Datos
 `js/bdga-shop.js` crea `window.claude.use("db" | "assets" | "user")` sobre Supabase, con la misma forma que

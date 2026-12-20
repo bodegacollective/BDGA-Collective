@@ -43,7 +43,7 @@
   }
   /* Lleva al checkout de Wompi con lo que devolvió la base (monto y firma). */
   function goWompi(d) {
-    var back = location.origin + location.pathname + "?pago=" + encodeURIComponent(d.reference);
+    var back = location.origin + "/?pago=" + encodeURIComponent(d.reference);
     var q = [["public-key", d.public_key], ["currency", d.currency], ["amount-in-cents", d.amount_cents], ["reference", d.reference],
              ["signature:integrity", d.signature], ["redirect-url", back]];
     var em = session && session.user && session.user.email; if (em) q.push(["customer-data:email", em]);
@@ -131,7 +131,7 @@
   var ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
   function tc(x) { try { return typeof window.tcase === "function" ? window.tcase(x) : x; } catch (e) { return x; } }
   function tx(x) { try { return typeof window.t === "function" ? window.t(x) : x; } catch (e) { return x; } }
-  function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+  function abs(u) { try { return new URL(u, document.baseURI).href; } catch (e) { return u; } }
   function btn(a, label, cls, extra) { return '<button class="bm-b' + (cls ? " " + cls : "") + '"' + (a ? ' data-a="' + a + '"' : ' type="submit"') + (extra || "") + (busy ? " disabled" : "") + "><span>" + label + "</span>" + ARR + "</button>"; }
   function artHtml() {
     var c = ctxApp, free = c && c.id === "sampler";
@@ -340,7 +340,7 @@
       try { await payStart("pay_membership_start"); } catch (x) { busy = false; msg = { k: "e", t: errText(x) }; render(); }
       return;
     }
-    if (a === "go") { hide(); location.hash = b.dataset.h; return; }
+    if (a === "go") { hide(); if (window.bcGo) window.bcGo(b.dataset.h); else location.hash = b.dataset.h; return; }
     if (a === "signout") { await sb.auth.signOut(); return; }
     if (a === "grant") {
       b.disabled = true;
@@ -387,7 +387,7 @@
     }
     busy = true; msg = null; render();
     var emv = em ? em.value.trim() : "", pwv = pw ? pw.value : "";
-    var back = location.origin + location.pathname;
+    var back = location.origin + "/";
     try {
       var r;
       if (f === "signin") r = await sb.auth.signInWithPassword({ email: emv, password: pwv });

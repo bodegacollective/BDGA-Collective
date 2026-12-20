@@ -1,0 +1,19 @@
+# Direcciones limpias de la web: todas se sirven con index.html (la ruta la resuelve la página).
+# Lo que no esté aquí ni exista como archivo cae en 404.html.
+/shop            /index.html 200
+/shop/*          /index.html 200
+/cart            /index.html 200
+/checkout        /index.html 200
+/order           /index.html 200
+/account         /index.html 200
+/collective      /index.html 200
+/about           /index.html 200
+/gallery         /index.html 200
+/gallery/*       /index.html 200
+/interactive     /index.html 200
+/interactive/*   /index.html 200
+/events          /index.html 200
+/events/*        /index.html 200
+/legal/*         /index.html 200
+/inventory       /index.html 200
+/inventory/*     /index.html 200
