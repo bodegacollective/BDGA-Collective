@@ -1,0 +1,158 @@
+/* =====================================================================
+   Estilo «Eclipse» · Bodega Collective
+   Grafito y plata, halo difuso, Geist + Geist Mono, y una cursiva
+   Cormorant solo como acento (página Collective y pie). Sin azul.
+
+   Es una capa encima del estilo anterior, que sigue intacto dentro de
+   index.html. Para volver al estilo anterior: quitar la línea
+   <link rel="stylesheet" href="css/eclipse.css"> de index.html
+   (o ver la etiqueta de git «estilos-v1»).
+   ===================================================================== */
+
+/* ---- Fuentes (alojadas aquí, licencia OFL) ----
+   Los nombres viejos (Helvetica Neue, Arial Black, Courier New, Times)
+   apuntan a las fuentes nuevas, así todo el sitio cambia de una vez. */
+@font-face{font-family:"Geist";src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-italic.woff2) format("woff2");font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:"Helvetica Neue";src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Helvetica";src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Arial";src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Arial Black";src:url(../fonts/geist-600.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Courier New";src:url(../fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Times New Roman";src:url(../fonts/cormorant-italic.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Times";src:url(../fonts/cormorant-italic.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* ---- Colores ---- */
+:root{--bg:#F2F2F3;--ink:#15171A;--mute:#6B6E74;--line:#DCDDE0;--acc:#15171A;--sf:#FFFFFF;
+  --e-bg:#0D0E10;--e-sf:#15171A;--e-line:#25272C;--e-gray:#8B8E94;--e-ink:#DADCDF;
+  --f-s:"Geist","Helvetica Neue",Arial,sans-serif;--f-m:"Geist Mono",ui-monospace,Menlo,monospace;--f-i:"Cormorant","Times New Roman",serif;
+  --r:12px;--r-s:8px}
+html[data-theme="dark"]{--bg:#0D0E10;--ink:#DADCDF;--mute:#8B8E94;--line:#25272C;--acc:#DADCDF;--sf:#15171A}
+
+body{font-family:var(--f-s);font-size:15px;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html[data-theme="dark"] body{background:radial-gradient(1100px 680px at 88% -8%,rgba(218,220,223,.07),transparent 62%),radial-gradient(900px 600px at -10% 110%,rgba(218,220,223,.035),transparent 60%),var(--bg);background-attachment:fixed}
+::selection{background:var(--ink);color:var(--bg)}
+
+/* ---- Títulos: Geist, sin cursiva, tracking cerrado ---- */
+h1,h2{letter-spacing:-.03em}
+h1{font-weight:600}
+.info h2,.dhead h2,.line h2{font-family:var(--f-s)!important;font-style:normal!important;font-weight:500!important;text-transform:none!important;letter-spacing:-.02em!important}
+.info h2{font-size:clamp(15px,1.4vw,19px)}
+.dhead h2{font-weight:600!important;letter-spacing:-.035em!important}
+.ihead h1,#account .dhead h2,#inventory .dhead h2,#evup .dhead h2{font-weight:600;letter-spacing:-.04em;text-transform:none}
+.mtext p.aname{font-weight:600;letter-spacing:-.02em}
+.mtext p.dim{color:var(--mute)}
+
+/* Subtítulos de tarjetas y portadas: sin cursiva, gris tranquilo */
+.ihead p,.itile em,.cban h2,#gallery .dhead h2{font-family:var(--f-s)!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.005em!important;text-transform:none!important}
+.ihead p{font-size:clamp(15px,1.6vw,19px);color:var(--mute)}
+.itile em{font-size:clamp(13px,1.15vw,15px);color:rgba(218,220,223,.62);margin-top:6px}
+.cban h2{font-size:clamp(14px,1.4vw,18px);color:rgba(218,220,223,.7);margin-top:6px}
+#gallery .dhead h2{font-size:clamp(15px,1.6vw,19px);color:var(--mute)}
+
+/* Titulares de eventos, legal y tarjetas: Geist (sin cursiva) */
+.evdt b,.evmain h2,.evinfo .evh,.evlu span,.evcdate b,.evcs,.evcb h2,.lg h1{font-family:var(--f-s)!important;font-style:normal!important;font-weight:600!important;letter-spacing:-.035em!important}
+.cban h1{font-weight:600;letter-spacing:-.035em}
+.itile h2{font-weight:600;letter-spacing:-.03em}
+
+/* Cursiva fina: solo como acento editorial */
+.ft-nav span,.ab-b1,.ab-b2,.ab-man p,.ab-rt,.ab-cta>p,.ab-cta>h3,.ab-bb{font-family:var(--f-i)!important;font-weight:400}
+.ab-man p,.ab-cta>h3{font-weight:300}
+
+/* ---- Etiquetas: Geist Mono, mayúsculas, aire ---- */
+.cban .cnum,.cban .cmeta,.gmeta dt,.gph figcaption,.lbc,.elh,.evtop,.evdt span,.evf small,.evpr2 small,.evinfo h3,.evcdate i,.evcv,.ups h3 em,.ab-top,.ab-tag,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption,.ab-seal text{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
+.itile .itop{font-size:11px;text-transform:uppercase;color:rgba(218,220,223,.8)}
+.gmeta dt,.gph figcaption{color:var(--mute)}
+
+/* ---- Cabecera: grafito traslúcido ---- */
+header.hd,html:not([data-theme="dark"]) header.hd{--bg:#0D0E10;--ink:#DADCDF;--mute:#8B8E94;--line:#25272C;--acc:#DADCDF;background:rgba(13,14,16,.86);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);color:#DADCDF;border-bottom:1px solid #25272C}
+.hd .hnav button{font-weight:500;letter-spacing:-.005em}
+.hd #shopnow,.hd #colllink,.hd #intlink,.hd #evlink,.hd #aboutlink{letter-spacing:-.005em}
+.hd #aboutlink,html:not([data-theme="dark"]) .hd #aboutlink,html[data-theme="dark"] .hd #aboutlink{color:#8B8E94}
+.sub{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* ---- Superficies ---- */
+.tile{border-radius:var(--r);border-color:var(--line);background:var(--sf)}
+.info,html[data-theme="dark"] .info{background:var(--sf);color:var(--ink);border-top-color:var(--line)}
+.tile.link:hover{outline:1px solid var(--mute);outline-offset:0}
+.sum,.iform,.pay,.ist,.v,.menu{border-radius:var(--r);border-color:var(--line);background:var(--sf)}
+.menu{overflow:hidden}
+.thumb,.fi img,.ith,.acard img{border-radius:var(--r-s)}
+.acard img{border-radius:50%}
+input,select,textarea,.search,.ost select{border-radius:10px;border-color:var(--line);background:var(--sf)}
+.hd .search{background:#15171A;border-color:#25272C}
+input:focus,select:focus,textarea:focus{border-color:var(--mute);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 8%,transparent)}
+
+/* ---- Botones: plata con letra mono ---- */
+.add,html[data-theme="dark"] .add{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:10px;font-family:var(--f-m);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px}
+.add:hover:not(:disabled),html[data-theme="dark"] .add:hover:not(:disabled){background:transparent;color:var(--ink);border-color:var(--ink)}
+.sum .add{padding:14px}
+.ibox .add,.ab-cta .add,html[data-theme="dark"] .ab-cta .add{background:#DADCDF;color:#0D0E10;border-color:#DADCDF}
+.tag,html[data-theme="dark"] .tag{background:rgba(13,14,16,.72);color:#DADCDF;border:1px solid rgba(218,220,223,.18);border-radius:999px;font-family:var(--f-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cart .cn{background:var(--ink);color:var(--bg)}
+#cartmsg{background:var(--ink);color:var(--bg);font-family:var(--f-m);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.qty button{border-radius:8px}
+html[data-theme="dark"] .menu button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+html[data-theme="dark"] .evcat{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---- Interactive: tarjetas con aire y esquinas suaves ---- */
+.igrid{gap:12px;padding:12px clamp(12px,2vw,28px) 28px}
+.itile,.itile+.itile{border:1px solid var(--line);border-radius:14px}
+.itile.dark{background:#0D0E10;color:#DADCDF}
+.itile h2{color:#ECEDEF}
+#interactive .itile:hover{box-shadow:0 0 0 1px rgba(218,220,223,.28),0 30px 80px -30px rgba(0,0,0,.8)}
+.ab-ints .igrid{border-top:0;padding-top:4px}
+.cur span{background:#DADCDF;color:#0D0E10}
+
+/* ---- Galería ---- */
+.cban{background:#0D0E10}
+.cban .cnum,.cban .cmeta{color:rgba(218,220,223,.75);font-size:11px}
+
+/* ---- Collective, intro y bloques oscuros fijos ---- */
+.ab-hero,.intro{background:#0D0E10;color:#DADCDF}
+.ab-top{color:#8B8E94}
+
+/* ---- Pie ---- */
+.ft-nav{border-top-color:var(--line)}
+.ft-nav button:hover,.ft-nav button:focus-visible{background:var(--ink);color:var(--bg)}
+
+@media (max-width:700px){.igrid{gap:10px;padding:10px 10px 24px}}
+@media (max-width:820px){.hd #aboutlink.on,html:not([data-theme="dark"]) .hd #aboutlink.on{color:#0D0E10}}
+
+/* ---- Cuenta (ventana de la membresía) ---- */
+html .bm-ov{background:rgba(8,9,10,.62)}
+html .bm-p{border:1px solid var(--line);border-radius:18px;background:var(--sf);box-shadow:0 50px 120px -40px rgba(0,0,0,.85)}
+html .bm-art{background:#0D0E10}
+html .bm-top,html .bm-k,html .bm-pill,html .bm-tag,html .bm-tabs button,html .bm-menu button.q{font-family:var(--f-m);font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+html .bm-top{font-size:11px;color:rgba(218,220,223,.8)}
+html .bm-p h2{font-weight:600;letter-spacing:-.04em;text-transform:none}
+html .bm-sub,html .bm-bot em,html .bm-card em{font-family:var(--f-s);font-style:normal;font-weight:400;letter-spacing:-.005em;color:var(--mute);font-size:clamp(14px,1.3vw,16px)}
+html .bm-bot em,html .bm-card em{color:rgba(218,220,223,.65)}
+html .bm-bot h3,html .bm-card h3{font-weight:600;letter-spacing:-.03em;text-transform:none}
+html .bm-p input{font-family:var(--f-s)}
+html .bm-b{border-radius:12px;font-family:var(--f-m);font-weight:500;font-size:12px;letter-spacing:.14em}
+html .bm-b:hover:not(:disabled){background:transparent}
+html .bm-m,html .bm-st{border-radius:10px}
+html .bm-card{border-radius:14px;background:#0D0E10}
+html .bm-tag{border-radius:999px}
+html .bm-menu button{font-weight:500;letter-spacing:-.01em}
+html .bm-p input,html .bm-p input:focus{background:transparent;border-radius:0;box-shadow:none}
+html .bm-menu button{text-transform:none}
+
+/* ---- Barra superior de las apps ---- */
+.smpwrap.fs .smpbar{background:#0D0E10;color:#DADCDF;border-bottom:1px solid #25272C;font-family:var(--f-m);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.smpwrap.fs .smpbar b{font-weight:500}
+.smpwrap.fs .smpbar button{border:1px solid #25272C;border-radius:10px;background:#15171A;color:#DADCDF;font-family:var(--f-m);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.smpwrap.fs .smpbar button:hover{border-color:#8B8E94}
+
+/* ---- Eventos ---- */
+.evc{border-radius:var(--r);overflow:hidden;background:var(--sf)}
+.evc:hover{border-color:var(--mute)}
+.evci{background:#15171A}
+.evcdate{background:#DADCDF;color:#0D0E10;border:0;border-radius:10px}
+.evcplus{background:#DADCDF;color:#0D0E10}
+.evco{background:rgba(13,14,16,.94);color:#DADCDF}
+.evcat,html[data-theme="dark"] .evcat,.evco .evcat{border-radius:999px;font-family:var(--f-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
+.elh{border-bottom-color:var(--line)}
+html:not([data-theme="dark"]) header.hd{background:rgba(13,14,16,.95)}
