@@ -324,22 +324,24 @@
       btns = B("parent.BDGA.retry()", T("Try again", "Reintentar"));
     }
     var cover = c.cover ? abs(c.cover) : "";
-    var F = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+    var F = "Geist,'Helvetica Neue',Helvetica,Arial,sans-serif", M = "'Geist Mono',ui-monospace,Menlo,monospace";
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' +
-      "html,body{height:100%;margin:0;background:#000;color:#fff;font:16px/1.5 " + F + ";overflow:hidden}" +
-      ".bg{position:fixed;inset:0;background:#000" + (cover ? ' url("' + esc(cover) + '") 50% 46%/cover no-repeat' : "") + ";animation:z 2.4s cubic-bezier(.16,1,.3,1) both}" +
-      ".bg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.1) 28%,rgba(0,0,0,.72) 100%),linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.15) 62%)}" +
-      ".top{position:fixed;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);top:clamp(14px,2.4vw,28px);display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;letter-spacing:.04em;animation:f 1s ease both}" +
+      "@font-face{font-family:Geist;src:url(" + abs("fonts/geist.woff2") + ") format('woff2');font-weight:100 900;font-display:swap}" +
+      "@font-face{font-family:'Geist Mono';src:url(" + abs("fonts/geist-mono.woff2") + ") format('woff2');font-weight:100 900;font-display:swap}" +
+      "html,body{height:100%;margin:0;background:#0D0E10;color:#DADCDF;font:16px/1.5 " + F + ";-webkit-font-smoothing:antialiased;overflow:hidden}" +
+      ".bg{position:fixed;inset:0;background:#0D0E10" + (cover ? ' url("' + esc(cover) + '") 50% 46%/cover no-repeat' : "") + ";animation:z 2.4s cubic-bezier(.16,1,.3,1) both}" +
+      ".bg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.1) 28%,rgba(13,14,16,.76) 100%),linear-gradient(0deg,rgba(13,14,16,.92),rgba(13,14,16,.15) 62%)}" +
+      ".top{position:fixed;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);top:clamp(14px,2.4vw,28px);display:flex;justify-content:space-between;gap:12px;font:400 11px/1 " + M + ";letter-spacing:.16em;text-transform:uppercase;color:rgba(218,220,223,.78);animation:f 1s ease both}" +
       "main{position:fixed;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);bottom:clamp(22px,4.5vw,56px);max-width:760px}" +
-      "h1{font:800 clamp(36px,6.4vw,84px)/.92 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:-.025em;margin:0}" +
-      "em{display:block;font:italic 400 clamp(19px,2.4vw,30px)/1.1 'Times New Roman',Times,serif;letter-spacing:.03em;margin:10px 0 16px}" +
-      "p{max-width:470px;color:rgba(255,255,255,.8);margin:0 0 24px}" +
+      "h1{font:600 clamp(40px,6.6vw,88px)/.95 " + F + ";letter-spacing:-.045em;margin:0;color:#ECEDEF}" +
+      "em{display:block;font:400 clamp(16px,1.7vw,20px)/1.3 " + F + ";font-style:normal;letter-spacing:-.005em;color:#8B8E94;margin:10px 0 16px}" +
+      "p{max-width:470px;color:rgba(218,220,223,.78);margin:0 0 24px}" +
       ".b{display:flex;flex-wrap:wrap;gap:10px}" +
-      "button{display:inline-flex;align-items:center;gap:16px;min-height:52px;padding:0 22px;border:1px solid #fff;background:#fff;color:#000;font:700 13px/1 " + F + ";letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}" +
-      "button:hover{background:transparent;color:#fff}button.o{background:rgba(0,0,0,.28);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}button.o:hover{background:#fff;color:#000}" +
-      "button:focus-visible{outline:2px solid #fff;outline-offset:3px}button svg{transition:transform .3s}button:hover svg{transform:translate(3px,-3px)}" +
+      "button{display:inline-flex;align-items:center;gap:16px;min-height:50px;padding:0 20px;border:1px solid #DADCDF;border-radius:12px;background:#DADCDF;color:#0D0E10;font:500 12px/1 " + M + ";letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}" +
+      "button:hover{background:transparent;color:#DADCDF}button.o{background:rgba(21,23,26,.55);border-color:rgba(218,220,223,.22);color:#DADCDF;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}button.o:hover{background:#DADCDF;color:#0D0E10;border-color:#DADCDF}" +
+      "button:focus-visible{outline:2px solid #DADCDF;outline-offset:3px}button svg{transition:transform .3s}button:hover svg{transform:translate(3px,-3px)}" +
       "main>*{animation:u .95s cubic-bezier(.16,1,.3,1) both}main>:nth-child(2){animation-delay:.08s}main>:nth-child(3){animation-delay:.16s}main>:nth-child(4){animation-delay:.24s}" +
-      ".bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.14);overflow:hidden}.bar:after{content:'';position:absolute;top:0;bottom:0;width:32%;background:#fff;animation:l 1.3s cubic-bezier(.6,0,.4,1) infinite}" +
+      ".bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:rgba(218,220,223,.12);overflow:hidden}.bar:after{content:'';position:absolute;top:0;bottom:0;width:32%;background:#DADCDF;animation:l 1.3s cubic-bezier(.6,0,.4,1) infinite}" +
       "@keyframes z{from{opacity:0;transform:scale(1.08)}}@keyframes f{from{opacity:0}}@keyframes u{from{opacity:0;transform:translateY(26px);filter:blur(6px)}}@keyframes l{from{left:-32%}to{left:100%}}" +
       "@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}" +
       '</style></head><body><div class="bg"></div><div class="top"><span>Bodega Collective</span><span>' + (free ? T("Free with an account", "Gratis con cuenta") : T("Bodega membership", "Membresía Bodega")) +

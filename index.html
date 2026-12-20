@@ -4,11 +4,11 @@
 <script>/* Las direcciones viejas (GitHub Pages, Netlify, pages.dev, www) mandan al dominio. */if(/^bodegacollective\.github\.io$|netlify\.app$|^bodega-collective\.pages\.dev$|^www\.bodegacollective\.net$/.test(location.hostname))location.replace("https://bodegacollective.net/"+location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{if(localStorage.getItem("bc-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<script>try{if(localStorage.getItem("bc-theme")!=="light")document.documentElement.setAttribute("data-theme","dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <title>Bodega Collective</title>
 <meta name="claude:search" content="Bodega Collective is an online shop and collective site for independent music, film and merchandise. After a loading animation of the B logo, the Collective manifesto lights up word by word, then visitors pick a section (Shop, Gallery, Interactive, Events, Collective) from a stack of wallet-style cards on a black screen; the chosen card expands with a ticket stub and an Enter button. It also has galleries, interactive tools and events pages. Also called a storefront, label shop or creative collective website.">
 <meta name="description" content="Bodega Collective — independent music, film and merchandise, made by the people who sell it.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0D0E10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bodega Collective">
 <meta property="og:title" content="Bodega Collective">
@@ -961,6 +961,8 @@ button{text-transform:capitalize}
 .wman.gone{opacity:0!important;transform:translate(-50%,calc(-50% - 36px));filter:blur(6px);pointer-events:none!important}
 .intro.man .wl,.intro.man .whint{opacity:0!important;pointer-events:none!important}
 </style>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/eclipse.css">
 </head>
 <body>
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Bodega Collective">
