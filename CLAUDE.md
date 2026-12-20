@@ -27,6 +27,6 @@ Respuestas en español. Claude mantiene la web y las apps.
 - Cambios de base de datos: nueva migración numerada en `supabase/migrations/` y aplicarla con la
   Management API (`POST /v1/projects/<ref>/database/query`).
 - Pagos con Wompi: `0005_wompi.sql` + Edge Function `wompi-webhook`. Llaves y precios desde la web (cuenta → Pagos), nunca por chat.
-- Correos de la cuenta: Supabase → SMTP de Resend (`smtp.resend.com`, remitente `hola@bodegacollective.net`, dominio verificado con DNS en Cloudflare). La llave de Resend la pone el proxy (`api.resend.com`).
+- Correos de la cuenta: Supabase → SMTP de Resend (`smtp.resend.com`, remitente `hola@bodegacollective.net`, dominio verificado con DNS en Cloudflare). Las respuestas a `hola@` se reenvían al Gmail con Cloudflare Email Routing. La llave de Resend la pone el proxy (`api.resend.com`).
 - Agregar una app nueva: tile en `COLL` de `index.html` (id, title, sub, cover), portada en `img/`,
   repo propio y, si no es gratis, nada más: `can_open_app` ya exige membresía.
