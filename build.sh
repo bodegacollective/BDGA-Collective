@@ -5,7 +5,7 @@
 set -e
 rm -rf dist
 mkdir -p dist
-cp index.html 404.html _headers dist/
+cp index.html 404.html _headers _redirects dist/
 cp -R img js css fonts dist/
 # Versión en los enlaces a js/ y css/: cada publicación obliga al navegador a bajar los archivos nuevos.
 V=$(printf %s "${CF_PAGES_COMMIT_SHA:-$(date +%s)}" | cut -c1-8)

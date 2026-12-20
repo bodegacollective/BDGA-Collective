@@ -158,7 +158,7 @@
   sb().then(function (c) {
     c.auth.onAuthStateChange(function (ev, s) {
       var u = s && s.user ? s.user.id : null;
-      if (meKnown && (ev === "SIGNED_IN" || ev === "SIGNED_OUT") && u !== meUid && !/^#c-/.test(location.hash)) {
+      if (meKnown && (ev === "SIGNED_IN" || ev === "SIGNED_OUT") && u !== meUid && !/^#c-/.test(window.bcH ? window.bcH() : location.hash)) {
         setTimeout(function () { location.reload(); }, 300);
       }
     });
