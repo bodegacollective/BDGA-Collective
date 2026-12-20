@@ -27,6 +27,7 @@ Respuestas en español. Claude mantiene la web y las apps.
 - Cambios de base de datos: nueva migración numerada en `supabase/migrations/` y aplicarla con la
   Management API (`POST /v1/projects/<ref>/database/query`).
 - Pagos con Wompi: `0005_wompi.sql` + Edge Function `wompi-webhook`. Llaves y precios desde la web (cuenta → Pagos), nunca por chat.
+- Vendedores (opción A): `0006_vendedores.sql`. Cada vendedor cobra con su propio Wompi (llaves desde la web, cuenta → Vendedores y comisiones); Bodega factura la comisión mensual.
 - Correos de la cuenta: Supabase → SMTP de Resend (`smtp.resend.com`, remitente `accounts@bodegacollective.net`, dominio verificado con DNS en Cloudflare). Las respuestas a `accounts@` y `hola@` se reenvían al Gmail con Cloudflare Email Routing. La llave de Resend la pone el proxy (`api.resend.com`).
 - Estilo: «Eclipse» (`css/eclipse.css` + `fonts/`), capa encima del CSS de `index.html`. Sin azul y sin cursiva en
   los subtítulos de las tarjetas; la cursiva Cormorant es solo acento (Collective y pie). Copia del estilo anterior en `docs/estilos-v1/`.
