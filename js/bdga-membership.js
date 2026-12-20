@@ -53,27 +53,7 @@
 
   /* ── Estilos ── */
   var css = document.createElement("style");
-  css.textContent =
-    ".bm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}" +
-    ".bm-ov[hidden]{display:none}" +
-    ".bm-p{width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#0b0b0b;color:#f2f2f0;border:1px solid #2a2a2a;padding:28px 24px 24px;font:15px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;position:relative}" +
-    ".bm-p.wide{width:min(760px,100%)}" +
-    ".bm-p h2{font:italic 400 34px/1.05 'Times New Roman',Times,serif;margin:0 0 6px}" +
-    ".bm-p p{margin:8px 0;color:#bdbdb8}.bm-p p b{color:#f2f2f0}" +
-    ".bm-p label{display:block;font-size:13px;color:#9a9a95;margin:14px 0 6px}" +
-    ".bm-p input{width:100%;box-sizing:border-box;height:46px;padding:0 12px;font-size:16px;background:#141414;color:#fff;border:1px solid #333;border-radius:0}" +
-    ".bm-p input:focus{outline:2px solid #fff;outline-offset:1px}" +
-    ".bm-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #f2f2f0;background:#f2f2f0;color:#0b0b0b;font:600 14px 'Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer;margin:16px 8px 0 0}" +
-    ".bm-b.o{background:transparent;color:#f2f2f0}.bm-b.s{min-height:36px;padding:0 12px;margin:0 0 0 6px;font-size:13px}.bm-b.r{border-color:#e5484d;color:#e5484d;background:transparent}" +
-    ".bm-b:disabled{opacity:.5;cursor:wait}.bm-b:focus-visible,.bm-l:focus-visible,.bm-x:focus-visible{outline:2px solid #fff;outline-offset:2px}" +
-    ".bm-l{background:none;border:0;color:#f2f2f0;text-decoration:underline;cursor:pointer;font:inherit;padding:10px 0;margin-right:16px}" +
-    ".bm-x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;color:#f2f2f0;font-size:24px;cursor:pointer}" +
-    ".bm-m{margin-top:14px;padding:10px 12px;border:1px solid #333;font-size:14px}.bm-m.e{border-color:#e5484d;color:#ffb3b5}.bm-m.k{border-color:#3e9b5f;color:#b5f0c8}" +
-    ".bm-st{display:flex;align-items:center;gap:10px;margin:16px 0 4px;padding:14px;border:1px solid #2a2a2a}.bm-dot{width:10px;height:10px;border-radius:50%;background:#555;flex:none}.bm-dot.on{background:#3e9b5f}" +
-    ".bm-rows{margin-top:14px;border-top:1px solid #2a2a2a}.bm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid #2a2a2a}" +
-    ".bm-row .em{flex:1 1 220px;overflow-wrap:anywhere}.bm-row small{display:block;color:#9a9a95}" +
-    ".bm-tag{font-size:12px;padding:2px 8px;border:1px solid #444;color:#bdbdb8}.bm-tag.on{border-color:#3e9b5f;color:#b5f0c8}" +
-    "#acct.bm-on{position:relative}#acct.bm-on::after{content:'';position:absolute;top:4px;right:2px;width:7px;height:7px;border-radius:50%;background:#3e9b5f}";
+  css.textContent = ".bm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;animation:bmFade .35s ease}.bm-ov[hidden]{display:none}.bm-p{--b:var(--bg,#fff);--i:var(--ink,#000);--l:var(--line,#dcdcdc);position:relative;width:min(470px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--b);color:var(--i);border:1px solid var(--i);font:15px/1.5 \"Helvetica Neue\",Helvetica,Arial,sans-serif;animation:bmIn .7s cubic-bezier(.16,1,.3,1);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}.bm-p.art{width:min(960px,100%)}.bm-p.wide{width:min(820px,100%)}.bm-g{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(620px,calc(100vh - 34px))}.bm-art{position:relative;overflow:hidden;background:#000;color:#fff;isolation:isolate;min-height:220px}.bm-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:-2}.bm-art:after{content:\"\";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 34%,rgba(0,0,0,.62) 100%),linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 46%)}.bm-top{position:absolute;left:clamp(16px,2vw,26px);right:clamp(16px,2vw,26px);top:clamp(14px,2vw,22px);display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;letter-spacing:.04em}.bm-bot{position:absolute;left:clamp(16px,2vw,26px);right:clamp(16px,2vw,26px);bottom:clamp(16px,2vw,24px)}.bm-bot h3{font:800 clamp(24px,3vw,38px)/1 \"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.01em;margin:0}.bm-bot em{display:block;margin-top:6px;font:italic 400 clamp(16px,1.6vw,21px)/1.15 \"Times New Roman\",Times,serif;letter-spacing:.03em}.bm-body{padding:clamp(26px,3.6vw,46px);display:flex;flex-direction:column;justify-content:center;min-width:0}.bm-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin:0 0 14px}.bm-p h2{font:800 clamp(30px,3.8vw,46px)/.95 \"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 10px;overflow-wrap:anywhere}.bm-sub{font:italic 400 clamp(18px,1.9vw,23px)/1.2 \"Times New Roman\",Times,serif;letter-spacing:.02em;margin:0 0 6px;overflow-wrap:anywhere}.bm-p p{margin:8px 0;opacity:.72}.bm-p p b{font-weight:700}.bm-tabs{display:flex;gap:24px;border-bottom:1px solid var(--l);margin:18px 0 4px}.bm-tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 10px;color:var(--i);font:700 12px/1 \"Helvetica Neue\",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.4;cursor:pointer;transition:opacity .25s,border-color .25s}.bm-tabs button:hover{opacity:.8}.bm-tabs button.on{opacity:1;border-color:var(--i)}.bm-p label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:20px 0 2px;opacity:.55}.bm-p input{display:block;width:100%;box-sizing:border-box;height:44px;padding:0;font:17px \"Helvetica Neue\",Helvetica,Arial,sans-serif;background:transparent;color:var(--i);border:0;border-bottom:1px solid var(--l);border-radius:0;transition:border-color .25s}.bm-p input:focus{outline:none;border-bottom-color:var(--i)}.bm-p input::placeholder{color:var(--i);opacity:.35}.bm-b{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;padding:0 20px;margin:24px 0 0;border:1px solid var(--i);background:var(--i);color:var(--b);font:700 13px/1 \"Helvetica Neue\",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:left;cursor:pointer;transition:background .25s,color .25s}.bm-b:hover:not(:disabled){background:var(--b);color:var(--i)}.bm-b svg{flex:none;transition:transform .3s}.bm-b:hover svg{transform:translate(3px,-3px)}.bm-b.o{background:transparent;color:var(--i)}.bm-b.o:hover:not(:disabled){background:var(--i);color:var(--b)}.bm-b.s{display:inline-flex;width:auto;min-height:34px;padding:0 12px;margin:0 0 0 6px;font-size:11px}.bm-b.r{border-color:#e5484d;color:#e5484d;background:transparent}.bm-b:disabled{opacity:.45;cursor:wait}.bm-b:focus-visible,.bm-l:focus-visible,.bm-x:focus-visible,.bm-tabs button:focus-visible,.bm-menu button:focus-visible{outline:2px solid var(--i);outline-offset:3px}.bm-l{background:none;border:0;color:var(--i);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:14px \"Helvetica Neue\",Helvetica,Arial,sans-serif;text-transform:none;padding:12px 0 0;margin-right:18px;opacity:.6;transition:opacity .2s}.bm-l:hover{opacity:1}.bm-x{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;background:none;border:0;color:var(--i);font-size:28px;line-height:1;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1)}.bm-x:hover{transform:rotate(90deg)}.bm-m{margin-top:16px;padding:12px 14px;border:1px solid var(--l);font-size:14px}.bm-m.e{border-color:#e5484d;color:#e5484d}.bm-m.k{border-color:#2f9e5a;color:#2f9e5a}.bm-card{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--l);background:#000;color:#fff;margin:20px 0 4px;padding:18px 20px;aspect-ratio:1.75;display:flex;flex-direction:column;justify-content:space-between}.bm-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);opacity:.55;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.bm-card:hover img{transform:scale(1.05)}.bm-card:after{content:\"\";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.05) 70%)}.bm-card .t{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.bm-card h3{font:800 clamp(24px,3.2vw,32px)/1 \"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin:0}.bm-card em{display:block;margin-top:4px;font:italic 400 18px/1.2 \"Times New Roman\",Times,serif}.bm-pill{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.bm-dot{width:8px;height:8px;border-radius:50%;background:#8a8a8a;flex:none}.bm-dot.on{background:#3ecf6e;box-shadow:0 0 0 4px rgba(62,207,110,.22)}.bm-menu{margin-top:22px;border-top:1px solid var(--l)}.bm-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--l);color:var(--i);padding:17px 0;font:800 15px/1 \"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.005em;text-transform:uppercase;text-align:left;cursor:pointer}.bm-menu button span{transition:transform .4s cubic-bezier(.16,1,.3,1)}.bm-menu button:hover span{transform:translateX(8px)}.bm-menu button svg{flex:none;transition:transform .3s}.bm-menu button:hover svg{transform:translate(3px,-3px)}.bm-menu button.q{font:700 12px/1 \"Helvetica Neue\",Helvetica,Arial,sans-serif;letter-spacing:.1em;opacity:.55}.bm-menu button.q:hover{opacity:1}.bm-st{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--l)}.bm-rows{margin-top:14px;border-top:1px solid var(--l)}.bm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--l)}.bm-row .em{flex:1 1 220px;overflow-wrap:anywhere}.bm-row small{display:block;opacity:.6}.bm-tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--l)}.bm-tag.on{border-color:#2f9e5a;color:#2f9e5a}.bm-a .bm-art img{animation:bmZoom 1.8s cubic-bezier(.16,1,.3,1) both}.bm-a .bm-bot>*,.bm-a .bm-body>*{animation:bmUp .9s cubic-bezier(.16,1,.3,1) both}.bm-a .bm-body>*:nth-child(2){animation-delay:.06s}.bm-a .bm-body>*:nth-child(3){animation-delay:.12s}.bm-a .bm-body>*:nth-child(4){animation-delay:.18s}.bm-a .bm-body>*:nth-child(5){animation-delay:.24s}.bm-a .bm-body>*:nth-child(n+6){animation-delay:.3s}.bm-a .bm-bot>*:nth-child(2){animation-delay:.12s}@keyframes bmFade{from{opacity:0}}@keyframes bmIn{from{opacity:0;transform:translateY(34px) scale(.98);filter:blur(8px)}}@keyframes bmUp{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}@keyframes bmZoom{from{transform:scale(1.14)}}@media (max-width:760px){.bm-ov{padding:0;align-items:flex-end}.bm-p,.bm-p.art,.bm-p.wide{width:100%;max-height:100vh;border-width:1px 0 0}.bm-g{grid-template-columns:1fr;min-height:0}.bm-art{height:34vh;min-height:200px}.bm-p.art .bm-x{color:#fff}.bm-art .bm-top{right:56px}}@media (prefers-reduced-motion:reduce){.bm-ov,.bm-p,.bm-p *{animation:none!important;transition:none!important}}#acct.bm-on{position:relative}#acct.bm-on::after{content:'';position:absolute;top:4px;right:2px;width:7px;height:7px;border-radius:50%;background:#3ecf6e}";
   document.head.appendChild(css);
 
   var ov = document.createElement("div");
@@ -118,7 +98,10 @@
   }
 
   /* ── Panel ── */
-  function show(v, m) { view = v || view; msg = m || null; ov.hidden = false; render(); var f = P.querySelector("input,button.bm-b"); if (f) try { f.focus(); } catch (e) {} }
+  function show(v, m) {
+    var opening = ov.hidden; view = v || view; msg = m || null; ov.hidden = false;
+    if (opening) { P.classList.add("bm-a"); clearTimeout(show.t); show.t = setTimeout(function () { P.classList.remove("bm-a"); }, 1400); }
+    render(); var f = P.querySelector("input,button.bm-b"); if (f) try { f.focus(); } catch (e) {} }
   function hide() { ov.hidden = true; msg = null; armed = null; }
 
   /* Vuelve a pintar el panel sin perder lo que la persona escribió en los campos. */
@@ -128,46 +111,60 @@
     for (var k in keep) { var i = P.querySelector("#" + k); if (i && !i.readOnly) i.value = keep[k]; }
   }
   function msgHtml() { return msg ? '<div class="bm-m ' + (msg.k || "") + '" role="status">' + esc(msg.t) + "</div>" : ""; }
-  function appName() { return pending && pending.c ? pending.c.title : ""; }
+  var ctxApp = null; /* app desde la que se abrió el panel (para la imagen y el texto) */
+  function appName() { return ctxApp ? tc(ctxApp.title) : ""; }
+  var ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+  function tc(x) { try { return typeof window.tcase === "function" ? window.tcase(x) : x; } catch (e) { return x; } }
+  function tx(x) { try { return typeof window.t === "function" ? window.t(x) : x; } catch (e) { return x; } }
+  function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+  function btn(a, label, cls, extra) { return '<button class="bm-b' + (cls ? " " + cls : "") + '"' + (a ? ' data-a="' + a + '"' : ' type="submit"') + (extra || "") + (busy ? " disabled" : "") + "><span>" + label + "</span>" + ARR + "</button>"; }
+  function artHtml() {
+    var c = ctxApp, free = c && c.id === "sampler";
+    return '<aside class="bm-art"><img alt="" src="' + esc(abs(c && c.cover ? c.cover : "img/r2-01.jpg")) + '"><div class="bm-top"><span>Bodega Collective</span><span>' +
+      (c ? (free ? T("Free with an account", "Gratis con cuenta") : T("Membership", "Membresía")) : T("Account", "Cuenta")) + '</span></div><div class="bm-bot"><h3>' +
+      esc(c ? tc(c.title) : "Bodega Collective") + "</h3><em>" + esc(c ? tx(c.sub || "") : T("Every app, one membership", "Todas las apps, una membresía")) + "</em></div></aside>";
+  }
 
   function render() {
-    var h = '<button class="bm-x" data-a="close" aria-label="' + T("Close", "Cerrar") + '">×</button>';
+    var h = "", art = view === "signin" || view === "signup" || view === "forgot" || view === "recovery";
     P.classList.toggle("wide", view === "admin" || view === "paycfg");
+    P.classList.toggle("art", art);
     if (view === "signin" || view === "signup") {
-      var up = view === "signup";
-      h += "<h2>" + (up ? T("Create account", "Crear cuenta") : T("Sign in", "Iniciar sesión")) + "</h2>";
-      if (pending && pending.c) h += "<p>" + (pending.c.id === "sampler"
-        ? T("BDGA Sampler is free with an account.", "El BDGA Sampler es gratis con una cuenta.")
-        : esc(appName()) + " " + T("is part of the Bodega membership: every app for " + PRICE + " a month.", "es parte de la membresía Bodega: todas las apps por " + PRICE + " al mes.")) + "</p>";
-      h += '<form data-f="' + view + '"><label for="bm-em">' + T("Email", "Correo") + '</label><input id="bm-em" type="email" autocomplete="email" required>' +
-        '<label for="bm-pw">' + T("Password", "Contraseña") + '</label><input id="bm-pw" type="password" minlength="8" autocomplete="' + (up ? "new-password" : "current-password") + '" required>' +
-        '<button class="bm-b" type="submit"' + (busy ? " disabled" : "") + ">" + (up ? T("Create account", "Crear cuenta") : T("Sign in", "Entrar")) + "</button></form>" + msgHtml() +
-        '<div style="margin-top:12px">' + (up ? '<button class="bm-l" data-a="signin">' + T("I already have an account", "Ya tengo cuenta") + "</button>"
-          : '<button class="bm-l" data-a="signup">' + T("Create an account", "Crear una cuenta") + '</button><button class="bm-l" data-a="forgot">' + T("Forgot your password?", "¿Olvidaste tu contraseña?") + "</button>") + "</div>";
+      var up = view === "signup", c = ctxApp;
+      h += '<p class="bm-k">Bodega Collective · ' + T("Account", "Cuenta") + "</p><h2>" + (up ? T("Join Bodega", "Únete a Bodega") : T("Welcome back", "De vuelta en Bodega")) + '</h2><p class="bm-sub">' +
+        (c ? (c.id === "sampler" ? T("BDGA Sampler is free with an account.", "El BDGA Sampler es gratis con una cuenta.")
+               : esc(appName()) + " " + T("is part of the membership: every app for " + esc(PRICE) + " a month.", "es parte de la membresía: todas las apps por " + esc(PRICE) + " al mes."))
+           : (up ? T("Free account with BDGA Sampler. Every app for " + esc(PRICE) + " a month.", "Cuenta gratis con el BDGA Sampler. Todas las apps por " + esc(PRICE) + " al mes.")
+                 : T("Sign in to open the apps and see your orders.", "Inicia sesión para abrir las apps y ver tus pedidos."))) + "</p>" +
+        '<div class="bm-tabs" role="tablist"><button type="button" role="tab" data-a="signin" aria-selected="' + !up + '"' + (up ? "" : ' class="on"') + ">" + T("Sign in", "Entrar") +
+        '</button><button type="button" role="tab" data-a="signup" aria-selected="' + up + '"' + (up ? ' class="on"' : "") + ">" + T("Create account", "Crear cuenta") + "</button></div>" +
+        '<form data-f="' + view + '"><label for="bm-em">' + T("Email", "Correo") + '</label><input id="bm-em" type="email" autocomplete="email" placeholder="' + T("you@email.com", "tu@correo.com") + '" required>' +
+        '<label for="bm-pw">' + T("Password", "Contraseña") + '</label><input id="bm-pw" type="password" minlength="8" autocomplete="' + (up ? "new-password" : "current-password") + '"' + (up ? ' placeholder="' + T("At least 8 characters", "Mínimo 8 caracteres") + '"' : "") + " required>" +
+        btn(null, up ? T("Create account", "Crear cuenta") : T("Sign in", "Entrar")) + "</form>" + msgHtml() +
+        (up ? "" : '<div><button class="bm-l" data-a="forgot">' + T("Forgot your password?", "¿Olvidaste tu contraseña?") + "</button></div>");
     } else if (view === "forgot") {
-      h += "<h2>" + T("Reset password", "Recuperar contraseña") + "</h2><p>" + T("We’ll email you a link to choose a new password.", "Te enviamos un link al correo para elegir una contraseña nueva.") + "</p>" +
-        '<form data-f="forgot"><label for="bm-em">' + T("Email", "Correo") + '</label><input id="bm-em" type="email" autocomplete="email" required><button class="bm-b" type="submit"' + (busy ? " disabled" : "") + ">" + T("Send link", "Enviar link") + "</button></form>" + msgHtml() +
-        '<button class="bm-l" data-a="signin">' + T("Back to sign in", "Volver a iniciar sesión") + "</button>";
+      h += '<p class="bm-k">Bodega Collective · ' + T("Account", "Cuenta") + "</p><h2>" + T("Reset password", "Recuperar contraseña") + '</h2><p class="bm-sub">' + T("We’ll email you a link to choose a new one.", "Te enviamos un link al correo para elegir una nueva.") + "</p>" +
+        '<form data-f="forgot"><label for="bm-em">' + T("Email", "Correo") + '</label><input id="bm-em" type="email" autocomplete="email" placeholder="' + T("you@email.com", "tu@correo.com") + '" required>' + btn(null, T("Send link", "Enviar link")) + "</form>" + msgHtml() +
+        '<div><button class="bm-l" data-a="signin">' + T("Back to sign in", "Volver a iniciar sesión") + "</button></div>";
     } else if (view === "recovery") {
-      h += "<h2>" + T("New password", "Contraseña nueva") + '</h2><form data-f="recovery"><label for="bm-pw">' + T("New password", "Contraseña nueva") + '</label><input id="bm-pw" type="password" minlength="8" autocomplete="new-password" required><button class="bm-b" type="submit"' + (busy ? " disabled" : "") + ">" + T("Save", "Guardar") + "</button></form>" + msgHtml();
+      h += '<p class="bm-k">Bodega Collective · ' + T("Account", "Cuenta") + "</p><h2>" + T("New password", "Contraseña nueva") + '</h2><p class="bm-sub">' + T("Choose it and you’re in.", "Elígela y listo.") + "</p>" +
+        '<form data-f="recovery"><label for="bm-pw">' + T("New password", "Contraseña nueva") + '</label><input id="bm-pw" type="password" minlength="8" autocomplete="new-password" placeholder="' + T("At least 8 characters", "Mínimo 8 caracteres") + '" required>' + btn(null, T("Save", "Guardar")) + "</form>" + msgHtml();
     } else if (view === "account") {
-      var on = access && access.active;
-      h += "<h2>" + T("Your account", "Tu cuenta") + "</h2><p><b>" + esc(session && session.user && session.user.email) + "</b></p>" +
-        '<div class="bm-st"><span class="bm-dot' + (on ? " on" : "") + '"></span><div>' +
-        (on ? "<b>" + T("Membership active", "Membresía activa") + "</b><br><small>" + T("Until ", "Hasta el ") + esc(fmtDate(access.period_end)) + "</small>"
-            : "<b>" + T("No membership", "Sin membresía") + "</b><br><small>" + T("Free account: BDGA Sampler", "Cuenta gratis: BDGA Sampler") + "</small>") + "</div></div>";
+      var on = access && access.active, adm = access && access.is_admin, uidS = uid() ? uid().replace(/-/g, "").slice(0, 6).toUpperCase() : "";
+      h += '<p class="bm-k">Bodega Collective · ' + T("Account", "Cuenta") + "</p><h2>" + T("Your account", "Tu cuenta") + '</h2><p class="bm-sub">' + esc(session && session.user && session.user.email) + "</p>" +
+        '<div class="bm-card"><img alt="" src="' + esc(abs("img/r1-12.jpg")) + '"><div class="t"><span>Bodega</span><span>N° ' + esc(uidS) + "</span></div><div><h3>" + T("Membership", "Membresía") + "</h3><em>" +
+        (on ? T("Every app, until ", "Todas las apps, hasta el ") + esc(fmtDate(access.period_end)) : adm ? T("Admin: every app", "Admin: todas las apps") : T("Free account · BDGA Sampler", "Cuenta gratis · BDGA Sampler")) +
+        '</em></div><span class="bm-pill"><span class="bm-dot' + (on || adm ? " on" : "") + '"></span>' + (on ? T("Active", "Activa") : adm ? "Admin" : T("Inactive", "Inactiva")) + "</span></div>";
       if (payOn()) {
-        if (!on) h += "<p>" + T("The Bodega membership opens every app for <b>" + esc(PRICE) + " a month</b>. Pay with card, Nequi, PSE and more.",
-                                  "La membresía Bodega abre todas las apps por <b>" + esc(PRICE) + " al mes</b>. Paga con tarjeta, Nequi, PSE y más.") + "</p>";
-        h += '<button class="bm-b" data-a="paymem"' + (busy ? " disabled" : "") + ">" + (on ? T("Add a month", "Sumar un mes") : T("Pay membership", "Pagar membresía")) + " · " + esc(PRICE) + "</button>";
-        if (pay.test) h += '<p><small>' + T("Test mode: no real money is charged.", "Modo de pruebas: no se cobra dinero de verdad.") + "</small></p>";
-      } else if (!on) h += "<p>" + T("The Bodega membership opens every app for <b>" + esc(PRICE) + " a month</b>. Online payment is coming soon; for now the Bodega team activates it.",
-                                "La membresía Bodega abre todas las apps por <b>" + esc(PRICE) + " al mes</b>. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.") + "</p>";
-      h += '<button class="bm-b o" data-a="go" data-h="account">' + T("My orders", "Mis pedidos") + "</button>";
-      if (access && access.is_admin) h += '<button class="bm-b" data-a="go" data-h="inventory">' + T("Manage the shop", "Administrar la tienda") + "</button>" +
-        '<button class="bm-b" data-a="admin">' + T("Membership panel", "Panel de membresías") + "</button>" +
-        '<button class="bm-b" data-a="paycfg">' + T("Payments (Wompi)", "Pagos (Wompi)") + "</button>";
-      h += '<button class="bm-b o" data-a="signout">' + T("Sign out", "Cerrar sesión") + "</button>" + msgHtml();
+        h += btn("paymem", (on ? T("Add a month", "Sumar un mes") : T("Become a member", "Hazte miembro")) + " · " + esc(PRICE));
+        if (!on) h += "<p>" + T("Card, Nequi, PSE and more, through Wompi.", "Tarjeta, Nequi, PSE y más, con Wompi.") + "</p>";
+        if (pay.test) h += "<p><small>" + T("Test mode: no real money is charged.", "Modo de pruebas: no se cobra dinero de verdad.") + "</small></p>";
+      } else if (!on && !adm) h += "<p>" + T("Every app for <b>" + esc(PRICE) + " a month</b>. Online payment is coming soon; for now the Bodega team activates it.",
+                                "Todas las apps por <b>" + esc(PRICE) + " al mes</b>. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.") + "</p>";
+      var row = function (a, label, hh, cls) { return '<button type="button"' + (cls ? ' class="' + cls + '"' : "") + ' data-a="' + a + '"' + (hh ? ' data-h="' + hh + '"' : "") + "><span>" + label + "</span>" + ARR + "</button>"; };
+      h += '<div class="bm-menu">' + row("go", T("My orders", "Mis pedidos"), "account") +
+        (adm ? row("go", T("Manage the shop", "Administrar la tienda"), "inventory") + row("admin", T("Memberships", "Membresías")) + row("paycfg", T("Payments (Wompi)", "Pagos (Wompi)")) : "") +
+        row("signout", T("Sign out", "Cerrar sesión"), null, "q") + "</div>" + msgHtml();
     } else if (view === "paying") {
       var st = payRef && payRef.status, kd = payRef && payRef.kind;
       if (!st || st === "PENDING") h += "<h2>" + T("Checking your payment", "Verificando tu pago") + "</h2><p>" + (payTries > 45
@@ -211,7 +208,8 @@
         }).join("") : "<p>" + T("No accounts found.", "No hay cuentas.") + "</p>") + "</div>" +
         '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
     }
-    P.innerHTML = h;
+    var x = '<button class="bm-x" data-a="close" aria-label="' + T("Close", "Cerrar") + '">×</button>';
+    P.innerHTML = x + (art ? '<div class="bm-g">' + artHtml() + '<div class="bm-body">' + h + "</div></div>" : '<div class="bm-body">' + h + "</div>");
   }
 
   async function loadAdmin() {
@@ -288,7 +286,7 @@
     var b = e.target.closest && e.target.closest("#acct");
     if (!b || (window.claude && !window.claude.__bdga)) return; // en claude.ai, la cuenta del artifact
     e.preventDefault(); e.stopImmediatePropagation();
-    show(session ? "account" : "signin");
+    ctxApp = null; show(session ? "account" : "signin");
   }, true);
 
   sb.auth.onAuthStateChange(function (ev, s) {
@@ -308,30 +306,46 @@
 
   /* ── Pantallas dentro del marco de la app ── */
   function gate(kind, c) {
-    var title = esc(c.title || ""), t, p, btns;
-    if (kind === "loading") { t = title; p = T("Opening…", "Abriendo…"); btns = ""; }
+    var title = esc(tc(c.title || "")), sub = esc(tx(c.sub || "")), free = c.id === "sampler", p = "", btns = "", bar = "";
+    var A = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+    var B = function (js, label, o) { return '<button' + (o ? ' class="o"' : "") + ' onclick="' + js + '"><span>' + label + "</span>" + A + "</button>"; };
+    if (kind === "loading") { p = T("Opening…", "Abriendo…"); bar = '<div class="bar"></div>'; }
     else if (kind === "login") {
-      t = title;
-      p = c.id === "sampler" ? T("Free with an account. Create one or sign in to play.", "Gratis con una cuenta. Crea una o inicia sesión para usarlo.")
-                             : T("Part of the Bodega membership: every app for " + esc(PRICE) + " a month.", "Parte de la membresía Bodega: todas las apps por " + esc(PRICE) + " al mes.");
-      btns = '<button onclick="parent.BDGA.account(\'signup\')">' + T("Create account", "Crear cuenta") + '</button><button class="o" onclick="parent.BDGA.account(\'signin\')">' + T("Sign in", "Iniciar sesión") + "</button>";
+      p = free ? T("Free with an account. Create one or sign in to play.", "Gratis con una cuenta. Crea una o inicia sesión para usarlo.")
+               : T("Part of the Bodega membership: every app for " + esc(PRICE) + " a month.", "Parte de la membresía Bodega: todas las apps por " + esc(PRICE) + " al mes.");
+      btns = B("parent.BDGA.account('signup')", T("Create account", "Crear cuenta")) + B("parent.BDGA.account('signin')", T("Sign in", "Iniciar sesión"), 1);
     } else if (kind === "member") {
-      t = title;
       p = payOn() ? T("This app is part of the Bodega membership: every app for " + esc(PRICE) + " a month.", "Esta app es parte de la membresía Bodega: todas las apps por " + esc(PRICE) + " al mes.")
-        : T("This app is part of the Bodega membership: every app for " + esc(PRICE) + " a month. Online payment is coming soon; for now the Bodega team activates it.",
-            "Esta app es parte de la membresía Bodega: todas las apps por " + esc(PRICE) + " al mes. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.");
-      btns = '<button onclick="parent.BDGA.account(\'account\')">' + (payOn() ? T("Become a member", "Hazte miembro") : T("My account", "Mi cuenta")) + "</button>";
+        : T("Part of the Bodega membership: every app for " + esc(PRICE) + " a month. Online payment is coming soon; for now the Bodega team activates it.",
+            "Parte de la membresía Bodega: todas las apps por " + esc(PRICE) + " al mes. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.");
+      btns = B("parent.BDGA.account('account')", payOn() ? T("Become a member", "Hazte miembro") : T("My account", "Mi cuenta"));
     } else {
-      t = title; p = T("We couldn’t open the app. Check your connection and try again.", "No pudimos abrir la app. Revisa tu conexión e inténtalo de nuevo.");
-      btns = '<button onclick="parent.BDGA.retry()">' + T("Try again", "Reintentar") + "</button>";
+      p = T("We couldn’t open the app. Check your connection and try again.", "No pudimos abrir la app. Revisa tu conexión e inténtalo de nuevo.");
+      btns = B("parent.BDGA.retry()", T("Try again", "Reintentar"));
     }
+    var cover = c.cover ? abs(c.cover) : "";
+    var F = "'Helvetica Neue',Helvetica,Arial,sans-serif";
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' +
-      "html,body{height:100%;margin:0;background:#050505;color:#f2f2f0;font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}" +
-      "main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}" +
-      "h1{font:italic 400 clamp(32px,6vw,52px)/1.05 'Times New Roman',Times,serif;margin:0 0 12px}p{max-width:460px;color:#bdbdb8;margin:0 0 20px}" +
-      "button{min-height:44px;padding:0 20px;margin:4px;border:1px solid #f2f2f0;background:#f2f2f0;color:#050505;font:600 14px 'Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer}button.o{background:transparent;color:#f2f2f0}" +
-      "</style></head><body><main><h1>" + t + "</h1><p>" + p + "</p><div>" + btns + "</div></main></body></html>";
+      "html,body{height:100%;margin:0;background:#000;color:#fff;font:16px/1.5 " + F + ";overflow:hidden}" +
+      ".bg{position:fixed;inset:0;background:#000" + (cover ? ' url("' + esc(cover) + '") 50% 46%/cover no-repeat' : "") + ";animation:z 2.4s cubic-bezier(.16,1,.3,1) both}" +
+      ".bg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.1) 28%,rgba(0,0,0,.72) 100%),linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.15) 62%)}" +
+      ".top{position:fixed;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);top:clamp(14px,2.4vw,28px);display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;letter-spacing:.04em;animation:f 1s ease both}" +
+      "main{position:fixed;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);bottom:clamp(22px,4.5vw,56px);max-width:760px}" +
+      "h1{font:800 clamp(36px,6.4vw,84px)/.92 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:-.025em;margin:0}" +
+      "em{display:block;font:italic 400 clamp(19px,2.4vw,30px)/1.1 'Times New Roman',Times,serif;letter-spacing:.03em;margin:10px 0 16px}" +
+      "p{max-width:470px;color:rgba(255,255,255,.8);margin:0 0 24px}" +
+      ".b{display:flex;flex-wrap:wrap;gap:10px}" +
+      "button{display:inline-flex;align-items:center;gap:16px;min-height:52px;padding:0 22px;border:1px solid #fff;background:#fff;color:#000;font:700 13px/1 " + F + ";letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}" +
+      "button:hover{background:transparent;color:#fff}button.o{background:rgba(0,0,0,.28);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}button.o:hover{background:#fff;color:#000}" +
+      "button:focus-visible{outline:2px solid #fff;outline-offset:3px}button svg{transition:transform .3s}button:hover svg{transform:translate(3px,-3px)}" +
+      "main>*{animation:u .95s cubic-bezier(.16,1,.3,1) both}main>:nth-child(2){animation-delay:.08s}main>:nth-child(3){animation-delay:.16s}main>:nth-child(4){animation-delay:.24s}" +
+      ".bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.14);overflow:hidden}.bar:after{content:'';position:absolute;top:0;bottom:0;width:32%;background:#fff;animation:l 1.3s cubic-bezier(.6,0,.4,1) infinite}" +
+      "@keyframes z{from{opacity:0;transform:scale(1.08)}}@keyframes f{from{opacity:0}}@keyframes u{from{opacity:0;transform:translateY(26px);filter:blur(6px)}}@keyframes l{from{left:-32%}to{left:100%}}" +
+      "@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}" +
+      '</style></head><body><div class="bg"></div><div class="top"><span>Bodega Collective</span><span>' + (free ? T("Free with an account", "Gratis con cuenta") : T("Bodega membership", "Membresía Bodega")) +
+      "</span></div><main><h1>" + title + "</h1>" + (sub ? "<em>" + sub + "</em>" : "") + "<p>" + p + "</p>" + (btns ? '<div class="b">' + btns + "</div>" : "") + "</main>" + bar + "</body></html>";
   }
+
 
   /* Abre una app en el iframe F de la web. c = {id, title}. */
   /* Copia local de cada app (IndexedDB), para no descargarla en cada visita.
@@ -429,7 +443,7 @@
   window.BDGA = {
     client: sb,
     openApp: openApp,
-    account: function (v) { show(v === "account" && !session ? "signin" : v || (session ? "account" : "signin")); },
+    account: function (v) { ctxApp = pending && pending.c || null; show(v === "account" && !session ? "signin" : v || (session ? "account" : "signin")); },
     payInfo: function () { return payOn() ? pay : null; },
     payReady: function () { return pay ? Promise.resolve(pay) : loadPay(); },
     payOrder: function (oid) { return payStart("pay_order_start", { oid: oid }); },
