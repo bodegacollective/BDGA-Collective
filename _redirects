@@ -1,19 +1,19 @@
-# Direcciones limpias de la web: todas se sirven con index.html (la ruta la resuelve la página).
+# Direcciones limpias de la web: todas se sirven con index.html (destino "/": con "/index.html" Cloudflare redirige a la portada) (la ruta la resuelve la página).
 # Lo que no esté aquí ni exista como archivo cae en 404.html.
-/shop            /index.html 200
-/shop/*          /index.html 200
-/cart            /index.html 200
-/checkout        /index.html 200
-/order           /index.html 200
-/account         /index.html 200
-/collective      /index.html 200
-/about           /index.html 200
-/gallery         /index.html 200
-/gallery/*       /index.html 200
-/interactive     /index.html 200
-/interactive/*   /index.html 200
-/events          /index.html 200
-/events/*        /index.html 200
-/legal/*         /index.html 200
-/inventory       /index.html 200
-/inventory/*     /index.html 200
+/shop            / 200
+/shop/*          / 200
+/cart            / 200
+/checkout        / 200
+/order           / 200
+/account         / 200
+/collective      / 200
+/about           / 200
+/gallery         / 200
+/gallery/*       / 200
+/interactive     / 200
+/interactive/*   / 200
+/events          / 200
+/events/*        / 200
+/legal/*         / 200
+/inventory       / 200
+/inventory/*     / 200
