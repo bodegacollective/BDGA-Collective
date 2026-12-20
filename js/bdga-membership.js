@@ -18,6 +18,8 @@
   });
 
   var session = null, access = null, cache = {}, pending = null, shown = null, opening = null, view = "signin", msg = null, busy = false, adminQ = "", adminRows = null, armed = null;
+  /* Vendedores (cada uno con su cuenta Wompi) y comisiones de Bodega. */
+  var sellers = null, sellersP = null, sellerRows = null, sellerEd = null, commMonth = null, commRows = null, commOpen = null;
 
   /* ── Idioma ── */
   function es() { try { return String(window.lang || document.documentElement.lang || "en").slice(0, 2) === "es"; } catch (e) { return false; } }
@@ -35,6 +37,10 @@
     return pay;
   }
   function payOn() { return !!(pay && pay.enabled); }
+  function loadSellers() {
+    if (!sellersP) sellersP = sb.rpc("shop_sellers_public").then(function (r) { sellers = r.error ? [] : (r.data || []); return sellers; }, function () { sellers = []; return sellers; });
+    return sellersP;
+  }
   /* Lleva al checkout de Wompi con lo que devolvió la base (monto y firma). */
   function goWompi(d) {
     var back = location.origin + location.pathname + "?pago=" + encodeURIComponent(d.reference);
@@ -54,6 +60,10 @@
   /* ── Estilos ── */
   var css = document.createElement("style");
   css.textContent = ".bm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;animation:bmFade .35s ease}.bm-ov[hidden]{display:none}.bm-p{--b:var(--bg,#fff);--i:var(--ink,#000);--l:var(--line,#dcdcdc);position:relative;width:min(470px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--b);color:var(--i);border:1px solid var(--i);font:15px/1.5 \"Helvetica Neue\",Helvetica,Arial,sans-serif;animation:bmIn .7s cubic-bezier(.16,1,.3,1);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}.bm-p.art{width:min(960px,100%)}.bm-p.wide{width:min(820px,100%)}.bm-g{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(620px,calc(100vh - 34px))}.bm-art{position:relative;overflow:hidden;background:#000;color:#fff;isolation:isolate;min-height:220px}.bm-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:-2}.bm-art:after{content:\"\";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 34%,rgba(0,0,0,.62) 100%),linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 46%)}.bm-top{position:absolute;left:clamp(16px,2vw,26px);right:clamp(16px,2vw,26px);top:clamp(14px,2vw,22px);display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;letter-spacing:.04em}.bm-bot{position:absolute;left:clamp(16px,2vw,26px);right:clamp(16px,2vw,26px);bottom:clamp(16px,2vw,24px)}.bm-bot h3{font:800 clamp(24px,3vw,38px)/1 \"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.01em;margin:0}.bm-bot em{display:block;margin-top:6px;font:italic 400 clamp(16px,1.6vw,21px)/1.15 \"Times New Roman\",Times,serif;letter-spacing:.03em}.bm-body{padding:clamp(26px,3.6vw,46px);display:flex;flex-direction:column;justify-content:center;min-width:0}.bm-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin:0 0 14px}.bm-p h2{font:800 clamp(30px,3.8vw,46px)/.95 \"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 10px;overflow-wrap:anywhere}.bm-sub{font:italic 400 clamp(18px,1.9vw,23px)/1.2 \"Times New Roman\",Times,serif;letter-spacing:.02em;margin:0 0 6px;overflow-wrap:anywhere}.bm-p p{margin:8px 0;opacity:.72}.bm-p p b{font-weight:700}.bm-tabs{display:flex;gap:24px;border-bottom:1px solid var(--l);margin:18px 0 4px}.bm-tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 10px;color:var(--i);font:700 12px/1 \"Helvetica Neue\",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.4;cursor:pointer;transition:opacity .25s,border-color .25s}.bm-tabs button:hover{opacity:.8}.bm-tabs button.on{opacity:1;border-color:var(--i)}.bm-p label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:20px 0 2px;opacity:.55}.bm-p input{display:block;width:100%;box-sizing:border-box;height:44px;padding:0;font:17px \"Helvetica Neue\",Helvetica,Arial,sans-serif;background:transparent;color:var(--i);border:0;border-bottom:1px solid var(--l);border-radius:0;transition:border-color .25s}.bm-p input:focus{outline:none;border-bottom-color:var(--i)}.bm-p input::placeholder{color:var(--i);opacity:.35}.bm-b{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;padding:0 20px;margin:24px 0 0;border:1px solid var(--i);background:var(--i);color:var(--b);font:700 13px/1 \"Helvetica Neue\",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:left;cursor:pointer;transition:background .25s,color .25s}.bm-b:hover:not(:disabled){background:var(--b);color:var(--i)}.bm-b svg{flex:none;transition:transform .3s}.bm-b:hover svg{transform:translate(3px,-3px)}.bm-b.o{background:transparent;color:var(--i)}.bm-b.o:hover:not(:disabled){background:var(--i);color:var(--b)}.bm-b.s{display:inline-flex;width:auto;min-height:34px;padding:0 12px;margin:0 0 0 6px;font-size:11px}.bm-b.r{border-color:#e5484d;color:#e5484d;background:transparent}.bm-b:disabled{opacity:.45;cursor:wait}.bm-b:focus-visible,.bm-l:focus-visible,.bm-x:focus-visible,.bm-tabs button:focus-visible,.bm-menu button:focus-visible{outline:2px solid var(--i);outline-offset:3px}.bm-l{background:none;border:0;color:var(--i);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:14px \"Helvetica Neue\",Helvetica,Arial,sans-serif;text-transform:none;padding:12px 0 0;margin-right:18px;opacity:.6;transition:opacity .2s}.bm-l:hover{opacity:1}.bm-x{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;background:none;border:0;color:var(--i);font-size:28px;line-height:1;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1)}.bm-x:hover{transform:rotate(90deg)}.bm-m{margin-top:16px;padding:12px 14px;border:1px solid var(--l);font-size:14px}.bm-m.e{border-color:#e5484d;color:#e5484d}.bm-m.k{border-color:#2f9e5a;color:#2f9e5a}.bm-card{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--l);background:#000;color:#fff;margin:20px 0 4px;padding:18px 20px;aspect-ratio:1.75;display:flex;flex-direction:column;justify-content:space-between}.bm-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);opacity:.55;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.bm-card:hover img{transform:scale(1.05)}.bm-card:after{content:\"\";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.05) 70%)}.bm-card .t{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.bm-card h3{font:800 clamp(24px,3.2vw,32px)/1 \"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin:0}.bm-card em{display:block;margin-top:4px;font:italic 400 18px/1.2 \"Times New Roman\",Times,serif}.bm-pill{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.bm-dot{width:8px;height:8px;border-radius:50%;background:#8a8a8a;flex:none}.bm-dot.on{background:#3ecf6e;box-shadow:0 0 0 4px rgba(62,207,110,.22)}.bm-menu{margin-top:22px;border-top:1px solid var(--l)}.bm-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--l);color:var(--i);padding:17px 0;font:800 15px/1 \"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.005em;text-transform:uppercase;text-align:left;cursor:pointer}.bm-menu button span{transition:transform .4s cubic-bezier(.16,1,.3,1)}.bm-menu button:hover span{transform:translateX(8px)}.bm-menu button svg{flex:none;transition:transform .3s}.bm-menu button:hover svg{transform:translate(3px,-3px)}.bm-menu button.q{font:700 12px/1 \"Helvetica Neue\",Helvetica,Arial,sans-serif;letter-spacing:.1em;opacity:.55}.bm-menu button.q:hover{opacity:1}.bm-st{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--l)}.bm-rows{margin-top:14px;border-top:1px solid var(--l)}.bm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--l)}.bm-row .em{flex:1 1 220px;overflow-wrap:anywhere}.bm-row small{display:block;opacity:.6}.bm-tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--l)}.bm-tag.on{border-color:#2f9e5a;color:#2f9e5a}.bm-a .bm-art img{animation:bmZoom 1.8s cubic-bezier(.16,1,.3,1) both}.bm-a .bm-bot>*,.bm-a .bm-body>*{animation:bmUp .9s cubic-bezier(.16,1,.3,1) both}.bm-a .bm-body>*:nth-child(2){animation-delay:.06s}.bm-a .bm-body>*:nth-child(3){animation-delay:.12s}.bm-a .bm-body>*:nth-child(4){animation-delay:.18s}.bm-a .bm-body>*:nth-child(5){animation-delay:.24s}.bm-a .bm-body>*:nth-child(n+6){animation-delay:.3s}.bm-a .bm-bot>*:nth-child(2){animation-delay:.12s}@keyframes bmFade{from{opacity:0}}@keyframes bmIn{from{opacity:0;transform:translateY(34px) scale(.98);filter:blur(8px)}}@keyframes bmUp{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}@keyframes bmZoom{from{transform:scale(1.14)}}@media (max-width:760px){.bm-ov{padding:0;align-items:flex-end}.bm-p,.bm-p.art,.bm-p.wide{width:100%;max-height:100vh;border-width:1px 0 0}.bm-g{grid-template-columns:1fr;min-height:0}.bm-art{height:34vh;min-height:200px}.bm-p.art .bm-x{color:#fff}.bm-art .bm-top{right:56px}}@media (prefers-reduced-motion:reduce){.bm-ov,.bm-p,.bm-p *{animation:none!important;transition:none!important}}#acct.bm-on{position:relative}#acct.bm-on::after{content:'';position:absolute;top:4px;right:2px;width:7px;height:7px;border-radius:50%;background:#3ecf6e}";
+  css.textContent += ".bm-p label.bm-ck{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:400;opacity:.85;margin-top:18px}" +
+    ".bm-p label.bm-ck input{width:18px;height:18px;margin:0;flex:none}" +
+    ".bm-det{flex:1 1 100%;margin-top:6px;font-size:13px}.bm-det div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:8px 0;border-top:1px dashed var(--l)}.bm-det span:first-child{opacity:.6}" +
+    ".bm-row>.bm-dot{flex:none}";
   document.head.appendChild(css);
 
   var ov = document.createElement("div");
@@ -89,6 +99,11 @@
     if (/bad_integrity_secret/.test(m)) return T("The integrity secret must start with test_integrity_ or prod_integrity_.", "El secreto de integridad debe empezar por test_integrity_ o prod_integrity_.");
     if (/bad_events_secret/.test(m)) return T("The events secret must start with test_events_ or prod_events_.", "El secreto de eventos debe empezar por test_events_ o prod_events_.");
     if (/keys_mixed_environments/.test(m)) return T("All three keys must be from the same mode (test or production). Paste the three again.", "Las tres llaves deben ser del mismo modo (pruebas o producción). Pega las tres de nuevo.");
+    if (/mixed_sellers/.test(m)) return T("This order mixes products from different sellers. Each seller is paid separately.", "Este pedido mezcla productos de distintos vendedores. Cada vendedor se paga por separado.");
+    if (/seller_not_ready/.test(m)) return T("This seller can’t take online payments yet.", "Este vendedor todavía no puede recibir pagos en línea.");
+    if (/seller_has_products/.test(m)) return T("This seller still has products. Move or delete them first, or pause the seller.", "Este vendedor todavía tiene productos. Muévelos o bórralos primero, o pon al vendedor en pausa.");
+    if (/bad_seller_id/.test(m)) return T("Write a name with letters or numbers.", "Escribe un nombre con letras o números.");
+    if (/bad_commission/.test(m)) return T("The commission must be between 0 and 100%.", "La comisión debe estar entre 0 y 100 %.");
     if (/payments_not_configured/.test(m)) return T("Online payment isn’t available yet.", "El pago en línea todavía no está disponible.");
     if (/order_already_paid/.test(m)) return T("This order is already paid.", "Este pedido ya está pagado.");
     if (/order_cancelled/.test(m)) return T("This order was cancelled.", "Este pedido fue cancelado.");
@@ -127,7 +142,7 @@
 
   function render() {
     var h = "", art = view === "signin" || view === "signup" || view === "forgot" || view === "recovery";
-    P.classList.toggle("wide", view === "admin" || view === "paycfg");
+    P.classList.toggle("wide", view === "admin" || view === "paycfg" || view === "sellers" || view === "seller" || view === "comm");
     P.classList.toggle("art", art);
     if (view === "signin" || view === "signup") {
       var up = view === "signup", c = ctxApp;
@@ -163,7 +178,7 @@
                                 "Todas las apps por <b>" + esc(PRICE) + " al mes</b>. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.") + "</p>";
       var row = function (a, label, hh, cls) { return '<button type="button"' + (cls ? ' class="' + cls + '"' : "") + ' data-a="' + a + '"' + (hh ? ' data-h="' + hh + '"' : "") + "><span>" + label + "</span>" + ARR + "</button>"; };
       h += '<div class="bm-menu">' + row("go", T("My orders", "Mis pedidos"), "account") +
-        (adm ? row("go", T("Manage the shop", "Administrar la tienda"), "inventory") + row("admin", T("Memberships", "Membresías")) + row("paycfg", T("Payments (Wompi)", "Pagos (Wompi)")) : "") +
+        (adm ? row("go", T("Manage the shop", "Administrar la tienda"), "inventory") + row("admin", T("Memberships", "Membresías")) + row("paycfg", T("Payments (Wompi)", "Pagos (Wompi)")) + row("sellers", T("Sellers & commissions", "Vendedores y comisiones")) : "") +
         row("signout", T("Sign out", "Cerrar sesión"), null, "q") + "</div>" + msgHtml();
     } else if (view === "paying") {
       var st = payRef && payRef.status, kd = payRef && payRef.kind;
@@ -176,7 +191,10 @@
       else h += "<h2>" + T("Payment not completed", "El pago no se completó") + "</h2><p>" + (kd === "order"
           ? T("Wompi didn’t approve it, so the order was cancelled and nothing was charged. You can order again.", "Wompi no lo aprobó, así que el pedido se canceló y no se cobró nada. Puedes pedir de nuevo.")
           : T("Wompi didn’t approve it and nothing was charged. You can try again.", "Wompi no lo aprobó y no se cobró nada. Puedes intentarlo de nuevo.")) + "</p>";
-      h += (kd === "order" ? '<button class="bm-b" data-a="go" data-h="account">' + T("My orders", "Mis pedidos") + "</button>" : '<button class="bm-b" data-a="account">' + T("My account", "Mi cuenta") + "</button>") + msgHtml();
+      var nx = kd === "order" ? payQueue()[0] : null;
+      if (nx && st && st !== "PENDING") h += "<p>" + T("Your cart had products from more than one seller, so each one is paid separately. Next: ", "Tu carrito tenía productos de más de un vendedor, así que cada uno se paga por separado. Sigue: ") + "<b>" + esc(nx.label) + "</b> (" + esc(cop(nx.total)) + ").</p>" +
+        '<button class="bm-b" data-a="paynext"' + (busy ? " disabled" : "") + ">" + T("Pay the next order", "Pagar el siguiente pedido") + ARR + "</button>";
+      h += (kd === "order" ? '<button class="bm-b' + (nx ? " o" : "") + '" data-a="go" data-h="account">' + T("My orders", "Mis pedidos") + "</button>" : '<button class="bm-b" data-a="account">' + T("My account", "Mi cuenta") + "</button>") + msgHtml();
     } else if (view === "paycfg") {
       var c = payCfg;
       h += "<h2>" + T("Payments (Wompi)", "Pagos (Wompi)") + "</h2>";
@@ -195,6 +213,53 @@
           '<label for="bm-wh">' + T("Events URL (paste it in Wompi → Developers → Events URL)", "URL de eventos (pégala en Wompi → Desarrolladores → URL de eventos)") + '</label><input id="bm-wh" readonly value="' + esc(WEBHOOK) + '" onclick="this.select()">';
       }
       h += '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
+    } else if (view === "sellers") {
+      h += "<h2>" + T("Sellers & commissions", "Vendedores y comisiones") + "</h2><p>" +
+        T("Each seller has their own Wompi account: their sales go straight to them. Bodega keeps the memberships and its own products, and invoices each seller its commission.",
+          "Cada vendedor tiene su propia cuenta Wompi: sus ventas le llegan directo. Bodega se queda con las membresías y sus propios productos, y le factura a cada vendedor su comisión.") + "</p>" +
+        '<div class="bm-rows">' + (sellerRows == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : sellerRows.length ? sellerRows.map(function (r) {
+          return '<div class="bm-row"><span class="bm-dot' + (r.ready ? " on" : "") + '"></span><div class="em"><b>' + esc(r.name) + "</b><small>" +
+            esc(Number(r.commission_pct)) + "% " + T("commission", "de comisión") + " · " + r.products + " " + T("products", "productos") + " · " +
+            (r.ready ? (/^pub_test_/.test(r.public_key || "") ? T("Wompi test mode", "Wompi en modo de pruebas") : T("Wompi connected", "Wompi conectado")) : r.active ? T("Wompi keys missing", "Faltan las llaves de Wompi") : T("Paused", "En pausa")) +
+            "</small></div>" + '<button class="bm-b s" data-a="selled" data-id="' + esc(r.id) + '">' + T("Edit", "Editar") + "</button></div>";
+        }).join("") : "<p>" + T("No sellers yet. Products without a seller are Bodega’s.", "Todavía no hay vendedores. Los productos sin vendedor son de Bodega.") + "</p>") + "</div>" + msgHtml() +
+        '<button class="bm-b" data-a="selnew">' + T("Add seller", "Agregar vendedor") + ARR + "</button>" +
+        '<button class="bm-b o" data-a="comm">' + T("Commissions by month", "Comisiones por mes") + ARR + "</button>" +
+        '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
+    } else if (view === "seller") {
+      var e0 = sellerEd || {}, nw = !e0.id;
+      h += "<h2>" + (nw ? T("New seller", "Nuevo vendedor") : esc(e0.name)) + "</h2>" +
+        '<form data-f="seller"><label for="bm-sn">' + T("Name (shown on their products)", "Nombre (se muestra en sus productos)") + '</label><input id="bm-sn" maxlength="80" required value="' + esc(e0.name || "") + '">' +
+        '<label for="bm-se">' + T("Email", "Correo") + '</label><input id="bm-se" type="email" value="' + esc(e0.email || "") + '">' +
+        '<label for="bm-sl">' + T("ID or NIT (for your commission invoices)", "Cédula o NIT (para tus facturas de comisión)") + '</label><input id="bm-sl" maxlength="40" value="' + esc(e0.legal_id || "") + '">' +
+        '<label for="bm-sc">' + T("Bodega commission (% of the subtotal, shipping excluded)", "Comisión de Bodega (% del subtotal, sin envío)") + '</label><input id="bm-sc" type="number" min="0" max="100" step="0.5" value="' + esc(e0.commission_pct != null ? Number(e0.commission_pct) : 0) + '">' +
+        '<div class="bm-st"><span class="bm-dot' + (e0.ready ? " on" : "") + '"></span><div><b>' + T("Seller’s Wompi keys", "Llaves Wompi del vendedor") + "</b><br><small>" +
+          T("From the seller’s own Wompi account (Developers). Secrets stay in the database and can’t be read back.", "De la cuenta Wompi del vendedor (Desarrolladores). Los secretos quedan en la base y no se pueden volver a leer.") + "</small></div></div>" +
+        '<label for="bm-pk">' + T("Public key", "Llave pública") + ' (pub_test_… / pub_prod_…)</label><input id="bm-pk" autocomplete="off" spellcheck="false" value="' + esc(e0.public_key || "") + '">' +
+        '<label for="bm-is">' + T("Integrity secret", "Secreto de integridad") + '</label><input id="bm-is" type="password" autocomplete="off" placeholder="' + (e0.has_integrity ? T("Saved ✓ (leave empty to keep)", "Guardado ✓ (déjalo vacío para no cambiarlo)") : "test_integrity_…") + '">' +
+        '<label for="bm-es">' + T("Events secret", "Secreto de eventos") + '</label><input id="bm-es" type="password" autocomplete="off" placeholder="' + (e0.has_events ? T("Saved ✓ (leave empty to keep)", "Guardado ✓ (déjalo vacío para no cambiarlo)") : "test_events_…") + '">' +
+        '<label class="bm-ck"><input id="bm-sa" type="checkbox"' + (e0.active === false ? "" : " checked") + "> " + T("Active (their products can be paid online)", "Activo (sus productos se pueden pagar en línea)") + "</label>" +
+        '<button class="bm-b" type="submit"' + (busy ? " disabled" : "") + ">" + T("Save", "Guardar") + "</button></form>" + msgHtml() +
+        '<label for="bm-wh">' + T("Events URL (the seller pastes it in their Wompi → Developers → Events URL)", "URL de eventos (el vendedor la pega en su Wompi → Desarrolladores → URL de eventos)") + '</label><input id="bm-wh" readonly value="' + esc(WEBHOOK) + '" onclick="this.select()">' +
+        (!nw ? '<button class="bm-b o r" data-a="seldel" data-id="' + esc(e0.id) + '">' + (armed === e0.id ? T("Confirm: delete seller", "Confirmar: borrar vendedor") : T("Delete seller", "Borrar vendedor")) + "</button>" : "") +
+        '<button class="bm-b o" data-a="sellers">' + T("Back", "Volver") + "</button>";
+    } else if (view === "comm") {
+      var stl = { pending: T("To invoice", "Por facturar"), invoiced: T("Invoiced", "Facturada"), paid: T("Paid", "Pagada") };
+      h += "<h2>" + T("Commissions", "Comisiones") + "</h2><p>" + T("Approved sales of each seller in the month, and the commission you invoice them.", "Ventas aprobadas de cada vendedor en el mes y la comisión que le facturas.") + "</p>" +
+        '<form data-f="comm"><label for="bm-cm">' + T("Month", "Mes") + '</label><input id="bm-cm" type="month" value="' + esc(commMonth) + '"></form>' +
+        '<div class="bm-rows">' + (commRows == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : commRows.length ? commRows.map(function (r) {
+          var nxt = r.pending > 0 ? "invoiced" : r.invoiced > 0 ? "paid" : null;
+          return '<div class="bm-row"><div class="em"><b>' + esc(r.name) + "</b><small>" + r.orders + " " + T("orders", "pedidos") + " · " + T("sales ", "ventas ") + esc(cop(r.sales)) +
+            (r.legal_id ? " · " + esc(r.legal_id) : "") + "</small></div>" +
+            '<div class="em" style="flex:0 1 auto;text-align:right"><b>' + esc(cop(r.commission)) + "</b><small>" +
+            [["pending", r.pending], ["invoiced", r.invoiced], ["paid", r.paid]].filter(function (x) { return x[1] > 0; }).map(function (x) { return stl[x[0]] + " " + cop(x[1]); }).join(" · ") + "</small></div>" +
+            (nxt ? '<button class="bm-b s" data-a="cmark" data-id="' + esc(r.id) + '" data-s="' + nxt + '">' + (nxt === "invoiced" ? T("Mark invoiced", "Marcar facturada") : T("Mark paid", "Marcar pagada")) + "</button>" : '<span class="bm-tag on">' + T("Settled", "Al día") + "</span>") +
+            '<button class="bm-b s o" data-a="cdet" data-id="' + esc(r.id) + '">' + (commOpen === r.id ? T("Hide", "Ocultar") : T("Orders", "Pedidos")) + "</button>" +
+            (commOpen === r.id ? '<div class="bm-det">' + (r.detail || []).map(function (d) {
+              return "<div><span>" + esc(String(d.order || "").toUpperCase()) + " · " + esc(fmtDate(d.at)) + "</span><span>" + esc(cop(d.sales)) + " × " + esc(Number(d.pct)) + "% = <b>" + esc(cop(d.commission)) + "</b> · " + esc(stl[d.status] || "—") + "</span></div>";
+            }).join("") + "</div>" : "") + "</div>";
+        }).join("") : "<p>" + T("No seller sales this month.", "No hay ventas de vendedores este mes.") + "</p>") + "</div>" + msgHtml() +
+        '<button class="bm-b o" data-a="sellers">' + T("Back", "Volver") + "</button>";
     } else if (view === "admin") {
       h += "<h2>" + T("Memberships", "Membresías") + "</h2><p>" + T("Find a person by email and add a month, or remove their membership.", "Busca a alguien por correo y súmale un mes, o quítale la membresía.") + "</p>" +
         '<form data-f="adminq"><label for="bm-q">' + T("Search by email", "Buscar por correo") + '</label><input id="bm-q" type="search" value="' + esc(adminQ) + '"></form>' + msgHtml() +
@@ -212,6 +277,22 @@
     P.innerHTML = x + (art ? '<div class="bm-g">' + artHtml() + '<div class="bm-body">' + h + "</div></div>" : '<div class="bm-body">' + h + "</div>");
   }
 
+  async function loadSellerRows() {
+    sellerRows = null; render();
+    var r = await sb.rpc("admin_sellers_list");
+    if (r.error) { sellerRows = []; msg = { k: "e", t: errText(r.error) }; } else sellerRows = r.data || [];
+    render();
+  }
+  async function loadComm() {
+    commRows = null; render();
+    var r = await sb.rpc("admin_commissions", { month: commMonth + "-01" });
+    if (r.error) { commRows = []; msg = { k: "e", t: errText(r.error) }; } else commRows = r.data || [];
+    render();
+  }
+  /* Pedidos que faltan por pagar cuando el carrito tenía varios vendedores (los deja index.html). */
+  function payQueue() { try { return JSON.parse(sessionStorage.getItem("bc-payq") || "[]"); } catch (e) { return []; } }
+  function payQueueSet(q) { try { if (q.length) sessionStorage.setItem("bc-payq", JSON.stringify(q)); else sessionStorage.removeItem("bc-payq"); } catch (e) {} }
+
   async function loadAdmin() {
     adminRows = null; render();
     var r = await sb.rpc("admin_list_members", { q: adminQ });
@@ -227,6 +308,33 @@
     if (a === "signin" || a === "signup" || a === "forgot" || a === "account") return show(a);
     if (a === "admin") { view = "admin"; msg = null; return loadAdmin(); }
     if (a === "paycfg") { view = "paycfg"; msg = null; payCfg = null; render(); var g0 = await sb.rpc("admin_pay_settings_get"); if (g0.error) msg = { k: "e", t: errText(g0.error) }; else payCfg = g0.data; return render(); }
+    if (a === "sellers") { view = "sellers"; msg = null; armed = null; sellersP = null; return loadSellerRows(); }
+    if (a === "selnew") { sellerEd = {}; armed = null; return show("seller"); }
+    if (a === "selled") { sellerEd = (sellerRows || []).filter(function (r) { return r.id === id; })[0] || {}; armed = null; return show("seller"); }
+    if (a === "seldel") {
+      if (armed !== id) { armed = id; return render0(); }
+      b.disabled = true;
+      var dr = await sb.rpc("admin_seller_delete", { seller_id: id }); armed = null;
+      if (dr.error) { msg = { k: "e", t: errText(dr.error) }; return render0(); }
+      sellerRows = dr.data || []; sellersP = null; view = "sellers"; msg = { k: "k", t: T("Seller deleted.", "Vendedor borrado.") }; return render();
+    }
+    if (a === "comm") {
+      if (!commMonth) { var d0 = new Date(); commMonth = d0.getFullYear() + "-" + String(d0.getMonth() + 1).padStart(2, "0"); }
+      view = "comm"; msg = null; commOpen = null; return loadComm();
+    }
+    if (a === "cdet") { commOpen = commOpen === id ? null : id; return render(); }
+    if (a === "cmark") {
+      b.disabled = true;
+      var cm = await sb.rpc("admin_commissions_mark", { seller_id: id, month: commMonth + "-01", status: b.dataset.s });
+      if (cm.error) msg = { k: "e", t: errText(cm.error) }; else { commRows = cm.data || []; msg = { k: "k", t: T("Saved.", "Guardado.") }; }
+      return render();
+    }
+    if (a === "paynext") {
+      var q = payQueue(), n = q.shift(); if (!n) return render();
+      busy = true; msg = null; render(); payQueueSet(q);
+      try { await payStart("pay_order_start", { oid: n.oid }); } catch (x) { q.unshift(n); payQueueSet(q); busy = false; msg = { k: "e", t: errText(x) }; render(); }
+      return;
+    }
     if (a === "paymem") {
       busy = true; msg = null; render();
       try { await payStart("pay_membership_start"); } catch (x) { busy = false; msg = { k: "e", t: errText(x) }; render(); }
@@ -253,6 +361,21 @@
     e.preventDefault();
     var f = e.target.dataset.f, em = P.querySelector("#bm-em"), pw = P.querySelector("#bm-pw");
     if (f === "adminq") { adminQ = P.querySelector("#bm-q").value.trim(); return loadAdmin(); }
+    if (f === "comm") { var mv = P.querySelector("#bm-cm").value; if (/^\d{4}-\d{2}$/.test(mv)) { commMonth = mv; commOpen = null; msg = null; return loadComm(); } return; }
+    if (f === "seller") {
+      var sv0 = function (i) { return P.querySelector(i).value.trim(); }, nm = sv0("#bm-sn");
+      var sid = sellerEd && sellerEd.id || nm.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32);
+      if (!sellerEd || !sellerEd.id) { var taken = (sellerRows || []).map(function (r) { return r.id; }), base = sid || "vendedor", k = 2; sid = base; while (taken.indexOf(sid) >= 0) sid = base + "-" + k++; }
+      busy = true; msg = null; render0();
+      var ss = await sb.rpc("admin_seller_set", { seller_id: sid, name: nm, email: sv0("#bm-se") || null, legal_id: sv0("#bm-sl") || null,
+        commission_pct: sv0("#bm-sc") === "" ? null : Number(sv0("#bm-sc")), public_key: sv0("#bm-pk") || null, integrity_secret: sv0("#bm-is") || null,
+        events_secret: sv0("#bm-es") || null, active: P.querySelector("#bm-sa").checked });
+      busy = false;
+      if (ss.error) { msg = { k: "e", t: errText(ss.error) }; return render0(); }
+      sellerRows = ss.data || []; sellersP = null;
+      sellerEd = sellerRows.filter(function (r) { return r.id === sid; })[0] || sellerEd;
+      msg = { k: "k", t: T("Saved.", "Guardado.") }; return render();
+    }
     if (f === "paycfg") {
       var v = function (i) { return P.querySelector(i).value.trim(); }, n = function (i) { var x = v(i); return x === "" ? null : Math.round(Number(x)); };
       busy = true; msg = null; render0();
@@ -448,6 +571,10 @@
     account: function (v) { ctxApp = pending && pending.c || null; show(v === "account" && !session ? "signin" : v || (session ? "account" : "signin")); },
     payInfo: function () { return payOn() ? pay : null; },
     payReady: function () { return pay ? Promise.resolve(pay) : loadPay(); },
+    payPublic: function () { return pay; },
+    sellers: function () { return loadSellers(); },
+    sellersNow: function () { return sellers; },
+    payQueue: function (q) { payQueueSet(q || []); },
     payOrder: function (oid) { return payStart("pay_order_start", { oid: oid }); },
     retry: function () { if (pending && pending.F && pending.F.isConnected) { delete cache[pending.c.id]; openApp(pending.c, pending.F, true); } }
   };
@@ -465,8 +592,9 @@
   async function checkPay(ref) {
     payRef = { reference: ref }; payTries = 0; show("paying");
     while (payTries++ < 90) {
-      var r = await sb.from("payments").select("status,kind").eq("reference", ref).maybeSingle();
+      var r = await sb.from("payments").select("status,kind,order_id").eq("reference", ref).maybeSingle();
       if (!r.error && r.data) {
+        if (r.data.order_id) payQueueSet(payQueue().filter(function (x) { return x.oid !== r.data.order_id; }));
         payRef = { reference: ref, status: r.data.status, kind: r.data.kind };
         if (r.data.status !== "PENDING") { await refresh(); break; }
       }

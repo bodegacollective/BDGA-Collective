@@ -33,6 +33,8 @@ idioma EN/ES (`var lang`, se guarda en localStorage) y diseño para móvil y esc
 tenía el runtime de los artifacts de claude.ai. Por eso el código de la tienda en `index.html` habla con
 `claude.use(...)`: no es código viejo, es el adaptador. Productos, eventos y pedidos viven en la tabla
 `shop_docs`; las fotos, en el bucket público `shop`.
+Un producto con `seller` (id de la tabla `sellers`) lo vende ese vendedor: el checkout agrupa por vendedor
+(`totals().G`), crea un pedido por grupo y la cola de pagos va en `sessionStorage` `bc-payq`.
 
 ## 5. Estilo
 - **Eclipse** (`css/eclipse.css`): capa encima del CSS que está dentro de `index.html`. Fuentes en `fonts/`

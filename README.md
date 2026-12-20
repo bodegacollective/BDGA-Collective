@@ -111,3 +111,14 @@ docs/                      Mapa de la web y copia del estilo anterior (estilos-v
   Los secretos quedan en la tabla privada `pay_settings` y no se pueden volver a leer.
 - En Wompi → Desarrolladores, la **URL de eventos** es `https://yvhwadoirepjjolabmfb.supabase.co/functions/v1/wompi-webhook`.
 - Pago aprobado: membresía +1 mes, o pedido en estado "paid". Rechazado: pedido "cancelled" (libera el inventario).
+
+## Vendedores y comisiones
+- Migración `supabase/migrations/0006_vendedores.sql`. Cada vendedor tiene su propia cuenta de Wompi:
+  sus ventas le llegan directo. Membresías y productos de Bodega siguen entrando a la cuenta de Bodega.
+- Alta: cuenta → **Vendedores y comisiones** → Agregar vendedor (nombre, correo, NIT/cédula, % de comisión
+  y sus 3 llaves de Wompi). El vendedor pone en su Wompi la misma URL de eventos de arriba.
+- En el inventario, cada producto tiene el campo **Vendedor** (vacío = Bodega Collective).
+- Un carrito con productos de varios vendedores se parte en un pedido por vendedor (envío por pedido) y se
+  pagan uno tras otro.
+- La comisión se calcula sobre el subtotal (sin envío) al aprobarse el pago. En **Comisiones por mes** se ve
+  cuánto facturarle a cada vendedor y se marca: pendiente → facturada → pagada.
