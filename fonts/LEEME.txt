@@ -1,3 +1,4 @@
 Fuentes del estilo Eclipse (css/eclipse.css), con licencia SIL Open Font License 1.1:
 - geist.woff2, geist-600.woff2, geist-mono.woff2: Geist y Geist Mono, de Vercel (OFL-Geist.txt).
 - cormorant-italic.woff2: Cormorant Garamond Italic, de Christian Thalmann (OFL 1.1).
+- cormorant.woff2: Cormorant Garamond recta (300–500), de Christian Thalmann (OFL 1.1). Solo en la página de membresía.

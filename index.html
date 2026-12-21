@@ -576,71 +576,70 @@ html[data-theme="dark"] .evcat{background:#fff;color:#000;border-color:#fff}
 .evmeta li{display:flex;align-items:center;gap:10px;font-size:14px}
 .evmeta svg{flex:none;opacity:.7}
 .evtop{display:flex;align-items:center;gap:12px;margin-bottom:clamp(16px,2vw,28px);font:400 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-/* Membresía (/membership): tres bloques, de la familia de Collective. Portada con el precio y el pago,
-   índice de apps a todo el ancho y cierre negro. La cursiva va solo en el precio y en el cierre. */
+/* Membresía (/membership): «la invitación». Una carta corta y centrada: saludo, la promesa,
+   el precio en un renglón con puntos guía y el botón. Las líneas se destapan una por una. */
 #membership{width:100%;padding:0;overflow:hidden}
-.mbk{margin:0;font:400 11px/1.4 var(--f-m,monospace);letter-spacing:.16em;text-transform:uppercase;color:var(--mute,var(--ink))}
-.mbpad{padding-left:clamp(16px,4vw,60px);padding-right:clamp(16px,4vw,60px)}
-/* 1 · portada: precio + pago */
-.mbhero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);min-height:calc(100vh - 70px);padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(48px,6vw,90px)}
-.mbhero>*{min-width:0}
-.mbbig{margin:clamp(18px,2.4vw,30px) 0 0;font:italic 300 clamp(84px,15vw,240px)/.86 var(--f-i,serif);letter-spacing:-.035em;text-transform:none;font-variant-numeric:lining-nums;animation:evup 1.1s cubic-bezier(.2,.8,.2,1) both}
-.mbsub{margin:clamp(10px,1.4vw,18px) 0 0;font:500 clamp(24px,2.6vw,40px)/1.08 var(--f-s,sans-serif);letter-spacing:-.04em;text-transform:none;animation:evup 1.1s .1s cubic-bezier(.2,.8,.2,1) both}
-.mbsub span{color:var(--mute,var(--ink))}
-.mbpay{margin-top:clamp(30px,4vw,52px);animation:evup 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
-.mbbtns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-html .mbx .add.mbgo{display:inline-flex;align-items:center;gap:14px;padding:19px 30px;border-radius:999px;font-size:12px}
-html .mbx .add.mbgo svg{width:14px;height:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-html .mbx .add.mbgo:hover svg{transform:translate(3px,-3px)}
-.mbfree{padding:6px 0;border:0;background:none;color:var(--ink);font:400 11px/1 var(--f-m,monospace);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;cursor:pointer}
-.mbfree:hover{text-decoration-color:var(--ink)}
-.mbstat{display:flex;align-items:center;gap:8px;margin-top:20px;color:var(--mute,var(--ink));font:400 10px/1.3 var(--f-m,monospace);letter-spacing:.14em;text-transform:uppercase}
-.mbstat i{width:7px;height:7px;border-radius:50%;background:var(--line)}.mbstat i.on{background:#3DD68C;box-shadow:0 0 0 4px rgba(61,214,140,.16)}
-.mbvia{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute,var(--ink));font:400 10px/1.4 var(--f-m,monospace);letter-spacing:.14em;text-transform:uppercase}
-.mbvia svg{width:15px;height:15px;color:var(--ink)}
-.mbvia b{font-weight:400;color:var(--ink)}
-/* abanico con las portadas de las apps */
-.mbfan{position:relative;height:clamp(340px,42vw,560px);animation:evup 1.2s .25s cubic-bezier(.2,.8,.2,1) both}
-.mbfan button{position:absolute;left:50%;top:50%;width:clamp(170px,17vw,250px);aspect-ratio:4/5;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;cursor:pointer;transform:translate(-50%,-50%) translateX(calc(var(--k)*var(--sp,48px))) rotate(calc(var(--k)*var(--rt,6deg))) translateY(calc(var(--a)*var(--dy,12px)));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.mbfan:hover button{--sp:clamp(64px,7vw,100px);--rt:8deg;--dy:18px}
-.mbfan button img{width:100%;height:100%;object-fit:cover;display:block}
-.mbfan button.lk{filter:grayscale(1) brightness(.55)}
-.mbfan button:hover{z-index:9!important;transform:translate(-50%,-50%) translateX(calc(var(--k)*var(--sp,48px))) rotate(0deg) translateY(-18px) scale(1.06);filter:none}
-.mbfan button span{position:absolute;left:10px;right:10px;bottom:10px;color:#fff;text-align:left;font:500 13px/1.15 var(--f-s,sans-serif);letter-spacing:-.01em;text-transform:none;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-/* 2 · índice de apps */
-.mblab{display:flex;justify-content:space-between;gap:16px;padding-bottom:18px}
-.mbrow{display:grid;grid-template-columns:56px minmax(0,1.2fr) minmax(0,1fr) 190px;align-items:center;gap:20px;width:100%;padding:clamp(18px,2.2vw,28px) clamp(16px,4vw,60px);border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;text-transform:none;cursor:pointer;transition:background .35s}
-.mbrows{border-bottom:1px solid var(--line)}
-.mbrow:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
-.mbrow i{font:400 11px/1 var(--f-m,monospace);font-style:normal;letter-spacing:.14em;color:var(--mute,var(--ink))}
-.mbrow b{font:500 clamp(26px,3.4vw,52px)/1 var(--f-s,sans-serif);letter-spacing:-.045em;transition:transform .55s cubic-bezier(.16,1,.3,1)}
-.mbrow:hover b{transform:translateX(14px)}
-.mbrow small{color:var(--mute,var(--ink));font-size:14px;line-height:1.4}
-.mbrow em{display:inline-flex;align-items:center;gap:8px;justify-self:end;font:400 10px/1 var(--f-m,monospace);font-style:normal;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.mbrow em svg{width:14px;height:14px}
-.mbrow.lk b{color:var(--mute,var(--ink))}
-/* 3 · cierre negro */
-.mbend{position:relative;margin-top:clamp(70px,9vw,140px);padding-top:clamp(70px,10vw,150px);padding-bottom:clamp(70px,10vw,150px);background:#000;color:#fff;overflow:hidden}
-.mbend h2{margin:0;font:italic 300 clamp(56px,11vw,180px)/.9 var(--f-i,serif);letter-spacing:-.03em;text-transform:none;color:#fff}
-.mbfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(40px,5vw,70px) 0 clamp(36px,4vw,56px);border-top:1px solid rgba(255,255,255,.18)}
-.mbfacts div{padding:22px 22px 0 0}.mbfacts div+div{padding-left:22px;border-left:1px solid rgba(255,255,255,.18)}
-.mbfacts b{display:block;font:500 clamp(18px,1.6vw,22px)/1.2 var(--f-s,sans-serif);letter-spacing:-.02em}
-.mbfacts span{display:block;margin-top:8px;color:rgba(255,255,255,.55);font-size:14px;line-height:1.5}
-html .mbx .mbend .add.mbgo{background:#fff;color:#000;border-color:#fff}
-html .mbx .mbend .add.mbgo:hover:not(:disabled){background:#000;color:#fff}
-.mbend .mbk{margin-top:26px;color:rgba(255,255,255,.55)}.mbend .mbk a{color:#fff;text-underline-offset:5px}
+.mbinv{--sr:"Cormorant Garamond",var(--f-i,serif);--ez:cubic-bezier(.16,1,.3,1)}
+.mbk{margin:0;font:400 10px/1.4 var(--f-m,monospace);letter-spacing:.22em;text-transform:uppercase;color:var(--mute,var(--ink))}
+.mvh{position:relative;display:flex;align-items:center;min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);padding:clamp(56px,9vw,120px) 24px;box-sizing:border-box}
+.mvside{position:absolute;right:clamp(16px,3.4vw,48px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap}
+.mvcol{width:100%;max-width:600px;margin:0 auto}
+.mvdear{margin:0;font:italic 300 clamp(24px,2.2vw,30px)/1.2 var(--f-i,serif);color:var(--mute,var(--ink));text-transform:none}
+.mvh1{margin:clamp(18px,2.2vw,30px) 0 0;font:400 clamp(38px,4.4vw,60px)/1.08 var(--sr);letter-spacing:-.01em;text-transform:none}
+.mvh1 span{display:block}
+.mvh1 em{display:block;font:italic 300 1em/1.08 var(--f-i,serif);color:var(--mute,var(--ink))}
+.mvp{margin:clamp(24px,2.6vw,34px) 0 0;max-width:480px;font-size:15px;font-weight:300;line-height:1.7;color:var(--mute,var(--ink));text-transform:none}
+.mvrule{height:1px;background:var(--line);transform-origin:left}
+.mvrule:first-of-type{margin-top:clamp(36px,4vw,48px)}
+.mvprice{display:flex;align-items:baseline;gap:14px;padding:22px 0}
+.mvprice i{flex:1;min-width:16px;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.mvprice b{font:400 clamp(34px,3vw,40px)/1 var(--sr);letter-spacing:-.01em;white-space:nowrap}
+.mvprice b small{margin-left:6px;font:400 10px/1 var(--f-m,monospace);letter-spacing:.2em;color:var(--mute,var(--ink))}
+.mvgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 24px;margin-top:clamp(30px,3.4vw,40px)}
+html .mbx .mvbtn{display:inline-flex;align-items:center;gap:18px;margin:0;padding:19px 32px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg);font:500 12px/1 var(--f-s,sans-serif);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:gap .6s var(--ez),background .4s,color .4s}
+html .mbx .mvbtn:hover{gap:30px;background:transparent;color:var(--ink)}
+.mvbtn i{font-style:normal;transition:transform .6s var(--ez)}
+.mvbtn:hover i{transform:translateX(4px)}
+.mvsig{font:italic 400 26px/1 var(--f-i,serif);color:var(--mute,var(--ink));text-transform:none}
+.mvstat{display:flex;align-items:flex-start;gap:8px;margin:26px 0 0}
+.mvstat i{margin-top:3px}
+.mvstat i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--line)}.mvstat i.on{background:#3DD68C;box-shadow:0 0 0 4px rgba(61,214,140,.16)}
+.mvnote{margin:12px 0 0;font-size:13px;color:var(--mute,var(--ink));text-transform:none}
+.mvnote button{text-transform:none;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* debajo de la carta: lo que incluye y cómo se paga */
+.mvfoot{border-top:1px solid var(--line);padding:clamp(56px,7vw,88px) 24px clamp(64px,8vw,100px)}
+.mvfoot .mvcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.mvapps{margin:18px 0 0;font:italic 400 24px/1.45 var(--f-i,serif);text-transform:none}
+.mvapps span{white-space:nowrap}
+.mvapps button{text-transform:none;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .3s}
+.mvapps button:hover{text-decoration-color:var(--ink)}
+.mvapps button.lk{color:var(--mute,var(--ink))}
+.mvfoot p.mvt{margin:18px 0 0;font-size:14px;font-weight:300;line-height:1.7;color:var(--mute,var(--ink));text-transform:none}
+.mvfoot p.mvt a{color:var(--ink);text-underline-offset:4px}
+/* entrada: cada línea se destapa, como en la Shop */
+@keyframes mvin{from{clip-path:inset(0 0 100% 0);transform:translateY(60%);opacity:0}}
+@keyframes mvline{from{transform:scaleX(0)}}
+@keyframes mvfade{from{opacity:0}}
+.mva{animation:mvin 1.25s var(--ez) var(--d,0s) both}
+.mvrule{animation:mvline 1.4s var(--ez) var(--d,0s) both}
+.mvf{animation:mvfade 1.6s ease var(--d,0s) both}
 @media (max-width:820px){
  .hd .hnav #shopnow,.hd .hnav #colllink,.hd .hnav #intlink,.hd .hnav #evlink,.hd .hnav #mblink,.hd .hnav #aboutlink{font-size:8px;letter-spacing:.02em}
- .mbhero{grid-template-columns:1fr;min-height:0}
- .mbfan{height:240px;margin-top:8px}
- .mbrow b{font-size:24px}
- .mbfan button{width:130px;--sp:26px}
- .mbfan:hover button{--sp:30px}
- .mbrow{grid-template-columns:34px 1fr auto;grid-template-areas:"i t e" ". d d";gap:8px 12px}
- .mbrow i{grid-area:i}.mbrow b{grid-area:t}.mbrow small{grid-area:d}.mbrow em{grid-area:e}
- .mbfacts{grid-template-columns:1fr}.mbfacts div,.mbfacts div+div{padding:18px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.18)}
+ .mvside{display:none}
+ .mvh{min-height:0;align-items:flex-start;padding:48px 22px 56px}
+ .mvh1{font-size:clamp(32px,9vw,44px);line-height:1.1}
+ .mvh1 span,.mvh1 em{display:inline}
+ .mvh1 em{display:block;margin-top:2px}
+ .mvp{font-size:14px}
+ .mvprice{gap:10px;padding:18px 0}
+ .mvgo{flex-direction:column;align-items:stretch;gap:14px}
+ html .mbx .mvbtn{justify-content:space-between;width:100%;padding:20px 22px}
+ .mvsig{align-self:flex-end;font-size:22px}
+ .mvfoot{padding:48px 22px 64px}
+ .mvfoot .mvcol{grid-template-columns:1fr;gap:36px}
+ .mvapps{font-size:22px}
 }
-@media (prefers-reduced-motion:reduce){.mbbig,.mbsub,.mbpay,.mbfan{animation:none}.mbfan button,.mbrow b{transition:none}}
+@media (prefers-reduced-motion:reduce){.mva,.mvrule,.mvf{animation:none}.mvbtn,.mvbtn i{transition:none}}
 /* Detalle del evento: escenario con el flyer (4:5, como un post de Instagram) sobre su propio color */
 .evx{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:calc(var(--r,12px)*2);background:var(--sf,var(--bg));padding:clamp(20px,4vw,60px)}
 .evamb{position:absolute;inset:-20%;z-index:-1;background:center/cover no-repeat;filter:blur(80px) saturate(1.6);opacity:.5;transform:translate3d(0,var(--py,0px),0) scale(1.1)}
@@ -1124,6 +1123,7 @@ var salesDocs=[],ost={},salesOk=false,myOrders=[],placing=false,pendingOid=null,
 function norm(s){return String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 var lang="en";try{lang=localStorage.getItem("bc-lang")||"en"}catch(e){}
 var Z={es:{"All":"Todo","Collective":"Colectivo","Strip":"Tira","View":"Ver","Open":"Abrir","Drag":"Arrastra","View mode":"Modo de vista","Music":"Música","Film":"Film","Merchandise":"Merch","Cart":"Carrito","Continue shopping":"Seguir comprando","Your cart":"Tu carrito","Back to cart":"Volver al carrito","Checkout":"Pagar","Full name":"Nombre completo","Email":"Correo electrónico","Phone":"Teléfono","City":"Ciudad","Address":"Dirección","Notes (optional)":"Notas (opcional)","Payment":"Pago","Pay on delivery":"Pago contra entrega","Bank transfer":"Transferencia bancaria","No card details are collected here. We’ll contact you to confirm payment.":"Aquí no se piden datos de tarjeta. Te contactaremos para confirmar el pago.","Place order":"Hacer pedido","Back to store":"Volver a la tienda","Inventory":"Inventario","New product":"Nuevo producto","Title":"Título","Artist or brand":"Artista o marca","Category":"Categoría","Price (COP)":"Precio (COP)","Available stock":"Stock disponible","Images (up to 9, first is the cover)":"Imágenes (hasta 9, la primera es la portada)","Save product":"Guardar producto","Cancel":"Cancelar","Shop":"Tienda","About":"Nosotros","Shipping":"Envío","Contact":"Contacto","Follow":"Síguenos","Music, film and merchandise made by independent creators.":"Música, Film y merch hechos por creadores independientes.","© 2026 Bodega Collective. All rights reserved.":"© 2026 Bodega Collective. Todos los derechos reservados.","Columns":"Columnas","columns":"columnas","Categories":"Categorías","Change layout":"Cambiar distribución","Language":"Idioma","Toggle dark mode":"Alternar modo oscuro","Account":"Cuenta","Not signed in":"Sin sesión","Visitor":"Visitante","Activation needed":"Falta activar","Blocked":"Bloqueada","Administrator":"Administrador","Master account":"Cuenta maestra","Sign in to see your orders. Admins manage the shop from here.":"Inicia sesión para ver tus pedidos. Los administradores manejan la tienda desde aquí.","This account has no admin access.":"Esta cuenta no tiene acceso de administrador.","This account is blocked. Contact the master account.":"Esta cuenta está bloqueada. Contacta a la cuenta maestra.","That code isn’t active. Check it and try again.":"Ese código no está activo. Revísalo e inténtalo de nuevo.","Enter the access code you received from the master account.":"Ingresa el código de acceso que te dio la cuenta maestra.","Activate":"Activar","Open inventory":"Abrir inventario","Administrator accounts":"Cuentas de administración","Access code":"Código de acceso","Linked to":"Vinculada a","Active":"Activa","Block":"Bloquear","Unblock":"Desbloquear","New provisional account":"Nueva cuenta provisional","No administrator accounts yet.":"Aún no hay cuentas de administración.","Someone":"Alguien","Sign in with an administrator account to manage the inventory.":"Inicia sesión con una cuenta de administración para gestionar el inventario.","Go to account":"Ir a la cuenta","Blocking or deleting an account here cuts off its access to the inventory. To remove someone from the site entirely, also remove them in Claude’s Share menu.":"Bloquear o eliminar una cuenta aquí le quita el acceso al inventario. Para sacar a alguien del sitio por completo, quítalo también en el menú Share de Claude.","Loading":"Cargando","Enter the shop":"Entrar a la tienda","Music, film and merchandise by independent creators":"Música, Film y merch de creadores independientes","Drag to reorder":"Arrastrar para ordenar","First":"Primero","Move up":"Subir","Move down":"Bajar","Order updated":"Orden actualizado","Couldn’t update order":"No se pudo cambiar el orden","Artist":"Artista","Photo":"Foto","Brand":"Marca","Direction":"Dirección","Runtime":"Duración","Edition":"Edición","Materials":"Materiales","Sizes":"Tallas","Color":"Color","Care":"Cuidado","Made in":"Hecho en","Description coming soon.":"Descripción próximamente.","Release date":"Fecha de publicación","Production":"Producción","Mixing":"Mezcla","Mastering":"Masterización","Label":"Sello","Format":"Formato","Genre":"Género","Description":"Descripción","Fabric":"Tela","Fit":"Calce","Styled":"Estilismo","Shop Now":"Comprar","About Bodega":"Sobre Bodega","Bodega Collective is a platform that brings together the work of independent musicians, filmmakers and designers.":"Bodega Collective es una plataforma que reúne el trabajo de músicos, cineastas y diseñadores independientes.","Every record, film and piece of clothing here is made by the people who sell it. We keep the shop small, the catalog curated and the artists in charge.":"Cada disco, película y prenda de aquí la hacen quienes la venden. Mantenemos la tienda pequeña, el catálogo curado y a los artistas al mando.","Questions, collaborations or want to join the collective? Write to us.":"¿Preguntas, colaboraciones o quieres unirte al colectivo? Escríbenos.","Search by title or artist":"Buscar por título o artista","No matching products.":"No hay productos que coincidan.","Add":"Agregar","Back":"Volver","Loading…":"Cargando…","Sign in to view the collection.":"Inicia sesión para ver la colección.","No products yet.":"Aún no hay productos.","Product not found.":"Producto no encontrado.","Sold out":"Agotado","sold out":"agotados","Low stock":"Poco stock","In stock":"En stock","in stock":"en stock","Your cart is empty.":"Tu carrito está vacío.","Browse the collection":"Explorar la colección","Subtotal":"Subtotal","Calculated at checkout":"Se calcula al pagar","Free":"Gratis","Remove":"Quitar","Remove one":"Quitar uno","Add one":"Agregar uno","Add to cart":"Agregar al carrito","Stock for":"Stock de","No more stock available":"No hay más stock disponible","Added":"Agregado","Saved":"Guardado","Deleted":"Borrado","Couldn’t delete":"No se pudo borrar","Stock updated":"Stock actualizado","Couldn’t update stock":"No se pudo actualizar el stock","Only editors can manage the inventory.":"Solo los editores pueden gestionar el inventario.","products":"productos","units in stock":"unidades en stock","stock value":"valor del stock","low":"con poco stock","No products yet. Add the first one.":"Aún no hay productos. Agrega el primero.","Product":"Producto","Price":"Precio","Stock":"Stock","Status":"Estado","Edit":"Editar","Delete":"Borrar","Confirm delete":"Confirmar borrado","Cover":"Portada","Image upload needs editor access.":"Subir imágenes requiere acceso de editor.","Uploading":"Subiendo","Upload failed":"Falló la carga","Add a title.":"Agrega un título.","Add a price.":"Agrega un precio.","Couldn’t save":"No se pudo guardar","Fill in your name, phone, address and city.":"Completa tu nombre, teléfono, dirección y ciudad.","Enter a valid email.":"Ingresa un correo válido.","Not enough stock for":"No hay stock suficiente de","Update your cart.":"Actualiza tu carrito.","Orders can’t be placed right now.":"No se pueden hacer pedidos en este momento.","Placing your order…":"Haciendo tu pedido…","Couldn’t place the order":"No se pudo hacer el pedido","Try again.":"Intenta de nuevo.","Thank you":"Gracias","Order":"Pedido","Delivery to":"Entrega en","You’ll pay on delivery.":"Pagarás contra entrega.","You chose bank transfer.":"Elegiste transferencia bancaria.","We’ll contact you at":"Te contactaremos en","to confirm.":"para confirmar.","No recent order.":"No hay pedidos recientes.","Orders":"Pedidos","No orders yet.":"Aún no hay pedidos.","Total":"Total","Front":"Frente","Rear":"Reverso","Side":"Lateral","Detail":"Detalle","Close-up":"Primer plano","Top":"Superior","Open":"Abierto","Edge":"Borde","In hand":"En mano"}};
+Object.assign(Z.es,{"Members only":"Solo miembros","Dear creator,":"Para quien crea:","One membership opens":"Una membresía abre","every tool we make,":"todas las herramientas que hacemos,","for a month at a time.":"un mes a la vez.","Seven private apps for sound, image and drawing. No subscription and no auto-renewal: when you want another month, you simply pay it.":"Siete apps privadas de sonido, imagen y dibujo. Sin suscripción y sin renovación automática: cuando quieras otro mes, simplemente lo pagas.","One month":"Un mes","Accept the invitation":"Aceptar la invitación","Not ready?":"¿Aún no?","The Sampler is free":"El Sampler es gratis","with an account.":"con una cuenta.","Enclosed":"Incluye","Settled privately":"Se paga en privado","Paid on Wompi, never on this site. Card, Nequi, PSE or Bancolombia. Paying early stacks months; the Sampler stays free and shop purchases are paid separately.":"Se paga en Wompi, nunca en esta página. Tarjeta, Nequi, PSE o Bancolombia. Pagar antes suma meses; el Sampler sigue gratis y las compras de la tienda se pagan aparte."});
 Object.assign(Z.es,{"Not signed in · you’ll create your account first":"Sin sesión · primero creas tu cuenta","a month.":"al mes.","Every Bodega app, one month at a time.":"Todas las apps de Bodega, un mes a la vez.","Or try the Sampler free":"O prueba el Sampler gratis","Paid on":"Se paga en","Card · Nequi · PSE · Bancolombia":"Tarjeta · Nequi · PSE · Bancolombia","No automatic charges":"Sin cobros automáticos","Test mode":"Modo de pruebas","What it opens":"Lo que abre","Nothing renews on its own":"Nada se renueva solo","Paying early never loses days":"Pagar antes no quita días","When you want another month, you pay it yourself.":"Cuando quieras otro mes, lo pagas tú.","The new month starts when the current one ends.":"El mes nuevo empieza cuando termina el actual.","The Sampler stays free":"El Sampler sigue gratis","When a month ends, your account and the Sampler stay.":"Cuando termina un mes, tu cuenta y el Sampler se quedan."});
 Object.assign(Z.es,{"Every app":"Todas las apps","Members":"Miembros","Renews automatically":"Se renueva solo","Never":"Nunca","Shop purchases":"Compras de la tienda","Paid separately":"Se pagan aparte","Seven apps.":"Siete apps.","One key.":"Una llave.","open for you":"abiertas para ti","Free":"Gratis","How it works":"Cómo funciona","Pay a month.":"Pagas un mes.","Nothing renews.":"Nada se renueva solo.","Create your account":"Crea tu cuenta","Free · email":"Gratis · correo","Pay one month":"Paga un mes","Every app opens":"Se abren todas las apps","Right away":"Al instante","When the month ends the member apps lock again; your account and the Sampler stay. It goes to the account signed in when you pay.":"Cuando termina el mes, las apps de miembros se cierran; tu cuenta y el Sampler se quedan. La membresía es para la cuenta con la que pagas.","Plan your months":"Planea tus meses","One month less":"Un mes menos","One month more":"Un mes más","Paying early never loses days: the new month starts when the current one ends.":"Pagar antes no te quita días: el mes nuevo empieza cuando termina el actual.","Invoice or a problem with a payment?":"¿Factura o un problema con un pago?","Write to us":"Escríbenos","Payment":"Pago"});
 Object.assign(Z.es,{"Only mine":"Solo lo mío","By":"De","View only":"Solo lectura","Only the person who uploaded this event can edit it.":"Solo quien subió este evento puede editarlo.","Connect your Wompi account first: the money from your products goes straight to it.":"Primero conecta tu cuenta Wompi: el dinero de tus productos llega directo a ella.","Master account":"Cuenta maestra"});
@@ -1874,40 +1874,43 @@ try{Object.assign(Z.es,{"Photos":"Fotos","photos":"fotos","Add at least 2":"Agre
 
 var abObs=null,abOn=false;
 /* Membresía (/membership). El estado y el pago vienen de js/bdga-membership.js (BDGA.access, BDGA.joinMember). */
-var MB_IC={lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',open:'<path d="M5 12l5 5 9-10"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',arr:'<path d="M7 17 17 7"/><path d="M8 7h9v9"/>'};
-function mbIc(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MB_IC[k]+'</svg>'}
 function mbState(){var A=window.BDGA&&BDGA.access?BDGA.access():{signed:false,a:null},a=A.a||{},P=window.BDGA&&BDGA.payPublic&&BDGA.payPublic();
   return{signed:A.signed,active:!!a.active,admin:!!a.is_admin,end:a.period_end?new Date(a.period_end):null,price:P&&P.membership_price||30000,payOn:!!(P&&P.enabled),test:!!(P&&P.test)}}
 function mbCop(n){return "$"+Math.round(n).toLocaleString("es-CO")}
 function mbDate(d){return d.toLocaleDateString(lang==="es"?"es-CO":"en-US",{day:"numeric",month:"short",year:"numeric"})}
 function renderMembership(){
-  var S=mbState(),M=$("membership"),tools=COLL.filter(function(c){return c.tool}),all=S.active||S.admin,n=tools.length,mid=(n-1)/2;
-  var cta=S.active?t("Add a month"):S.admin?t("Open the apps"):t("Become a member"),
-   stat=!S.signed?'<i></i>'+t("Not signed in · you’ll create your account first"):S.active?'<i class="on"></i>'+t("Member until")+' '+esc(mbDate(S.end)):S.admin?'<i class="on"></i>'+t("Admin: every app"):'<i></i>'+t("Free account · BDGA Sampler"),
-   go='<button class="add mbgo">'+cta+mbIc("arr")+'</button>';
-  M.innerHTML='<div class="mbx">'+
-  // 1 · el precio y el pago, de una
-  '<header class="mbhero mbpad"><div><p class="mbk">Nº 002 — '+t("Membership")+'</p>'+
-   '<h1 class="mbbig">'+mbCop(S.price)+'</h1>'+
-   '<p class="mbsub">'+t("a month.")+' <span>'+t("Every Bodega app, one month at a time.")+'</span></p>'+
-   '<div class="mbpay"><div class="mbbtns">'+go+(all?'':'<button class="mbfree">'+t("Or try the Sampler free")+'</button>')+'</div>'+
-   '<div class="mbstat">'+stat+'</div>'+
-   '<div class="mbvia">'+mbIc("shield")+'<span>'+t("Paid on")+' <b>Wompi</b></span><span>·</span><span>'+t("Card · Nequi · PSE · Bancolombia")+'</span><span>·</span><span>'+t("No automatic charges")+'</span>'+(S.test?'<span>·</span><span>'+t("Test mode")+'</span>':'')+'</div></div></div>'+
-   '<div class="mbfan" aria-label="'+t("Apps")+'">'+tools.map(function(c,i){var k=i-mid,op=all||c.id==="sampler";return '<button data-id="'+c.id+'" class="'+(op?'':'lk')+'" style="--k:'+k+';--a:'+Math.abs(k)+';z-index:'+(10-Math.round(Math.abs(k)))+'"><img alt="" src="'+esc(c.cover)+'" loading="lazy"><span>'+esc(tcase(c.title))+'</span></button>'}).join("")+'</div></header>'+
-  // 2 · qué abre
-  '<section><div class="mblab mbpad"><p class="mbk">'+t("What it opens")+'</p><p class="mbk">'+(all?n:1)+' / '+n+' '+t("open for you")+'</p></div><div class="mbrows">'+
-   tools.map(function(c,i){var op=all||c.id==="sampler";return '<button class="mbrow'+(op?'':' lk')+'" data-id="'+c.id+'"><i>0'+(i+1)+'</i><b>'+esc(tcase(c.title))+'</b><small>'+esc(t(c.sub))+'</small><em>'+mbIc(op?"open":"lock")+(c.id==="sampler"?t("Free with an account"):op?t("Included"):t("Members only"))+'</em></button>'}).join("")+'</div></section>'+
-  // 3 · cierre
-  '<section class="mbend mbpad"><h2>'+t("One month at a time.")+'</h2><div class="mbfacts">'+
-   '<div><b>'+t("Nothing renews on its own")+'</b><span>'+t("When you want another month, you pay it yourself.")+'</span></div>'+
-   '<div><b>'+t("Paying early never loses days")+'</b><span>'+t("The new month starts when the current one ends.")+'</span></div>'+
-   '<div><b>'+t("The Sampler stays free")+'</b><span>'+t("When a month ends, your account and the Sampler stay.")+'</span></div></div>'+
-   go+'<p class="mbk">'+t("Invoice or a problem with a payment?")+' <a href="/legal/contact">'+t("Write to us")+'</a></p></section></div>';
-  M.querySelectorAll(".mbfan button,.mbrow").forEach(function(b){b.onclick=function(){bcGo("c-"+b.dataset.id)}});
-  var fr=M.querySelector(".mbfree");if(fr)fr.onclick=function(){bcGo("c-sampler")};
-  M.querySelectorAll(".mbgo").forEach(function(b){b.onclick=function(){if(S.admin&&!S.active){bcGo("interactive");return}if(!window.BDGA)return;if(S.signed&&!S.payOn){BDGA.account("account");return}BDGA.joinMember()}});
+  var M=$("membership"),tools=COLL.filter(function(c){return c.tool}),D=function(s){return ' style="--d:'+s+'s"'};
+  M.innerHTML='<div class="mbx mbinv">'+
+  '<section class="mvh"><p class="mbk mvside mvf"'+D(2.4)+'>'+t("Members only")+' — Nº 002</p><div class="mvcol">'+
+   '<p class="mvdear mva"'+D(.2)+'>'+t("Dear creator,")+'</p>'+
+   '<h1 class="mvh1"><span class="mva"'+D(.38)+'>'+t("One membership opens")+'</span> <span class="mva"'+D(.5)+'>'+t("every tool we make,")+'</span> <em class="mva"'+D(.62)+'>'+t("for a month at a time.")+'</em></h1>'+
+   '<p class="mvp mva"'+D(.8)+'>'+t("Seven private apps for sound, image and drawing. No subscription and no auto-renewal: when you want another month, you simply pay it.")+'</p>'+
+   '<div class="mvrule"'+D(.95)+'></div><div class="mvprice mva"'+D(1.08)+'><span class="mbk">'+t("One month")+'</span><i></i><b class="mvpr"></b></div><div class="mvrule"'+D(1.15)+'></div>'+
+   '<div class="mvgo mva"'+D(1.3)+'><button class="mvbtn mbgo"><span class="mvcta"></span><i aria-hidden="true">→</i></button><span class="mvsig">— Bodega</span></div>'+
+   '<p class="mbk mvstat mvf"'+D(1.7)+'></p>'+
+   '<p class="mvnote mvf"'+D(1.85)+'>'+t("Not ready?")+' <button class="mbfree">'+t("The Sampler is free")+'</button> '+t("with an account.")+'</p>'+
+  '</div></section>'+
+  '<section class="mvfoot"><div class="mvcol">'+
+   '<div><p class="mbk">'+t("Enclosed")+'</p><p class="mvapps">'+tools.map(function(c,i){return '<span><button data-id="'+c.id+'">'+esc(tcase(c.title).replace(/^BDGA /,""))+'</button>'+(i<tools.length-2?',</span> ':i===tools.length-2?'</span> &amp; ':'.</span>')}).join("")+'</p></div>'+
+   '<div><p class="mbk">'+t("Settled privately")+'</p><p class="mvt">'+t("Paid on Wompi, never on this site. Card, Nequi, PSE or Bancolombia. Paying early stacks months; the Sampler stays free and shop purchases are paid separately.")+'</p>'+
+   '<p class="mvt">'+t("Invoice or a problem with a payment?")+' <a href="/legal/contact">'+t("Write to us")+'</a></p></div>'+
+  '</div></section></div>';
+  M.querySelectorAll(".mvapps button").forEach(function(b){b.onclick=function(){bcGo("c-"+b.dataset.id)}});
+  M.querySelector(".mbfree").onclick=function(){bcGo("c-sampler")};
+  M.querySelector(".mbgo").onclick=function(){var S=mbState();if(S.admin&&!S.active){bcGo("interactive");return}if(!window.BDGA)return;if(S.signed&&!S.payOn){BDGA.account("account");return}BDGA.joinMember()};
+  mbSync();
 }
-window.addEventListener("bdgaaccess",function(){if(bcH()==="#membership")renderMembership()});
+/* Lo que cambia con la sesión se actualiza en su sitio, sin volver a animar la carta. */
+function mbSync(){
+  var M=$("membership");if(!M||!M.querySelector(".mbinv"))return;
+  var S=mbState(),all=S.active||S.admin;
+  M.querySelector(".mvpr").innerHTML=mbCop(S.price)+'<small>COP</small>';
+  M.querySelector(".mvcta").textContent=S.active?t("Add a month"):S.admin?t("Open the apps"):t("Accept the invitation");
+  M.querySelector(".mvstat").innerHTML=(!S.signed?'<i></i>'+t("Not signed in · you’ll create your account first"):S.active?'<i class="on"></i>'+t("Member until")+' '+esc(mbDate(S.end)):S.admin?'<i class="on"></i>'+t("Admin: every app"):'<i></i>'+t("Free account · BDGA Sampler"))+(S.test?' · '+t("Test mode"):'');
+  M.querySelector(".mvnote").hidden=all;
+  M.querySelectorAll(".mvapps button").forEach(function(b){b.classList.toggle("lk",!(all||b.dataset.id==="sampler"))});
+}
+window.addEventListener("bdgaaccess",function(){if(bcH()==="#membership")mbSync()});
 
 function renderAbout(){
   var A=$("about");
