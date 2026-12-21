@@ -245,7 +245,9 @@ body.lock{overflow:hidden}
 .itool{display:flex;align-items:stretch;gap:12px;margin-bottom:20px}
 .itool .isearch{flex:1;min-width:0;max-width:none;margin:0;font-size:16px;padding:11px 14px}
 .itool .add{flex:none;white-space:nowrap}
-@media (max-width:520px){.itabs{width:100%}.itabs button{flex:1}.itool{flex-direction:column-reverse;gap:0;padding-top:16px;border-top:1px solid var(--ink)}.itdiv{display:block;margin:14px 0}.istats{grid-template-columns:1fr 1fr}.itool .add{width:100%;padding:12px}}
+.imine{flex:none;padding:0 16px;text-transform:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.imine[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.iby{display:block;margin-top:4px;font-size:12px;opacity:.55}.irow .ro{font-size:12px;opacity:.55;text-align:right}
+@media (max-width:520px){.imine{padding:10px 14px;margin-top:8px}.itabs{width:100%}.itabs button{flex:1}.itool{flex-direction:column-reverse;gap:0;padding-top:16px;border-top:1px solid var(--ink)}.itdiv{display:block;margin:14px 0}.istats{grid-template-columns:1fr 1fr}.itool .add{width:100%;padding:12px}}
 .rv.rv.rv{opacity:0;transform:translateY(70px) scale(.96);filter:blur(8px);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1),filter 1.1s ease;transition-delay:var(--d,0s)}
 .rv.rv.rv.in{opacity:1;transform:none;filter:none}
 html[data-theme="dark"]{--bg:#000;--ink:#fff;--mute:#fff;--line:#2e2e2e;--acc:#fff;color-scheme:dark}
@@ -852,35 +854,6 @@ html .evtk .add.evrsvp:hover{transform:translateY(-2px);box-shadow:0 10px 24px -
 .acard{align-items:center}.acard .acinv{margin-left:16px}@media (max-width:700px){.acard .acinv{margin-left:auto}}
 button{text-transform:capitalize}
 
-/* team */
-.tmtop{display:flex;justify-content:flex-start;align-items:center;gap:32px;margin:40px 0 24px}.tmtop>div{display:flex;flex-direction:column;justify-content:center}.tmtop .add{margin:0;align-self:center}
-.tmtop .oh{margin:0!important}.tmsub{margin:8px 0 0;opacity:.7;font-size:14px}
-.tmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.tm{border:1px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:16px;background:var(--bg)}
-.tm.off{opacity:.6;border-style:dashed}
-.tmh{display:flex;align-items:center;gap:16px}.tmh>div{display:flex;flex-direction:column;gap:8px;min-width:0}
-.tmav{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15px/1 "Helvetica Neue",Arial,sans-serif}
-.tmpill{align-self:flex-start;padding:2px 9px;border-radius:999px;font:600 11px/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.tmpill.ok{background:#1e8e4e;color:#fff}.tmpill.bad{background:#c0392b;color:#fff}
-.tmcode{background:color-mix(in srgb,var(--ink) 6%,var(--bg));padding:12px 16px;display:flex;flex-direction:column;gap:8px}
-.tmcode small{font:400 11px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.tmcode>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tmcode code{font-size:22px;font-weight:700;letter-spacing:.12em}
-.tmcode button{padding:7px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
-.tmlk{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;opacity:.75}.tmlk i{width:8px;height:8px;border-radius:50%;background:#bbb;flex:none}.tmlk.on{opacity:1}.tmlk.on i{background:#1e8e4e}
-.tma{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tma button{padding:12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-.tma button:last-child{background:var(--ink);color:var(--bg)}
-.tmgrid+.tmnote,.tmnote{margin:24px 0 0!important;font-size:13px;opacity:.65;max-width:70ch}
-@media (max-width:700px){.tmtop{flex-direction:column;align-items:stretch}.tmtop .add{width:100%}}
-.tmnew{display:flex;flex-direction:column;gap:8px;margin:0 0 24px;padding:16px;border:1px solid var(--ink)}
-.tmnew label{font-weight:700;font-size:15px}
-.tmnew>div{display:flex;gap:8px;flex-wrap:wrap}
-.tmnew input{flex:1;min-width:200px;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.tmnew input:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
-.tmnew>div>button{padding:12px 20px;font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
-.tmnew>div>.add{background:var(--ink);color:var(--bg)}
-.tmnew small{font-size:12px;opacity:.65}
 
 
 /* interactive hub */
@@ -1094,12 +1067,11 @@ button{text-transform:capitalize}
   </div>
   <div class="itabs" id="itabs" hidden><button type="button" data-t="p" aria-pressed="true">Products</button><button type="button" data-t="e" aria-pressed="false">Events</button></div>
   <div id="istats" class="istats"></div>
-  <div class="itool" id="itool"><input id="iq" class="isearch" type="search" autocomplete="off"><hr class="itdiv"><button class="add" id="inew">New product</button></div>
+  <div class="itool" id="itool"><input id="iq" class="isearch" type="search" autocomplete="off"><button type="button" class="imine" id="imine" aria-pressed="false">Only mine</button><hr class="itdiv"><button class="add" id="inew">New product</button></div>
   <div id="iform" class="iform" hidden>
     <div class="fields">
       <label>Title<input id="fn" type="text"></label>
       <label>Artist or brand<input id="fa" type="text"></label>
-      <label>Seller<select id="fv"><option value="">Bodega Collective</option></select></label>
       <label>Category<select id="fc"><option value="Music">Music</option><option value="Film">Film</option><option value="Merchandise">Merchandise</option></select></label>
       <label>Price (COP)<input id="fp" type="text" inputmode="decimal"></label>
       <label>Available stock<input id="fs" type="number" min="0" step="1"></label>
@@ -1209,6 +1181,7 @@ var salesDocs=[],ost={},salesOk=false,myOrders=[],placing=false,pendingOid=null,
 function norm(s){return String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 var lang="en";try{lang=localStorage.getItem("bc-lang")||"en"}catch(e){}
 var Z={es:{"All":"Todo","Collective":"Colectivo","Strip":"Tira","View":"Ver","Open":"Abrir","Drag":"Arrastra","View mode":"Modo de vista","Music":"Música","Film":"Film","Merchandise":"Merch","Cart":"Carrito","Continue shopping":"Seguir comprando","Your cart":"Tu carrito","Back to cart":"Volver al carrito","Checkout":"Pagar","Full name":"Nombre completo","Email":"Correo electrónico","Phone":"Teléfono","City":"Ciudad","Address":"Dirección","Notes (optional)":"Notas (opcional)","Payment":"Pago","Pay on delivery":"Pago contra entrega","Bank transfer":"Transferencia bancaria","No card details are collected here. We’ll contact you to confirm payment.":"Aquí no se piden datos de tarjeta. Te contactaremos para confirmar el pago.","Place order":"Hacer pedido","Back to store":"Volver a la tienda","Inventory":"Inventario","New product":"Nuevo producto","Title":"Título","Artist or brand":"Artista o marca","Category":"Categoría","Price (COP)":"Precio (COP)","Available stock":"Stock disponible","Images (up to 9, first is the cover)":"Imágenes (hasta 9, la primera es la portada)","Save product":"Guardar producto","Cancel":"Cancelar","Shop":"Tienda","About":"Nosotros","Shipping":"Envío","Contact":"Contacto","Follow":"Síguenos","Music, film and merchandise made by independent creators.":"Música, Film y merch hechos por creadores independientes.","© 2026 Bodega Collective. All rights reserved.":"© 2026 Bodega Collective. Todos los derechos reservados.","Columns":"Columnas","columns":"columnas","Categories":"Categorías","Change layout":"Cambiar distribución","Language":"Idioma","Toggle dark mode":"Alternar modo oscuro","Account":"Cuenta","Not signed in":"Sin sesión","Visitor":"Visitante","Activation needed":"Falta activar","Blocked":"Bloqueada","Administrator":"Administrador","Master account":"Cuenta maestra","Sign in to see your orders. Admins manage the shop from here.":"Inicia sesión para ver tus pedidos. Los administradores manejan la tienda desde aquí.","This account has no admin access.":"Esta cuenta no tiene acceso de administrador.","This account is blocked. Contact the master account.":"Esta cuenta está bloqueada. Contacta a la cuenta maestra.","That code isn’t active. Check it and try again.":"Ese código no está activo. Revísalo e inténtalo de nuevo.","Enter the access code you received from the master account.":"Ingresa el código de acceso que te dio la cuenta maestra.","Activate":"Activar","Open inventory":"Abrir inventario","Administrator accounts":"Cuentas de administración","Access code":"Código de acceso","Linked to":"Vinculada a","Active":"Activa","Block":"Bloquear","Unblock":"Desbloquear","New provisional account":"Nueva cuenta provisional","No administrator accounts yet.":"Aún no hay cuentas de administración.","Someone":"Alguien","Sign in with an administrator account to manage the inventory.":"Inicia sesión con una cuenta de administración para gestionar el inventario.","Go to account":"Ir a la cuenta","Blocking or deleting an account here cuts off its access to the inventory. To remove someone from the site entirely, also remove them in Claude’s Share menu.":"Bloquear o eliminar una cuenta aquí le quita el acceso al inventario. Para sacar a alguien del sitio por completo, quítalo también en el menú Share de Claude.","Loading":"Cargando","Enter the shop":"Entrar a la tienda","Music, film and merchandise by independent creators":"Música, Film y merch de creadores independientes","Drag to reorder":"Arrastrar para ordenar","First":"Primero","Move up":"Subir","Move down":"Bajar","Order updated":"Orden actualizado","Couldn’t update order":"No se pudo cambiar el orden","Artist":"Artista","Photo":"Foto","Brand":"Marca","Direction":"Dirección","Runtime":"Duración","Edition":"Edición","Materials":"Materiales","Sizes":"Tallas","Color":"Color","Care":"Cuidado","Made in":"Hecho en","Description coming soon.":"Descripción próximamente.","Release date":"Fecha de publicación","Production":"Producción","Mixing":"Mezcla","Mastering":"Masterización","Label":"Sello","Format":"Formato","Genre":"Género","Description":"Descripción","Fabric":"Tela","Fit":"Calce","Styled":"Estilismo","Shop Now":"Comprar","About Bodega":"Sobre Bodega","Bodega Collective is a platform that brings together the work of independent musicians, filmmakers and designers.":"Bodega Collective es una plataforma que reúne el trabajo de músicos, cineastas y diseñadores independientes.","Every record, film and piece of clothing here is made by the people who sell it. We keep the shop small, the catalog curated and the artists in charge.":"Cada disco, película y prenda de aquí la hacen quienes la venden. Mantenemos la tienda pequeña, el catálogo curado y a los artistas al mando.","Questions, collaborations or want to join the collective? Write to us.":"¿Preguntas, colaboraciones o quieres unirte al colectivo? Escríbenos.","Search by title or artist":"Buscar por título o artista","No matching products.":"No hay productos que coincidan.","Add":"Agregar","Back":"Volver","Loading…":"Cargando…","Sign in to view the collection.":"Inicia sesión para ver la colección.","No products yet.":"Aún no hay productos.","Product not found.":"Producto no encontrado.","Sold out":"Agotado","sold out":"agotados","Low stock":"Poco stock","In stock":"En stock","in stock":"en stock","Your cart is empty.":"Tu carrito está vacío.","Browse the collection":"Explorar la colección","Subtotal":"Subtotal","Calculated at checkout":"Se calcula al pagar","Free":"Gratis","Remove":"Quitar","Remove one":"Quitar uno","Add one":"Agregar uno","Add to cart":"Agregar al carrito","Stock for":"Stock de","No more stock available":"No hay más stock disponible","Added":"Agregado","Saved":"Guardado","Deleted":"Borrado","Couldn’t delete":"No se pudo borrar","Stock updated":"Stock actualizado","Couldn’t update stock":"No se pudo actualizar el stock","Only editors can manage the inventory.":"Solo los editores pueden gestionar el inventario.","products":"productos","units in stock":"unidades en stock","stock value":"valor del stock","low":"con poco stock","No products yet. Add the first one.":"Aún no hay productos. Agrega el primero.","Product":"Producto","Price":"Precio","Stock":"Stock","Status":"Estado","Edit":"Editar","Delete":"Borrar","Confirm delete":"Confirmar borrado","Cover":"Portada","Image upload needs editor access.":"Subir imágenes requiere acceso de editor.","Uploading":"Subiendo","Upload failed":"Falló la carga","Add a title.":"Agrega un título.","Add a price.":"Agrega un precio.","Couldn’t save":"No se pudo guardar","Fill in your name, phone, address and city.":"Completa tu nombre, teléfono, dirección y ciudad.","Enter a valid email.":"Ingresa un correo válido.","Not enough stock for":"No hay stock suficiente de","Update your cart.":"Actualiza tu carrito.","Orders can’t be placed right now.":"No se pueden hacer pedidos en este momento.","Placing your order…":"Haciendo tu pedido…","Couldn’t place the order":"No se pudo hacer el pedido","Try again.":"Intenta de nuevo.","Thank you":"Gracias","Order":"Pedido","Delivery to":"Entrega en","You’ll pay on delivery.":"Pagarás contra entrega.","You chose bank transfer.":"Elegiste transferencia bancaria.","We’ll contact you at":"Te contactaremos en","to confirm.":"para confirmar.","No recent order.":"No hay pedidos recientes.","Orders":"Pedidos","No orders yet.":"Aún no hay pedidos.","Total":"Total","Front":"Frente","Rear":"Reverso","Side":"Lateral","Detail":"Detalle","Close-up":"Primer plano","Top":"Superior","Open":"Abierto","Edge":"Borde","In hand":"En mano"}};
+Object.assign(Z.es,{"Only mine":"Solo lo mío","By":"De","View only":"Solo lectura","Only the person who uploaded this event can edit it.":"Solo quien subió este evento puede editarlo.","Connect your Wompi account first: the money from your products goes straight to it.":"Primero conecta tu cuenta Wompi: el dinero de tus productos llega directo a ella.","Master account":"Cuenta maestra"});
 Object.assign(Z.es,{"per month":"al mes","Included":"Incluida","Members only":"Solo miembros","Steps":"Pasos","Done":"Listo","You are here":"Estás aquí","Calculator":"Calculadora","Months":"Meses","Paid on Wompi.":"Se paga en Wompi.","Never on this site.":"Nunca en esta página.","Your card details never touch this site: you type them on Wompi, by Bancolombia.":"Los datos de tu tarjeta nunca pasan por esta página: los escribes en Wompi, de Bancolombia.","From your phone":"Desde tu celular","Any Colombian bank":"Cualquier banco de Colombia","Straight from your account":"Directo desde tu cuenta","Membership":"Membresía","Every tool.":"Todas las herramientas.","One month at a time.":"Un mes a la vez.","Seven apps for sound, image and design. The Sampler is free with an account; the membership opens everything else.":"Siete apps de sonido, imagen y diseño. El Sampler es gratis con una cuenta; la membresía abre todo lo demás.","Create your free account":"Crea tu cuenta gratis","Add a month":"Sumar un mes","Open the apps":"Abrir las apps","Become a member":"Hazte miembro","Member until":"Miembro hasta el","Admin: every app":"Admin: todas las apps","Free account · BDGA Sampler":"Cuenta gratis · BDGA Sampler","How paying works":"Cómo se paga","month":"mes","months":"meses","Active until":"Activa hasta el","Free account":"Cuenta gratis","Visitor":"Visitante","Apps":"Apps","What’s included":"Qué incluye","Switch between a free account and a membership to see what opens.":"Cambia entre cuenta gratis y membresía para ver qué se abre.","Member":"Miembro","Free with an account":"Gratis con cuenta","Members":"Miembros","of":"de","apps open":"apps abiertas","Three steps, and nothing is charged automatically.":"Tres pasos, y nada se cobra solo.","Create your account":"Crea tu cuenta","Free, with your email. It already opens the BDGA Sampler.":"Gratis, con tu correo. Ya te abre el BDGA Sampler.","Pay one month":"Paga un mes","With Wompi: card, Nequi, PSE and more. You’re back here as soon as it’s done.":"Con Wompi: tarjeta, Nequi, PSE y más. Vuelves aquí apenas termines.","Everything opens":"Se abre todo","Your account unlocks every app right away, for one month from the payment.":"Tu cuenta abre todas las apps de inmediato, por un mes desde el pago.","Plan your months":"Calcula tus meses","Each payment adds one month. If you still have days left, the new month starts when they end: you never lose time.":"Cada pago suma un mes. Si aún te quedan días, el mes nuevo empieza cuando terminan: nunca pierdes tiempo.","Fewer months":"Menos meses","More months":"Más meses","You pay":"Pagas","Now":"Ahora","One payment.":"Un solo pago.","payments of":"pagos de","one per month, whenever you want.":"uno por mes, cuando quieras.","Counted from the end of your current month.":"Contados desde el final de tu mes actual.","Ways to pay":"Formas de pago","The payment is made on Wompi, by Bancolombia. Choose what suits you there.":"El pago se hace en Wompi, de Bancolombia. Allí eliges lo que te sirva.","Credit or debit card":"Tarjeta crédito o débito","Bancolombia button":"Botón Bancolombia","And more":"Y más","Your card details never touch this site: you type them on Wompi.":"Los datos de tu tarjeta nunca pasan por esta página: los escribes en Wompi.","PSE and Nequi can take a few minutes to confirm. Your account updates on its own.":"PSE y Nequi pueden tardar unos minutos en confirmar. Tu cuenta se actualiza sola.","Test mode: no real money is charged.":"Modo de pruebas: no se cobra dinero de verdad.","Questions":"Preguntas","Does it renew automatically?":"¿Se renueva sola?","No. Nothing is charged on its own: when you want another month, you pay it yourself.":"No. Nada se cobra solo: cuando quieras otro mes, lo pagas tú.","What happens when my month ends?":"¿Qué pasa cuando se acaba mi mes?","The member apps lock again. Your account stays, and so does the free BDGA Sampler.":"Las apps de miembros se vuelven a cerrar. Tu cuenta sigue, y el BDGA Sampler gratis también.","And if I pay before it ends?":"¿Y si pago antes de que se acabe?","The new month is added after the date you already have. You don’t lose a single day.":"El mes nuevo se suma después de la fecha que ya tienes. No pierdes ni un día.","Is the shop included?":"¿Incluye la tienda?","No. Records, films and merch are paid separately at checkout.":"No. Discos, películas y merch se pagan aparte al comprar.","Who gets the membership?":"¿A quién le queda la membresía?","The account that is signed in when you pay.":"A la cuenta con la que hayas iniciado sesión al pagar.","I need an invoice or have a problem with a payment":"Necesito factura o tuve un problema con un pago","Write to us and we’ll sort it out.":"Escríbenos y lo resolvemos.","Keep the tools open.":"Mantén las herramientas abiertas.","Open every tool.":"Abre todas las herramientas.","no automatic charges":"sin cobros automáticos","View flyer":"Ver flyer","Directions":"Cómo llegar","Share":"Compartir","Link copied":"Enlace copiado","days":"días","hrs":"horas","sec":"seg","Starts in":"Empieza en","Happening now":"Está pasando ahora","until":"hasta las","This event has ended":"Este evento ya pasó","Today":"Hoy","Tomorrow":"Mañana","In":"En","Ended":"Terminó","Live now":"En vivo","Seller":"Vendedor","Sold by":"Vendido por","Sold and shipped by":"Lo vende y lo envía","Payment goes directly to the seller.":"El pago le llega directo al vendedor.","Each seller ships and charges separately: this becomes":"Cada vendedor envía y cobra por separado: esto queda en","orders.":"pedidos.","You can pay it from My orders.":"Puedes pagarlo desde Mis pedidos.","Pay":"Pagar","Couldn’t start the payment":"No se pudo iniciar el pago","Part":"Parte","Free":"Gratis","Your order was split into":"Tu pedido se dividió en","one per seller.":"uno por vendedor.","Pay online (card, Nequi, PSE)":"Pagar en línea (tarjeta, Nequi, PSE)","Online (Wompi)":"En línea (Wompi)","Taking you to Wompi…":"Te llevamos a Wompi…","Online payments go through Wompi; card details never touch this site. Or pay on delivery.":"El pago en línea pasa por Wompi; los datos de tu tarjeta nunca tocan esta página. O paga contra entrega.","Your order was saved, but the payment couldn’t start":"Tu pedido quedó guardado, pero el pago no pudo empezar","We’ll contact you to confirm.":"Te contactamos para confirmarlo.","Art":"Arte","Private drawing atelier":"Atelier privado de dibujo","Sketchbook":"Libreta de bocetos","Beat library & player":"Biblioteca y reproductor de beats","Begin a canvas and draw. Your pieces are kept in the archive.":"Empieza un lienzo y dibuja. Tus piezas se guardan en el archivo.","Open the blackbook and fill its pages.":"Abre el blackbook y llena sus páginas.","Browse the library, play beats and keep your favourites.":"Explora la biblioteca, reproduce beats y guarda tus favoritos.","The shop is only the doorway. Behind it, Bodega is a workshop where we forge tools for those who create, in our own streets and in every corner of the world.":"La tienda es solo la puerta. Detrás, Bodega es un taller donde forjamos herramientas para quienes crean, en nuestras propias calles y en cada rincón del mundo.","Choose an app":"Elige una app","Back to Bodega":"Volver a Bodega","Exit full screen":"Salir de pantalla completa","apps":"apps","Choose an app to launch. Each one opens right here.":"Elige una app para abrir. Cada una se abre aquí mismo.","Launch":"Abrir","Next app":"Próxima app","Coming soon":"Próximamente","Made to be played":"Hecho para jugar","BDGA Interactive":"BDGA Interactivo","Sampler":"Sampler","Tee Studio":"Tee Studio","Sound":"Sonido","Apparel":"Prendas","Photo":"Foto","Photo studio simulator":"Simulador de estudio fotográfico","Enter your studio size, place lights and cameras, and check the exposure before the shoot.":"Ingresa las medidas de tu estudio, ubica luces y cámaras, y revisa la exposición antes de la sesión.","3D apparel designer":"Diseñador 3D de prendas","Sampler & sequencer":"Sampler y secuenciador","Mastering processor":"Procesador de mastering","Load a song, shape it on the rack and export the master.":"Carga una canción, dale forma en el rack y exporta el master.","Sixteen-step sampler & sequencer. Load sounds, build a beat, play it live.":"Sampler y secuenciador de 16 pasos. Carga sonidos, arma un beat y tócalo en vivo.","Design a tee, crewneck or cap in 3D. Drop your artwork, spin it, export a render.":"Diseña una camiseta, buzo o gorra en 3D. Sube tu arte, gíralo y exporta un render.","Drag to turn the garment. Add your PNG art, then export a render.":"Arrastra para girar la prenda. Agrega tu arte PNG y luego exporta un render.","Film Collections":"Colecciones de Film","Interactive":"Interactivo","Interactive instrument":"Instrumento interactivo","Full screen":"Pantalla completa","Close":"Cerrar","Press ENCENDER to start the sound. Works best with the phone sideways.":"Pulsa ENCENDER para activar el sonido. Funciona mejor con el teléfono horizontal.","Who is this admin?":"¿Quién es este admin?","e.g. Laura Gómez":"p. ej. Laura Gómez","Create code":"Crear código","The name helps you know who each code belongs to.":"El nombre te ayuda a saber a quién pertenece cada código.","People who can manage products and events.":"Personas que pueden gestionar productos y eventos.","Add admin":"Agregar admin","Add an admin to get a code":"Agrega un admin para obtener un código","Send them the code":"Envíale el código","They enter it in their Account":"Lo ingresa en su cuenta","Copy":"Copiar","Copied":"Copiado","Not activated yet":"Aún no activado","Products":"Productos","Units in stock":"Unidades en stock","Stock value":"Valor del stock","Low":"Bajo","Low · Sold out":"Bajo · Agotado","Upcoming":"Próximos","Upload an event":"Subir un evento","Edit event":"Editar evento","Publish event":"Publicar evento","Save changes":"Guardar cambios","Delete event":"Eliminar evento","Cancel":"Cancelar","required":"obligatorio","optional":"opcional","Event name":"Nombre del evento","Short subtitle":"Subtítulo corto","Type of event":"Tipo de evento","Write the type":"Escribe el tipo","What is it?":"¿Qué es?","When?":"¿Cuándo?","Where?":"¿Dónde?","Entry":"Entrada","More details":"Más detalles","Starts at":"Empieza a las","Ends at":"Termina a las","With a ticket or price":"Con boleta o precio","Free entry":"Entrada libre","Price or ticket info":"Precio o info de boleta","Description":"Descripción","Program in one line":"Programa en una línea","Type a name and press Enter":"Escribe un nombre y pulsa Enter","Add":"Agregar","Preview":"Vista previa","Card":"Card","On hover":"Al pasar el cursor","This is how it will look on the Events page.":"Así se verá en la página de Eventos.","Add the flyer":"Agrega el flyer","Click or drop an image here":"Haz clic o suelta una imagen aquí","Vertical image, 1080 × 1350 px (4:5). It’s the main picture of your event.":"Imagen vertical, 1080 × 1350 px (4:5). Es la foto principal de tu evento.","This image isn’t 4:5, so it will be cropped on the card.":"Esta imagen no es 4:5, se recortará en la card.","Sign in with an administrator account to upload events.":"Inicia sesión con una cuenta de administrador para subir eventos.","Go to account":"Ir a la cuenta","Missing":"Falta","The end time must be after the start":"La hora de fin debe ser después de la de inicio","Publishing…":"Publicando…","Event published":"Evento publicado","Uploading…":"Subiendo…","e.g. Muros Vivos":"p. ej. Muros Vivos","e.g. Graffiti Jam":"p. ej. Graffiti Jam","e.g. Bodega Yard":"p. ej. Bodega Yard","e.g. Bogotá, Colombia":"p. ej. Bogotá, Colombia","e.g. $30.000":"p. ej. $30.000","e.g. Live painting, DJ sets, food & drinks":"p. ej. Pintura en vivo, DJ sets, comida y bebidas","What will happen? Who is it for?":"¿Qué va a pasar? ¿Para quién es?","Event title":"Título del evento","Other":"Otro","Graffiti":"Graffiti","Music":"Música","Film":"Film","Party":"Fiesta","Market":"Mercado","Workshop":"Taller","Exhibition":"Exposición","View event":"Ver evento","Past":"Pasado","No upcoming events yet.":"Aún no hay eventos próximos.","New event":"Nuevo evento","Save event":"Guardar evento","Subtitle":"Subtítulo","Starts":"Empieza","Ends":"Termina","Flyer":"Flyer","Add flyer":"Agregar flyer","Program (one line)":"Programa (una línea)","Lineup (one per line)":"Line-up (uno por línea)","Vertical flyer, 1080 × 1350 px (4:5), as in the event card.":"Flyer vertical, 1080 × 1350 px (4:5), como en la card del evento.","Pick a date.":"Elige una fecha.","Add a flyer.":"Agrega un flyer.","Products":"Productos","Edit":"Editar","Remove":"Quitar","More events":"Más eventos","My orders":"Mis pedidos","You haven’t placed any orders yet.":"Aún no has hecho pedidos.","New":"Nuevo","Confirmed":"Confirmado","Paid":"Pagado","Shipped":"Enviado","Delivered":"Entregado","Cancelled":"Cancelado","Status":"Estado","Check stock":"Revisar stock","Total doesn’t match the lines":"El total no coincide con las líneas","Cancel this order and release its stock?":"¿Cancelar este pedido y liberar su stock?","Not enough stock for":"No hay stock suficiente de","Update your cart.":"Actualiza tu carrito.","Couldn’t place the order":"No se pudo hacer el pedido","Try again.":"Inténtalo de nuevo.","Some items may no longer be available. We’ll contact you to confirm your order.":"Algunos artículos podrían no estar disponibles. Te contactaremos para confirmar tu pedido.","Fill in your name, phone, address and city.":"Completa nombre, teléfono, dirección y ciudad.","Enter a valid email.":"Ingresa un correo válido.","Enter a valid phone number.":"Ingresa un teléfono válido.","Your cart is empty.":"Tu carrito está vacío.","Orders can’t be placed right now.":"No se pueden hacer pedidos ahora.","Placing your order…":"Haciendo tu pedido…","Add at least one photo.":"Agrega al menos una foto.","You don’t have permission to do this.":"No tienes permiso para hacer esto.","Events":"Eventos","Graffiti":"Graffiti","Details":"Detalles","Event not found.":"Evento no encontrado.","Date":"Fecha","Time":"Hora","Venue":"Lugar","City":"Ciudad","Entry":"Entrada","Program":"Programa","Presented by":"Presenta","Lineup":"Line-up","About the event":"Sobre el evento","RSVP":"Reservar","Upcoming events":"Próximos eventos","Add to calendar":"Agregar al calendario"});
 function t(k){return lang==="es"&&Z.es.hasOwnProperty(k)?Z.es[k]:k}
 var SCAN_SEL=".tile,.dhead,.line,.sum,.v,.slider,.mtext>*,.acard,#account .oh,.irow,.orow,.iform,.empty,#about p,.cont,.pay,.ft-top,.ft-nav button,.ft-bot,.cban,.gph,.gmeta,.spec,.cartwrap>*,#cartpage .line,.evsec,#interactive .itile",seen={},rvIO=null,redM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1361,6 +1334,7 @@ function renderEvUp(h){
   V.dataset.built="";
   if(!canEdit){V.innerHTML=head+'<p class="empty">'+t("Sign in with an administrator account to upload events.")+'</p><button class="add" id="togo2">'+t("Go to account")+'</button>';back();$("togo2").onclick=function(){bcGo("account")};tr();return}
   if(id&&!ex){V.innerHTML=head+(evLoaded?'<p class="empty">'+t("Event not found.")+'</p>':'');back();tr();return}
+  if(ex&&!mine(ex.raw)){V.innerHTML=head+'<p class="empty">'+t("Only the person who uploaded this event can edit it.")+'</p>';back();tr();return}
   var r=ex?ex.raw:{},pr=typeof r.price==="string"?r.price:"";
   uS={id:id,flyer:r.flyer||"",title:r.title||"",sub:r.sub||"",cat:r.cat||"",catOther:false,date:r.date||"",start:xMin(r.start),end:xMin(r.end),venue:r.venue||"",city:typeof r.city==="string"?r.city:"",free:!pr||/^free/i.test(pr),price:/^free/i.test(pr)?"":pr,fmt:typeof r.fmt==="string"?r.fmt:"",desc:typeof r.desc==="string"?r.desc:"",lineup:(r.lineup||[]).slice(),busy:false,warn:false};
   uMode="card";
@@ -1428,20 +1402,20 @@ function iTabs(){var b=$("itabs").children;b[0].innerHTML='<span>'+t("Products")
 function renderXAdm(){
   var L=$("xlist");if(!L)return;
   if(!canEdit){L.innerHTML="";return}
-  var q=norm($("iq").value.trim()),F=EVENTS.filter(function(e){return !q||norm([e.title,e.sub,e.venue,e.cat,evL(e.city)].join(" ")).indexOf(q)>-1});
+  var q=norm($("iq").value.trim()),F=EVENTS.filter(function(e){return (!iMine||ownedBy(e.raw))&&(!q||norm([e.title,e.sub,e.venue,e.cat,evL(e.city)].join(" ")).indexOf(q)>-1)});
   var up=EVENTS.filter(function(e){return !e.past}).length;
   iStats([[EVENTS.length,"Events"],[up,"Upcoming"],[EVENTS.length-up,"Past"]]);iTabs();
   if(!EVENTS.length){L.innerHTML='<p class="empty">'+t("No events yet. Add the first one.")+'</p>';return}
   if(!F.length){L.innerHTML='<p class="empty">'+t("No matching events.")+'</p>';return}
   L.innerHTML='<div class="irow ev ih"><span></span><span></span><span>'+t("Event")+'</span><span>'+t("Category")+'</span><span>'+t("Date")+'</span><span>'+t("Venue")+'</span><span>'+t("Entry")+'</span><span></span></div>'+F.map(function(e){
-    return '<div class="irow ev" data-id="'+esc(e.id)+'">'+(q?'<div></div>':'<div class="grip" role="img" aria-label="'+t("Drag to reorder")+'" title="'+t("Drag to reorder")+'">⋮⋮</div>')+'<div class="ith">'+(e.raw.flyer?'<img class="cover" alt="" loading="lazy" src="'+esc(evFlyAdm(e.raw.flyer))+'">':'')+'</div><div><b>'+esc(e.title)+'</b><br><span>'+esc(e.sub||"")+'</span></div><div>'+esc(e.cat?t(e.cat):"—")+'</div><div>'+esc(evDate(e))+(e.past?' <span class="mst">'+t("Past")+'</span>':'')+'</div><div>'+esc(e.venue||"—")+'</div><div>'+esc(e.price?evL(e.price):"—")+'</div><div class="bar"><button data-a="xedit" data-id="'+esc(e.id)+'">'+t("Edit")+'</button><button data-a="xdel" data-id="'+esc(e.id)+'">'+t("Delete")+'</button></div></div>'}).join("");
+    var own=mine(e.raw);return '<div class="irow ev" data-id="'+esc(e.id)+'">'+(q||iMine||!isMaster?'<div></div>':'<div class="grip" role="img" aria-label="'+t("Drag to reorder")+'" title="'+t("Drag to reorder")+'">⋮⋮</div>')+'<div class="ith">'+(e.raw.flyer?'<img class="cover" alt="" loading="lazy" src="'+esc(evFlyAdm(e.raw.flyer))+'">':'')+'</div><div><b>'+esc(e.title)+'</b><br><span>'+esc(e.sub||"")+'</span><span class="iby">'+t("By")+' '+esc(ownerName(e.raw))+'</span></div><div>'+esc(e.cat?t(e.cat):"—")+'</div><div>'+esc(evDate(e))+(e.past?' <span class="mst">'+t("Past")+'</span>':'')+'</div><div>'+esc(e.venue||"—")+'</div><div>'+esc(e.price?evL(e.price):"—")+'</div><div class="bar">'+(own?'<button data-a="xedit" data-id="'+esc(e.id)+'">'+t("Edit")+'</button><button data-a="xdel" data-id="'+esc(e.id)+'">'+t("Delete")+'</button>':'<span class="ro">'+t("View only")+'</span>')+'</div></div>'}).join("");
 }
 
 $("itabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;$("inventory").dataset.tab=b.dataset.t;[].forEach.call($("itabs").children,function(x){x.setAttribute("aria-pressed",x===b)});renderInv();tr()};
 var xg=null;
 function xOthers(){return [].slice.call($("xlist").querySelectorAll(".irow[data-id]")).filter(function(r){return r!==xg.row})}
 function xMark(k){var rs=xOthers();rs.forEach(function(r){r.classList.remove("ins-top","ins-bot")});if(k<rs.length)rs[k].classList.add("ins-top");else if(rs.length)rs[rs.length-1].classList.add("ins-bot")}
-$("xlist").addEventListener("pointerdown",function(e){var g=e.target.closest(".grip");if(!g||!canEdit||!db)return;var row=g.closest(".irow");xg={id:row.dataset.id,row:row,idx:null};row.classList.add("dragging");g.setPointerCapture(e.pointerId);e.preventDefault()});
+$("xlist").addEventListener("pointerdown",function(e){var g=e.target.closest(".grip");if(!g||!isMaster||!db)return;var row=g.closest(".irow");xg={id:row.dataset.id,row:row,idx:null};row.classList.add("dragging");g.setPointerCapture(e.pointerId);e.preventDefault()});
 $("xlist").addEventListener("pointermove",function(e){if(!xg)return;var y=e.clientY,k=0;xOthers().forEach(function(r){var b=r.getBoundingClientRect();if(y>b.top+b.height/2)k++});xg.idx=k;xMark(k);if(y<70)window.scrollBy(0,-14);else if(y>window.innerHeight-70)window.scrollBy(0,14)});
 function xEnd(e){
   if(!xg)return;var d=xg;xg=null;d.row.classList.remove("dragging");
@@ -1454,23 +1428,25 @@ function xEnd(e){
 }
 $("xlist").addEventListener("pointerup",xEnd);$("xlist").addEventListener("pointercancel",xEnd);
 $("xlist").onclick=function(e){
-  var b=e.target.closest("button");if(!b)return;var id=b.dataset.id,a=b.dataset.a;
+  var b=e.target.closest("button");if(!b)return;var id=b.dataset.id,a=b.dataset.a,xe=EVENTS.filter(function(x){return x.id===id})[0];
+  if(!xe||!mine(xe.raw))return;
   if(a==="xedit")bcGo("edit-event-"+id);
   if(a==="xdel"){if(b.dataset.arm){withTO(db.doc("events/"+id).delete()).then(function(){toast("Deleted")}).catch(function(){toast("Couldn’t delete")})}else{b.dataset.arm="1";b.textContent=t("Confirm delete");setTimeout(function(){if(b.dataset.arm){delete b.dataset.arm;renderXAdm()}},4000)}}
 };
 function renderInv(){
   var L=$("ilist");$("itabs").hidden=!canEdit;if(!canEdit)$("inventory").dataset.tab="p";else if($("inventory").dataset.tab==="e"){$("inew").hidden=false;$("iq").hidden=false;$("inew").textContent=t("New event");$("iq").placeholder=t("Search by title or venue");renderXAdm();return}$("inew").textContent=t("New product");
   if(!canEdit){$("iform").hidden=true;$("inew").hidden=true;$("istats").textContent="";$("iq").hidden=true;$("olist").innerHTML="";L.innerHTML='<p class="empty">Sign in with an administrator account to manage the inventory.</p><button class="add" id="togo">Go to account</button>';$("togo").onclick=function(){bcGo("account")};return}
-  $("inew").hidden=false;$("iq").hidden=false;renderOrders();$("iq").placeholder=t("Search by title or artist");var iq=norm($("iq").value.trim()),F=P.filter(function(p){return !iq||norm(p.name).indexOf(iq)>-1||norm(p.artist).indexOf(iq)>-1});
+  $("inew").hidden=false;$("iq").hidden=false;renderOrders();$("iq").placeholder=t("Search by title or artist");var iq=norm($("iq").value.trim()),F=P.filter(function(p){return (!iMine||ownedBy(p))&&(!iq||norm(p.name).indexOf(iq)>-1||norm(p.artist).indexOf(iq)>-1)});
   var u=0,v=0,lo=0,out=0;
   P.forEach(function(p){u+=p.stock;v+=p.stock*p.price;if(p.stock<=0)out++;else if(p.stock<=3)lo++});
   iStats([[P.length,"Products"],[u,"Units in stock"],[fmt(v),"Stock value"],[lo+(out?" · "+out:""),out?"Low · Sold out":"Low",lo||out?"warn":""]]);iTabs();
   if(!P.length){L.innerHTML='<p class="empty">No products yet. Add the first one.</p>';return}
   if(!F.length){L.innerHTML='<p class="empty">No matching products.</p>';return}
-  L.innerHTML='<div class="irow ih"><span></span><span></span><span>Product</span><span>Category</span><span>Price</span><span>Stock</span><span>Status</span><span></span></div>'+F.map(function(p){return '<div class="irow" data-id="'+p.id+'">'+(iq?'<div></div>':'<div class="grip" role="img" aria-label="Drag to reorder" title="Drag to reorder">⋮⋮</div>')+'<div class="ith">'+cover(p)+'</div><div><b>'+esc(p.name)+'</b><br><span>'+esc(p.artist)+'</span></div><div>'+esc(t(p.cat))+'</div><div>'+fmt(p.price)+'</div><div><input class="stk" type="number" min="0" step="1" data-id="'+p.id+'" value="'+p.stock+'" aria-label="'+t("Stock for")+' '+esc(p.name)+'"></div><div>'+st(p)+'</div><div class="bar">'+'<button data-a="edit" data-id="'+p.id+'">Edit</button><button data-a="del" data-id="'+p.id+'">Delete</button></div></div>'}).join("");
+  L.innerHTML='<div class="irow ih"><span></span><span></span><span>Product</span><span>Category</span><span>Price</span><span>Stock</span><span>Status</span><span></span></div>'+F.map(function(p){var own=mine(p);return '<div class="irow" data-id="'+p.id+'">'+(iq||iMine||!isMaster?'<div></div>':'<div class="grip" role="img" aria-label="Drag to reorder" title="Drag to reorder">⋮⋮</div>')+'<div class="ith">'+cover(p)+'</div><div><b>'+esc(p.name)+'</b><br><span>'+esc(p.artist)+'</span><span class="iby">'+t("By")+' '+esc(ownerName(p))+'</span></div><div>'+esc(t(p.cat))+'</div><div>'+fmt(p.price)+'</div><div>'+(own?'<input class="stk" type="number" min="0" step="1" data-id="'+p.id+'" value="'+p.stock+'" aria-label="'+t("Stock for")+' '+esc(p.name)+'">':esc(String(p.stock)))+'</div><div>'+st(p)+'</div><div class="bar">'+(own?'<button data-a="edit" data-id="'+p.id+'">Edit</button><button data-a="del" data-id="'+p.id+'">Delete</button>':'<span class="ro">'+t("View only")+'</span>')+'</div></div>'}).join("");
 }
 $("ilist").onclick=function(e){
   var b=e.target.closest("button");if(!b)return;var id=b.dataset.id,a=b.dataset.a;
+  if(!mine(byId(id)))return;
   if(a==="edit")openForm(id);
   if(a==="del"){if(b.dataset.arm){db.doc("products/"+id).delete().then(function(){toast("Deleted");syncP()}).catch(function(){toast("Couldn’t delete")})}else{b.dataset.arm="1";b.textContent=t("Confirm delete");setTimeout(function(){if(b.dataset.arm){delete b.dataset.arm;if(!$("inventory").hidden)renderInv()}},4000)}}
 };
@@ -1524,7 +1500,7 @@ async function upFiles(fs,at){
 var dg=null;
 function dOthers(){return [].slice.call($("ilist").querySelectorAll(".irow[data-id]")).filter(function(r){return r!==dg.row})}
 function dMark(k){var rs=dOthers();rs.forEach(function(r){r.classList.remove("ins-top","ins-bot")});if(k<rs.length)rs[k].classList.add("ins-top");else if(rs.length)rs[rs.length-1].classList.add("ins-bot")}
-$("ilist").addEventListener("pointerdown",function(e){var g=e.target.closest(".grip");if(!g||!canEdit||!db)return;var row=g.closest(".irow");dg={id:row.dataset.id,row:row,idx:null};row.classList.add("dragging");g.setPointerCapture(e.pointerId);e.preventDefault()});
+$("ilist").addEventListener("pointerdown",function(e){var g=e.target.closest(".grip");if(!g||!isMaster||!db)return;var row=g.closest(".irow");dg={id:row.dataset.id,row:row,idx:null};row.classList.add("dragging");g.setPointerCapture(e.pointerId);e.preventDefault()});
 $("ilist").addEventListener("pointermove",function(e){if(!dg)return;var y=e.clientY,k=0;dOthers().forEach(function(r){var b=r.getBoundingClientRect();if(y>b.top+b.height/2)k++});dg.idx=k;dMark(k);if(y<70)window.scrollBy(0,-14);else if(y>window.innerHeight-70)window.scrollBy(0,14)});
 function dEnd(e){
   if(!dg)return;var d=dg;dg=null;d.row.classList.remove("dragging");
@@ -1538,7 +1514,6 @@ function dEnd(e){
 $("ilist").addEventListener("pointerup",dEnd);$("ilist").addEventListener("pointercancel",dEnd);
 function openForm(id){
   eid=id||null;var p=id?byId(id):null;fm=p&&p.images?p.images.slice():[];
-  sellerOpts(p&&p.seller||"");sellersLoad().then(function(){if(!$("iform").hidden)sellerOpts(eid&&byId(eid)?byId(eid).seller||"":$("fv").value)});
   $("fn").value=p?p.name:"";$("fa").value=p?p.artist:"";$("fc").value=p?p.cat:"Music";$("fp").value=p?p.price:"";$("fs").value=p?p.stock:"";
   var X=p||{};$("mr").value=X.released||"";$("mp").value=X.producer||"";$("mm").value=X.mixing||"";$("ma").value=X.mastering||"";$("ml").value=X.label||"";$("mf").value=X.format||"";$("mg").value=X.genre||"";$("md").value=X.desc||"";$("kr").value=X.released||"";$("kd").value=X.director||"";$("kt").value=X.runtime||"";$("kf").value=X.format||"";$("kl").value=X.language||"";$("ke").value=X.edition||"";$("gm").value=X.materials||"";$("gs").value=X.sizes||"";$("gc").value=X.color||"";$("gk").value=X.care||"";$("go").value=X.origin||"";mtog();
   fbz=-1;fiAt=null;msg("");drawImgs();$("iform").hidden=false;$("fn").focus();$("iform").scrollIntoView({block:"nearest"});
@@ -1546,7 +1521,8 @@ function openForm(id){
 function mtog(){var c=$("fc").value;drawImgs();$("mfields").hidden=c!=="Music";$("kfields").hidden=c!=="Film";$("gfields").hidden=c!=="Merchandise"}
 $("fc").onchange=mtog;
 function closeForm(){$("iform").hidden=true;eid=null;fm=[]}
-$("inew").onclick=function(){if($("inventory").dataset.tab==="e")bcGo("upload-event");else openForm()};
+$("inew").onclick=function(){if($("inventory").dataset.tab==="e")bcGo("upload-event");else if(!needWompi())openForm()};
+$("imine").onclick=function(){iMine=!iMine;this.setAttribute("aria-pressed",iMine);renderInv();tr()};
 $("iq").oninput=function(){renderInv();tr()};
 $("fcancel").onclick=closeForm;
 $("fi").onchange=function(e){var fs=[].slice.call(e.target.files),at=fiAt;e.target.value="";fiAt=null;if(fs.length)upFiles(fs,at)};
@@ -1565,9 +1541,9 @@ $("fsave").onclick=async function(){
     if(C==="Music"){ex.released=v("mr");ex.producer=v("mp");ex.mixing=v("mm");ex.mastering=v("ma");ex.label=v("ml");ex.format=v("mf");ex.genre=v("mg")}
     else if(C==="Film"){ex.released=v("kr");ex.director=v("kd");ex.runtime=v("kt");ex.format=v("kf");ex.language=v("kl");ex.edition=v("ke")}
     else{ex.materials=v("gm");ex.sizes=v("gs");ex.color=v("gc");ex.care=v("gk");ex.origin=v("go")}
-    await withTO(db.doc("products/"+id).set(Object.assign({cat:C,name:name.slice(0,120),artist:v("fa").slice(0,120),price:Math.round(price),stock:Math.min(stock,100000)+(eid?(sold[eid]||0):0),images:fm.slice(),seller:$("fv").value||"",order:old&&old.order||Date.now()},ex)));
+    await withTO(db.doc("products/"+id).set(Object.assign({cat:C,name:name.slice(0,120),artist:v("fa").slice(0,120),price:Math.round(price),stock:Math.min(stock,100000)+(eid?(sold[eid]||0):0),images:fm.slice(),order:old&&old.order||Date.now()},ex)));
     closeForm();toast(t("Saved")+": "+name);syncP();
-  }catch(er){msg(t("Couldn’t save")+": "+(er&&(er.code||er.message)||"error"))}
+  }catch(er){if(/wompi_required/.test(er&&er.message||"")){staffReady=false;needWompi()}else msg(t("Couldn’t save")+": "+(er&&(er.code||er.message)||"error"))}
   $("fsave").disabled=false;
 };
 
@@ -1580,13 +1556,12 @@ var OST=["new","confirmed","paid","shipped","delivered","cancelled"];
 function ostOf(id){return ost[id]||"new"}
 function overOf(){var o={};P.forEach(function(p){if((sold[p.id]||0)>(p.raw||0))o[p.id]=1});return o}
 var SHIP=10000,FREE=200000;
-/* Vendedores: cada uno cobra con su propia cuenta Wompi (js/bdga-membership.js, tabla sellers).
-   Sin vendedor ("") el producto es de Bodega. Un pedido = un vendedor. */
+/* Quién vende: cada admin cobra con su propia cuenta Wompi (migración 0007). La base pone
+   en cada producto "owner" (quien lo subió) y "seller" (= owner si es admin; "" si es la
+   cuenta maestra o un producto antiguo = Bodega). Un pedido = un vendedor. */
 function sellersLoad(){return window.BDGA&&BDGA.sellers?BDGA.sellers():Promise.resolve([])}
 function sellerOf(id){return id?((window.BDGA&&BDGA.sellersNow&&BDGA.sellersNow())||[]).filter(function(x){return x.id===id})[0]||null:null}
-function sellerName(id){var v=sellerOf(id);return id?(v?v.name:id):"Bodega Collective"}
-function sellerOpts(cur){var L=(window.BDGA&&BDGA.sellersNow&&BDGA.sellersNow())||[],S=$("fv");if(!S)return;
-  S.innerHTML='<option value="">Bodega Collective</option>'+L.map(function(v){return '<option value="'+esc(v.id)+'">'+esc(v.name)+'</option>'}).join("")+(cur&&!L.some(function(v){return v.id===cur})?'<option value="'+esc(cur)+'">'+esc(cur)+'</option>':'');S.value=cur||""}
+function sellerName(id){var v=sellerOf(id);return v?v.name:"Bodega Collective"}
 function totals(){var L=Object.keys(cart).filter(function(k){return byId(k)&&cart[k]>0}).map(function(k){var p=byId(k);return{p:p,q:Math.min(cart[k],p.stock)}}),s=0,sh=0,G=[],gi={};
   L.forEach(function(l){var v=l.p.seller||"";if(!(v in gi)){gi[v]=G.length;G.push({seller:v,L:[],s:0,sh:0})}var g=G[gi[v]];g.L.push(l);g.s+=l.p.price*l.q;s+=l.p.price*l.q});
   G.forEach(function(g){g.sh=g.s===0||g.s>=FREE?0:SHIP;g.t=g.s+g.sh;sh+=g.sh});
@@ -1663,71 +1638,37 @@ function renderOrders(){
 $("olist").onchange=function(e){var s2=e.target;if(!s2.dataset||!s2.dataset.oid)return;var id=s2.dataset.oid,v=s2.value;
   if(v==="cancelled"&&!confirm(t("Cancel this order and release its stock?"))){s2.value=ostOf(id);return}
   withTO(db.doc("orderstatus/"+id).set({status:v,at:Date.now(),by:uid||""})).then(function(){toast("Saved")}).catch(function(){toast("Couldn’t save");s2.value=ostOf(id)})};
-var me=null,claudeEdit=false,isOwner=false,uid=null,adminlist=[],claimsAll=[],myClaim=null,profs={};
-function role(){
-  if(!uid)return"guest";
-  if(isOwner)return"master";
-  if(!claudeEdit)return"visitor";
-  if(!myClaim)return"unclaimed";
-  var e=adminlist.filter(function(x){return x.code===myClaim})[0];
-  if(!e)return"badcode";
-  return e.status==="blocked"?"blocked":"admin";
-}
-function access(){var r=role();canEdit=r==="master"||r==="admin";refresh()}
-function newCode(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=new Uint8Array(4),o="";(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(a);for(var i=0;i<4;i++)o+=c[a[i]%c.length];return"BDG-"+o}
-var admOpen=false,admDraft="";
-function adminPanel(){
-  var cards=adminlist.map(function(e){
-    var lk=claimsAll.filter(function(c){return c.code===e.code}).map(function(c){return esc((profs[c.id]&&profs[c.id].name)||t("Someone"))}),bl=e.status==="blocked",ini=(String(e.label||"?").match(/\b\w/g)||["?"]).slice(-2).join("").toUpperCase();
-    return '<article class="tm'+(bl?' off':'')+'"><div class="tmh"><span class="tmav" aria-hidden="true">'+esc(ini)+'</span><div><b>'+esc(e.label)+'</b><span class="tmpill '+(bl?'bad':'ok')+'">'+t(bl?"Blocked":"Active")+'</span></div></div>'+
-     '<div class="tmcode"><small>'+t("Access code")+'</small><div><code class="code">'+esc(e.code)+'</code><button type="button" data-a="cpy" data-code="'+esc(e.code)+'">'+t("Copy")+'</button></div></div>'+
-     '<p class="tmlk '+(lk.length?'on':'')+'"><i></i>'+(lk.length?t("Linked to")+' <b>'+lk.join(", ")+'</b>':t("Not activated yet"))+'</p>'+
-     '<div class="tma"><button data-a="blk" data-id="'+esc(e.id)+'">'+t(bl?"Unblock":"Block")+'</button><button data-a="del" data-id="'+esc(e.id)+'">'+t("Delete")+'</button></div></article>'}).join("");
-  return '<div class="tmtop"><div><h2 class="oh">'+t("Administrator accounts")+'</h2><p class="tmsub">'+t("People who can manage products and events.")+'</p></div><button class="add" data-a="new"'+(admOpen?' hidden':'')+'>+ '+t("Add admin")+'</button></div>'+(admOpen?'<form class="tmnew" id="tmnew"><label for="admname">'+t("Who is this admin?")+'</label><div><input id="admname" type="text" maxlength="40" autocomplete="off" placeholder="'+t("e.g. Laura Gómez")+'"><button type="submit" class="add">'+t("Create code")+'</button><button type="button" data-a="newx">'+t("Cancel")+'</button></div><small>'+t("The name helps you know who each code belongs to.")+'</small></form>':'')+
-   (cards?'<div class="tmgrid">'+cards+'</div>':'<p class="empty">'+t("No administrator accounts yet.")+'</p>')+
-   '<p class="tmnote">'+t("Blocking or deleting an account here cuts off its access to the inventory. To remove someone from the site entirely, also remove them in Claude’s Share menu.")+'</p>';
-}
+/* Cuentas: cuenta maestra (todo), admins (suben y editan solo lo suyo) y visitantes.
+   La regla real vive en la base (migración 0007); aquí solo se muestra lo que corresponde. */
+var me=null,uid=null,isMaster=false,staffReady=false,orders=[];
+function role(){return !uid?"guest":isMaster?"master":canEdit?"admin":"visitor"}
+/* ¿Lo subió esta cuenta? (la maestra edita todo; lo antiguo, sin dueño, es de la maestra) */
+function mine(d){return isMaster||!!(uid&&d&&d.owner===uid)}
+/* Lo que subió esta cuenta (filtro "Solo lo mío"; para la maestra, también lo antiguo sin dueño). */
+function ownedBy(d){return !!(uid&&d&&(d.owner===uid||(isMaster&&!d.owner)))}
+function ownerName(d){return sellerName(d&&(d.seller||d.owner))}
+var iMine=false;
+/* Un admin sin Wompi conectado no puede subir productos: lo llevamos a conectarlo. */
+function needWompi(){if(isMaster||staffReady)return false;if(window.BDGA&&BDGA.account)BDGA.account("mywompi",{k:"e",t:t("Connect your Wompi account first: the money from your products goes straight to it.")});return true}
+function loadStaffOrders(){if(!canEdit||!window.BDGA||!BDGA.client)return;BDGA.client.rpc("staff_orders").then(function(r){if(r.error)return;orders=r.data||[];if(!$("inventory").hidden)renderOrders()},function(){})}
 function renderMine(){var m=$("mine");if(!m)return;
   m.innerHTML='<h2 class="oh">'+t("My orders")+'</h2>'+(myOrders.length?myOrders.map(function(o){var stt=ostOf(o.id);return '<div class="morow"><div><b>'+esc(String(o.id).toUpperCase())+'</b><br><span>'+esc(new Date(o.createdAt).toLocaleDateString(lang==="es"?"es-CO":"en-US"))+'</span></div><div>'+(o.lines||[]).map(function(l){return esc(l.qty+' × '+l.name)}).join("<br>")+'</div><div><b>'+fmt(o.total)+'</b><br><span class="mst st-'+stt+'">'+t(OSL[stt]||"New")+'</span>'+(o.payment==="wompi"&&stt==="new"?'<br><button class="add mpay" data-oid="'+esc(o.id)+'">'+t("Pay")+'</button>':'')+(o.seller?'<br><span>'+esc(o.sellerName||sellerName(o.seller))+'</span>':'')+'</div></div>'}).join(""):'<p>'+t("You haven’t placed any orders yet.")+'</p>')
   m.querySelectorAll(".mpay").forEach(function(b){b.onclick=function(){b.disabled=true;BDGA.payOrder(b.dataset.oid).catch(function(e){b.disabled=false;toast(t("Couldn’t start the payment")+" ("+(e&&(e.message||e.code)||"error")+")")})}})}
 function renderAccount(){
-  var A=$("account"),r=role(),old=$("accode"),ov=old?old.value:"",hf=old&&document.activeElement===old,hn=document.activeElement&&document.activeElement.id==="admname";
-  var lb={guest:"Not signed in",visitor:"Visitor",unclaimed:"Activation needed",badcode:"Activation needed",blocked:"Blocked",admin:"Administrator",master:"Master account"};
+  var A=$("account"),r=role();
+  var lb={guest:"Not signed in",visitor:"Account",admin:"Administrator",master:"Master account"};
   var h='<div class="dhead"><button id="abk" class="back" aria-label="Back">'+ARR+'</button><div><h2>Account</h2></div></div>';
   if(r==="guest")h+='<p>'+t("Sign in to see your orders. Admins manage the shop from here.")+'</p>';
   else{
     h+='<div class="acard"><img alt="" src="'+esc(me&&me.avatarUrl||"")+'"><div><b>'+esc((me&&me.name)||"—")+'</b><br><span class="arole">'+t(lb[r])+'</span></div>'+((r==="admin"||r==="master")?'<button class="add acinv" data-a="inv">Open inventory</button>':'')+'</div>';
-    if(r==="visitor")h+='<p>'+t("This account has no admin access.")+'</p>';
-    if(r==="blocked")h+='<p>'+t("This account is blocked. Contact the master account.")+'</p>';
-    if(r==="unclaimed"||r==="badcode")h+='<p>'+t(r==="badcode"?"That code isn’t active. Check it and try again.":"Enter the access code you received from the master account.")+'</p><div class="bar"><input id="accode" class="code" type="text" autocomplete="off" placeholder="BDG-0000" maxlength="16"><button class="add" data-a="claim">Activate</button></div>';
-    if(r==="master"&&!window.BDGA_SHOP)h+=adminPanel();
     h+='<div id="mine"></div>';
   }
   A.innerHTML=h;renderMine();
-  var n=$("accode");if(n){n.value=ov;if(hf)n.focus()}var an=$("admname");if(an){an.value=admDraft;if(hn)an.focus()}
 }
-$("account").addEventListener("input",function(e){if(e.target.id==="admname")admDraft=e.target.value});
-$("account").addEventListener("submit",function(e){
-  if(e.target.id!=="tmnew")return;e.preventDefault();
-  var nm=$("admname").value.trim();if(!nm){$("admname").classList.add("bad");$("admname").focus();return}
-  if(!isOwner||!db)return;
-  db.doc("adminlist/adm-"+Date.now().toString(36)).set({label:nm.slice(0,40),code:newCode(),status:"active",createdAt:Date.now()}).then(function(){admOpen=false;admDraft="";toast("Saved");renderAccount()}).catch(function(){toast("Couldn’t save")});
-});
 $("account").onclick=function(e){
-  var b=e.target.closest("button");if(!b)return;var a=b.dataset.a,id=b.dataset.id;
+  var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;
   if(b.id==="abk"){bcGo("");return}
   if(a==="inv"){bcGo("inventory");return}
-  if(a==="upev"){bcGo("upload-event");return}
-  if(a==="editev"){bcGo("edit-event-"+id);return}
-  var ok=function(){toast("Saved")},bad=function(){toast("Couldn’t save")};
-  if(a==="cpy"){var cd=b.dataset.code,done=function(){b.textContent=t("Copied");setTimeout(function(){b.textContent=t("Copy")},1500)};try{navigator.clipboard.writeText(cd).then(done,function(){toast(cd)})}catch(x){toast(cd)}return}
-  if(a==="claim"){var c=$("accode").value.trim().toUpperCase();if(!c||!db||!uid)return;db.doc("claims/"+uid).set({code:c,at:Date.now()}).then(ok).catch(bad);return}
-  if(!isOwner||!db)return;
-  if(a==="new"){admOpen=true;admDraft="";renderAccount();var q=$("admname");if(q){q.focus();q.scrollIntoView({block:"center",behavior:"smooth"})}return}
-  if(a==="newx"){admOpen=false;admDraft="";renderAccount();return}
-  var en=adminlist.filter(function(x){return x.id===id})[0];if(!en)return;
-  if(a==="blk")db.doc("adminlist/"+id).update({status:en.status==="blocked"?"active":"blocked"}).then(ok).catch(bad);
-  if(a==="del"){if(b.dataset.arm)db.doc("adminlist/"+id).delete().then(function(){toast("Deleted")}).catch(bad);else{b.dataset.arm="1";b.textContent=t("Confirm delete")}}
 };
 
 var LEGAL={
@@ -2167,7 +2108,9 @@ setTimeout(function(){if(!loaded){loaded=true;refresh()}},10000);
 (async function(){
   try{
     user=await claude.use("user");assets=await claude.use("assets");db=await claude.use("db");
-    me=user?await user.me():null;uid=me&&me.id||null;claudeEdit=user?await user.canEdit():false;isOwner=user?await user.isOwner():false;canEdit=isOwner;
+    me=user?await user.me():null;uid=me&&me.id||null;
+    var ac=user&&user.access?await user.access():null;
+    if(ac){canEdit=!!ac.is_admin;isMaster=!!ac.is_master;staffReady=!!ac.ready}else{canEdit=user?await user.isOwner():false;isMaster=canEdit;staffReady=canEdit}
   }catch(e){}
   
   if(!db){
@@ -2179,12 +2122,9 @@ setTimeout(function(){if(!loaded){loaded=true;refresh()}},10000);
   db.collection("events").onSnapshot(function(sn){var m=sn.docs.map(function(d){return evNorm(d.id,d.data()||{})}),t0=new Date();t0.setHours(0,0,0,0);var k=function(e){return new Date(e.date[0],e.date[1]-1,e.date[2]).getTime()},up=m.filter(function(e){return k(e)>=t0.getTime()}).sort(function(a,b){return k(a)-k(b)}),ps=m.filter(function(e){return k(e)<t0.getTime()}).sort(function(a,b){return k(b)-k(a)});ps.forEach(function(e){e.past=true});EVENTS=up.concat(ps);if(m.length&&m.every(function(e){return typeof e.raw.order==="number"}))EVENTS=m.slice().sort(function(a,b){return b.raw.order-a.raw.order});evLoaded=true;refresh();renderXAdm()},function(){evLoaded=true;refresh()});
   db.collection("orderstatus").onSnapshot(function(sn){var m={};sn.docs.forEach(function(d){m[d.id]=(d.data()||{}).status});ost=m;recalcSold();if(uid)renderMine()},function(){});
   if(uid)db.doc("orders/"+uid).onSnapshot(function(sn){var l=(sn.exists&&(sn.data()||{}).list)||{};myOrders=Object.keys(l).map(function(k){return Object.assign({id:k},l[k])}).sort(function(a,b){return b.createdAt-a.createdAt});renderMine()},function(){});
-  if(uid&&claudeEdit){
-    db.collection("adminlist").onSnapshot(function(sn){adminlist=sn.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)});access()},function(){});
-    db.doc("claims/"+uid).onSnapshot(function(sn){myClaim=sn.exists?((sn.data()||{}).code||null):null;access()},function(){});
-  }
-  if(isOwner)db.collection("claims").onSnapshot(function(sn){claimsAll=sn.docs.map(function(d){return{id:d.id,code:(d.data()||{}).code}});var ids=claimsAll.map(function(c){return c.id});if(user&&ids.length)user.profiles(ids).then(function(pr){profs=pr;refresh()});else refresh()},function(){});
-  if(claudeEdit)db.collection("orders").onSnapshot(function(sn){orders=[];sn.docs.forEach(function(d){var l=d.data().list||{};for(var k in l)orders.push(Object.assign({id:k},l[k]))});orders.sort(function(a,b){return b.createdAt-a.createdAt});refresh()},function(){});
+  if(canEdit){loadStaffOrders();setInterval(function(){if(!document.hidden&&!$("inventory").hidden)loadStaffOrders()},20000)}
+  /* Si cambia el estado de la cuenta (p. ej. un admin acaba de conectar su Wompi). */
+  window.addEventListener("bdgaaccess",function(){var x=window.BDGA&&BDGA.access?BDGA.access().a:null;if(x&&x.is_admin){staffReady=!!x.ready;isMaster=!!x.is_master}});
 })();
 </script>
 <script>

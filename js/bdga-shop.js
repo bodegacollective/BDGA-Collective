@@ -5,7 +5,7 @@
  * existen, así que este archivo las ofrece con Supabase:
  *   db     → tabla public.shop_docs (colección + id + datos), ver migración 0004
  *   assets → bucket público "shop" (fotos de productos y eventos)
- *   user   → la cuenta de Supabase (js/bdga-membership.js); admin = public.admins
+ *   user   → la cuenta de Supabase (js/bdga-membership.js); admin = public.admins (0007)
  * Debe cargarse ANTES del script principal de index.html.
  */
 (function () {
@@ -125,11 +125,13 @@
   /* Cuenta: la misma de la membresía. Los admins de Supabase manejan la tienda. */
   var meUid = null, meKnown = false;
   async function session() { var c = await sb(); var r = await c.auth.getSession(); return r.data.session; }
-  async function isAdmin() {
-    var s = await session(); if (!s) return false;
+  /* Estado de la cuenta: is_admin (sube y edita lo suyo), is_master (todo), ready (Wompi conectado). */
+  async function access() {
+    var s = await session(); if (!s) return null;
     var c = await sb(), r = await c.rpc("my_access");
-    return !!(r.data && r.data.is_admin);
+    return r.data || null;
   }
+  async function isAdmin() { var a = await access(); return !!(a && a.is_admin); }
   var user = {
     me: async function () {
       var s = await session();
@@ -143,6 +145,7 @@
       if (!s) { try { window.BDGA.account("signin"); } catch (e) {} return null; }
       return s.user.id;
     },
+    access: access,
     canEdit: isAdmin,
     isOwner: isAdmin,
     profiles: async function () { return {}; }
