@@ -6,7 +6,10 @@
  *     el resto → membresía activa (30.000 COP / mes) o admin
  *   La regla vive en la base de datos (storage policy + can_open_app), no aquí.
  * - El botón de cuenta del encabezado abre este panel: entrar, crear cuenta,
- *   recuperar contraseña, ver la membresía y, para admins, el panel de membresías.
+ *   recuperar contraseña y ver la membresía. Según la cuenta:
+ *     cuenta maestra → Equipo (admins), Cuentas (todas, con su estado y membresía),
+ *                      Pagos (Wompi de Bodega) y Comisiones.
+ *     admin          → Mi Wompi (sus llaves, para cobrar sus productos) y Mis ventas.
  */
 (function () {
   "use strict";
@@ -17,9 +20,11 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
   });
 
-  var session = null, access = null, cache = {}, pending = null, shown = null, opening = null, view = "signin", msg = null, busy = false, adminQ = "", adminRows = null, armed = null;
-  /* Vendedores (cada uno con su cuenta Wompi) y comisiones de Bodega. */
-  var sellers = null, sellersP = null, sellerRows = null, sellerEd = null, commMonth = null, commRows = null, commOpen = null;
+  var session = null, access = null, cache = {}, pending = null, shown = null, opening = null, view = "signin", msg = null, busy = false, armed = null;
+  /* Quién vende (lista pública), equipo y cuentas (cuenta maestra), perfil propio del admin, comisiones. */
+  var sellers = null, sellersP = null, team = null, tmEd = null, tmAdd = "", accts = null, acctQ = "", acctF = "all", myt = null,
+      commMonth = null, commRows = null, commOpen = null, commMine = false;
+  function isM() { return !!(access && access.is_master); }
 
   /* ── Idioma ── */
   function es() { try { return String(window.lang || document.documentElement.lang || "en").slice(0, 2) === "es"; } catch (e) { return false; } }
@@ -102,8 +107,12 @@
     if (/keys_mixed_environments/.test(m)) return T("All three keys must be from the same mode (test or production). Paste the three again.", "Las tres llaves deben ser del mismo modo (pruebas o producción). Pega las tres de nuevo.");
     if (/mixed_sellers/.test(m)) return T("This order mixes products from different sellers. Each seller is paid separately.", "Este pedido mezcla productos de distintos vendedores. Cada vendedor se paga por separado.");
     if (/seller_not_ready/.test(m)) return T("This seller can’t take online payments yet.", "Este vendedor todavía no puede recibir pagos en línea.");
-    if (/seller_has_products/.test(m)) return T("This seller still has products. Move or delete them first, or pause the seller.", "Este vendedor todavía tiene productos. Muévelos o bórralos primero, o pon al vendedor en pausa.");
-    if (/bad_seller_id/.test(m)) return T("Write a name with letters or numbers.", "Escribe un nombre con letras o números.");
+    if (/wompi_required/.test(m)) return T("Connect your Wompi account first: the money from your products goes straight to it.", "Primero conecta tu cuenta Wompi: el dinero de tus productos llega directo a ella.");
+    if (/account_not_found/.test(m)) return T("There’s no account with that email. Ask the person to create a free account first, then add them here.", "No hay una cuenta con ese correo. Pídele a la persona que primero cree su cuenta gratis y luego agrégala aquí.");
+    if (/already_admin/.test(m)) return T("That account is already on the team.", "Esa cuenta ya está en el equipo.");
+    if (/admin_has_products/.test(m)) return T("This admin still has products. Pause them instead, or delete their products first.", "Este admin todavía tiene productos. Ponlo en pausa, o borra primero sus productos.");
+    if (/cannot_remove_master/.test(m)) return T("The master account can’t be removed.", "La cuenta maestra no se puede quitar.");
+    if (/not_master/.test(m)) return T("Only the master account can do this.", "Solo la cuenta maestra puede hacer esto.");
     if (/bad_commission/.test(m)) return T("The commission must be between 0 and 100%.", "La comisión debe estar entre 0 y 100 %.");
     if (/payments_not_configured/.test(m)) return T("Online payment isn’t available yet.", "El pago en línea todavía no está disponible.");
     if (/order_already_paid/.test(m)) return T("This order is already paid.", "Este pedido ya está pagado.");
@@ -143,7 +152,7 @@
 
   function render() {
     var h = "", art = view === "signin" || view === "signup" || view === "forgot" || view === "recovery";
-    P.classList.toggle("wide", view === "admin" || view === "paycfg" || view === "sellers" || view === "seller" || view === "comm");
+    P.classList.toggle("wide", /^(accts|paycfg|team|tmed|comm|mywompi)$/.test(view));
     P.classList.toggle("art", art);
     if (view === "signin" || view === "signup") {
       var up = view === "signup", c = ctxApp;
@@ -166,12 +175,14 @@
       h += '<p class="bm-k">Bodega Collective · ' + T("Account", "Cuenta") + "</p><h2>" + T("New password", "Contraseña nueva") + '</h2><p class="bm-sub">' + T("Choose it and you’re in.", "Elígela y listo.") + "</p>" +
         '<form data-f="recovery"><label for="bm-pw">' + T("New password", "Contraseña nueva") + '</label><input id="bm-pw" type="password" minlength="8" autocomplete="new-password" placeholder="' + T("At least 8 characters", "Mínimo 8 caracteres") + '" required>' + btn(null, T("Save", "Guardar")) + "</form>" + msgHtml();
     } else if (view === "account") {
-      var on = access && access.active, adm = access && access.is_admin, uidS = uid() ? uid().replace(/-/g, "").slice(0, 6).toUpperCase() : "";
+      var on = access && access.active, adm = access && access.is_admin, mst = isM(), uidS = uid() ? uid().replace(/-/g, "").slice(0, 6).toUpperCase() : "";
       h += '<p class="bm-k">Bodega Collective · ' + T("Account", "Cuenta") + "</p><h2>" + T("Your account", "Tu cuenta") + '</h2><p class="bm-sub">' + esc(session && session.user && session.user.email) + "</p>" +
         '<div class="bm-card"><img alt="" src="' + esc(abs("img/r1-12.jpg")) + '"><div class="t"><span>Bodega</span><span>N° ' + esc(uidS) + "</span></div><div><h3>" + T("Membership", "Membresía") + "</h3><em>" +
-        (on ? T("Every app, until ", "Todas las apps, hasta el ") + esc(fmtDate(access.period_end)) : adm ? T("Admin: every app", "Admin: todas las apps") : T("Free account · BDGA Sampler", "Cuenta gratis · BDGA Sampler")) +
-        '</em></div><span class="bm-pill"><span class="bm-dot' + (on || adm ? " on" : "") + '"></span>' + (on ? T("Active", "Activa") : adm ? "Admin" : T("Inactive", "Inactiva")) + "</span></div>";
-      if (payOn()) {
+        (on ? T("Every app, until ", "Todas las apps, hasta el ") + esc(fmtDate(access.period_end)) : mst ? T("Master account: every app", "Cuenta maestra: todas las apps") : adm ? T("Admin: every app", "Admin: todas las apps") : T("Free account · BDGA Sampler", "Cuenta gratis · BDGA Sampler")) +
+        '</em></div><span class="bm-pill"><span class="bm-dot' + (on || adm ? " on" : "") + '"></span>' + (on ? T("Active", "Activa") : mst ? T("Master", "Maestra") : adm ? "Admin" : T("Inactive", "Inactiva")) + "</span></div>";
+      if (adm && !mst && !(access && access.ready)) h += '<div class="bm-st"><span class="bm-dot"></span><div><b>' + T("Connect your Wompi to sell", "Conecta tu Wompi para vender") + "</b><br><small>" +
+        T("Until then you can upload events, but not products.", "Mientras tanto puedes subir eventos, pero no productos.") + '</small></div><button class="bm-b s" data-a="mywompi">' + T("Connect", "Conectar") + "</button></div>";
+      if (payOn() && !adm) {
         h += btn("paymem", (on ? T("Add a month", "Sumar un mes") : T("Become a member", "Hazte miembro")) + " · " + esc(PRICE));
         if (!on) h += "<p>" + T("Card, Nequi, PSE and more, through Wompi.", "Tarjeta, Nequi, PSE y más, con Wompi.") + "</p>";
         if (pay.test) h += "<p><small>" + T("Test mode: no real money is charged.", "Modo de pruebas: no se cobra dinero de verdad.") + "</small></p>";
@@ -179,7 +190,9 @@
                                 "Todas las apps por <b>" + esc(PRICE) + " al mes</b>. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.") + "</p>";
       var row = function (a, label, hh, cls) { return '<button type="button"' + (cls ? ' class="' + cls + '"' : "") + ' data-a="' + a + '"' + (hh ? ' data-h="' + hh + '"' : "") + "><span>" + label + "</span>" + ARR + "</button>"; };
       h += '<div class="bm-menu">' + row("go", T("My orders", "Mis pedidos"), "account") + row("go", T("How membership works", "Cómo funciona la membresía"), "membership") +
-        (adm ? row("go", T("Manage the shop", "Administrar la tienda"), "inventory") + row("admin", T("Memberships", "Membresías")) + row("paycfg", T("Payments (Wompi)", "Pagos (Wompi)")) + row("sellers", T("Sellers & commissions", "Vendedores y comisiones")) : "") +
+        (mst ? row("go", T("Manage the shop", "Administrar la tienda"), "inventory") + row("team", T("Team", "Equipo")) + row("accts", T("Accounts & memberships", "Cuentas y membresías")) +
+               row("paycfg", T("Payments (Wompi)", "Pagos (Wompi)")) + row("comm", T("Commissions", "Comisiones"))
+         : adm ? row("go", T("Manage the shop", "Administrar la tienda"), "inventory") + row("mywompi", T("My Wompi & details", "Mi Wompi y datos")) + row("comm", T("My sales", "Mis ventas")) : "") +
         row("signout", T("Sign out", "Cerrar sesión"), null, "q") + "</div>" + msgHtml();
     } else if (view === "paying") {
       var st = payRef && payRef.status, kd = payRef && payRef.kind;
@@ -214,63 +227,103 @@
           '<label for="bm-wh">' + T("Events URL (paste it in Wompi → Developers → Events URL)", "URL de eventos (pégala en Wompi → Desarrolladores → URL de eventos)") + '</label><input id="bm-wh" readonly value="' + esc(WEBHOOK) + '" onclick="this.select()">';
       }
       h += '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
-    } else if (view === "sellers") {
-      h += "<h2>" + T("Sellers & commissions", "Vendedores y comisiones") + "</h2><p>" +
-        T("Each seller has their own Wompi account: their sales go straight to them. Bodega keeps the memberships and its own products, and invoices each seller its commission.",
-          "Cada vendedor tiene su propia cuenta Wompi: sus ventas le llegan directo. Bodega se queda con las membresías y sus propios productos, y le factura a cada vendedor su comisión.") + "</p>" +
-        '<div class="bm-rows">' + (sellerRows == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : sellerRows.length ? sellerRows.map(function (r) {
-          return '<div class="bm-row"><span class="bm-dot' + (r.ready ? " on" : "") + '"></span><div class="em"><b>' + esc(r.name) + "</b><small>" +
-            esc(Number(r.commission_pct)) + "% " + T("commission", "de comisión") + " · " + r.products + " " + T("products", "productos") + " · " +
-            (r.ready ? (/^pub_test_/.test(r.public_key || "") ? T("Wompi test mode", "Wompi en modo de pruebas") : T("Wompi connected", "Wompi conectado")) : r.active ? T("Wompi keys missing", "Faltan las llaves de Wompi") : T("Paused", "En pausa")) +
-            "</small></div>" + '<button class="bm-b s" data-a="selled" data-id="' + esc(r.id) + '">' + T("Edit", "Editar") + "</button></div>";
-        }).join("") : "<p>" + T("No sellers yet. Products without a seller are Bodega’s.", "Todavía no hay vendedores. Los productos sin vendedor son de Bodega.") + "</p>") + "</div>" + msgHtml() +
-        '<button class="bm-b" data-a="selnew">' + T("Add seller", "Agregar vendedor") + ARR + "</button>" +
-        '<button class="bm-b o" data-a="comm">' + T("Commissions by month", "Comisiones por mes") + ARR + "</button>" +
+    } else if (view === "team") {
+      var rl = function (a) { return a.is_master ? T("Master", "Maestra") : a.active ? "Admin" : T("Paused", "En pausa"); };
+      h += "<h2>" + T("Team", "Equipo") + "</h2><p>" +
+        T("Admins upload products and events, edit only what they upload, and use every app free. Their sales go straight to their own Wompi; Bodega invoices them the commission. Only you can add admins or give memberships.",
+          "Los admins suben productos y eventos, editan solo lo que suben y usan todas las apps gratis. Sus ventas llegan directo a su propio Wompi; Bodega les factura la comisión. Solo tú puedes agregar admins o dar membresías.") + "</p>" +
+        '<div class="bm-rows">' + (team == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : team.map(function (a) {
+          return '<div class="bm-row"><span class="bm-dot' + (a.ready && (a.active || a.is_master) ? " on" : "") + '"></span><div class="em"><b>' + esc(a.name || a.email) + '</b> <span class="bm-tag' + (a.is_master || a.active ? " on" : "") + '">' + rl(a) + "</span><small>" +
+            (a.name ? esc(a.email) + " · " : "") + (a.is_master ? T("charges with Bodega’s Wompi", "cobra con el Wompi de Bodega") : esc(Number(a.commission_pct)) + "% " + T("commission", "de comisión") + " · " +
+              (a.ready ? (/^pub_test_/.test(a.public_key || "") ? T("Wompi test mode", "Wompi en modo de pruebas") : T("Wompi connected", "Wompi conectado")) : T("Wompi not connected", "Wompi sin conectar"))) + "<br>" +
+            a.products + " " + T("products", "productos") + " · " + a.events + " " + T("events", "eventos") + " · " + T("this month ", "este mes ") + esc(cop(a.month_sales)) +
+            (a.owed > 0 ? " · " + T("commission due ", "comisión por cobrar ") + esc(cop(a.owed)) : "") + "</small></div>" +
+            '<button class="bm-b s" data-a="tmed" data-id="' + esc(a.id) + '">' + T("Manage", "Gestionar") + "</button></div>";
+        }).join("")) + "</div>" + msgHtml() +
+        '<form data-f="tmadd"><p class="bm-k" style="margin:26px 0 0">' + T("Add an admin", "Agregar un admin") + "</p>" +
+        "<p>" + T("The person first creates a free account on the site. Then write their email here.", "La persona primero crea su cuenta gratis en la web. Luego escribe aquí su correo.") + "</p>" +
+        '<label for="bm-ta">' + T("Email of their account", "Correo de su cuenta") + '</label><input id="bm-ta" type="email" required value="' + esc(tmAdd) + '">' +
+        '<label for="bm-tn">' + T("Name shown on their products", "Nombre que se ve en sus productos") + '</label><input id="bm-tn" maxlength="80">' +
+        '<label for="bm-tc">' + T("Bodega commission (% of their sales, shipping excluded)", "Comisión de Bodega (% de sus ventas, sin envío)") + '</label><input id="bm-tc" type="number" min="0" max="100" step="0.5" value="0">' +
+        btn(null, T("Add admin", "Agregar admin")) + "</form>" +
         '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
-    } else if (view === "seller") {
-      var e0 = sellerEd || {}, nw = !e0.id;
-      h += "<h2>" + (nw ? T("New seller", "Nuevo vendedor") : esc(e0.name)) + "</h2>" +
-        '<form data-f="seller"><label for="bm-sn">' + T("Name (shown on their products)", "Nombre (se muestra en sus productos)") + '</label><input id="bm-sn" maxlength="80" required value="' + esc(e0.name || "") + '">' +
-        '<label for="bm-se">' + T("Email", "Correo") + '</label><input id="bm-se" type="email" value="' + esc(e0.email || "") + '">' +
-        '<label for="bm-sl">' + T("ID or NIT (for your commission invoices)", "Cédula o NIT (para tus facturas de comisión)") + '</label><input id="bm-sl" maxlength="40" value="' + esc(e0.legal_id || "") + '">' +
-        '<label for="bm-sc">' + T("Bodega commission (% of the subtotal, shipping excluded)", "Comisión de Bodega (% del subtotal, sin envío)") + '</label><input id="bm-sc" type="number" min="0" max="100" step="0.5" value="' + esc(e0.commission_pct != null ? Number(e0.commission_pct) : 0) + '">' +
-        '<div class="bm-st"><span class="bm-dot' + (e0.ready ? " on" : "") + '"></span><div><b>' + T("Seller’s Wompi keys", "Llaves Wompi del vendedor") + "</b><br><small>" +
-          T("From the seller’s own Wompi account (Developers). Secrets stay in the database and can’t be read back.", "De la cuenta Wompi del vendedor (Desarrolladores). Los secretos quedan en la base y no se pueden volver a leer.") + "</small></div></div>" +
-        '<label for="bm-pk">' + T("Public key", "Llave pública") + ' (pub_test_… / pub_prod_…)</label><input id="bm-pk" autocomplete="off" spellcheck="false" value="' + esc(e0.public_key || "") + '">' +
-        '<label for="bm-is">' + T("Integrity secret", "Secreto de integridad") + '</label><input id="bm-is" type="password" autocomplete="off" placeholder="' + (e0.has_integrity ? T("Saved ✓ (leave empty to keep)", "Guardado ✓ (déjalo vacío para no cambiarlo)") : "test_integrity_…") + '">' +
-        '<label for="bm-es">' + T("Events secret", "Secreto de eventos") + '</label><input id="bm-es" type="password" autocomplete="off" placeholder="' + (e0.has_events ? T("Saved ✓ (leave empty to keep)", "Guardado ✓ (déjalo vacío para no cambiarlo)") : "test_events_…") + '">' +
-        '<label class="bm-ck"><input id="bm-sa" type="checkbox"' + (e0.active === false ? "" : " checked") + "> " + T("Active (their products can be paid online)", "Activo (sus productos se pueden pagar en línea)") + "</label>" +
-        '<button class="bm-b" type="submit"' + (busy ? " disabled" : "") + ">" + T("Save", "Guardar") + "</button></form>" + msgHtml() +
-        '<label for="bm-wh">' + T("Events URL (the seller pastes it in their Wompi → Developers → Events URL)", "URL de eventos (el vendedor la pega en su Wompi → Desarrolladores → URL de eventos)") + '</label><input id="bm-wh" readonly value="' + esc(WEBHOOK) + '" onclick="this.select()">' +
-        (!nw ? '<button class="bm-b o r" data-a="seldel" data-id="' + esc(e0.id) + '">' + (armed === e0.id ? T("Confirm: delete seller", "Confirmar: borrar vendedor") : T("Delete seller", "Borrar vendedor")) + "</button>" : "") +
-        '<button class="bm-b o" data-a="sellers">' + T("Back", "Volver") + "</button>";
+    } else if (view === "tmed") {
+      var e1 = tmEd || {}, ms = !!e1.is_master;
+      h += '<p class="bm-k">' + (ms ? T("Master account", "Cuenta maestra") : e1.active ? "Admin" : T("Admin · paused", "Admin · en pausa")) + "</p><h2>" + esc(e1.name || e1.email || "") + "</h2>" +
+        '<div class="bm-det" style="margin-top:14px">' + [
+          [T("Email", "Correo"), esc(e1.email)],
+          [T("Admin since", "Admin desde"), esc(fmtDate(e1.created_at))],
+          [T("Last sign-in", "Último ingreso"), e1.last_sign_in ? esc(fmtDate(e1.last_sign_in)) : "—"],
+          ["Wompi", ms ? T("Bodega’s (Payments)", "El de Bodega (Pagos)") : e1.ready ? (/^pub_test_/.test(e1.public_key || "") ? T("Connected · test mode", "Conectado · modo de pruebas") : T("Connected", "Conectado")) : T("Not connected", "Sin conectar")],
+          [T("Products · events", "Productos · eventos"), e1.products + " · " + e1.events],
+          [T("Sales this month", "Ventas este mes"), esc(cop(e1.month_sales))],
+          [T("Commission due", "Comisión por cobrar"), esc(cop(e1.owed))]
+        ].map(function (x) { return "<div><span>" + x[0] + "</span><span>" + x[1] + "</span></div>"; }).join("") + "</div>" +
+        '<form data-f="tmed"><label for="bm-tn">' + T("Name shown on their products", "Nombre que se ve en sus productos") + '</label><input id="bm-tn" maxlength="80" value="' + esc(e1.name || "") + '">' +
+        '<label for="bm-tl">' + T("ID or NIT (for commission invoices)", "Cédula o NIT (para las facturas de comisión)") + '</label><input id="bm-tl" maxlength="40" value="' + esc(e1.legal_id || "") + '">' +
+        '<label for="bm-tp">' + T("Phone", "Teléfono") + '</label><input id="bm-tp" maxlength="40" value="' + esc(e1.phone || "") + '">' +
+        (ms ? "" : '<label for="bm-tc">' + T("Bodega commission (% of their sales, shipping excluded)", "Comisión de Bodega (% de sus ventas, sin envío)") + '</label><input id="bm-tc" type="number" min="0" max="100" step="0.5" value="' + esc(Number(e1.commission_pct || 0)) + '">' +
+          '<label class="bm-ck"><input id="bm-tx" type="checkbox"' + (e1.active ? " checked" : "") + "> " + T("Active (can manage the shop, use the apps and sell)", "Activo (puede administrar la tienda, usar las apps y vender)") + "</label>") +
+        btn(null, T("Save", "Guardar")) + "</form>" + msgHtml() +
+        (ms ? "" : '<button class="bm-b o r" data-a="tmdel" data-id="' + esc(e1.id) + '">' + (armed === e1.id ? T("Confirm: remove from the team", "Confirmar: quitar del equipo") : T("Remove from the team", "Quitar del equipo")) + "</button>") +
+        '<button class="bm-b o" data-a="team">' + T("Back", "Volver") + "</button>";
+    } else if (view === "mywompi") {
+      var mw = myt;
+      h += "<h2>" + T("My Wompi", "Mi Wompi") + "</h2><p>" +
+        T("The money from your products goes straight to your own Wompi account. Bodega invoices you its commission each month.", "El dinero de tus productos llega directo a tu propia cuenta Wompi. Bodega te factura su comisión cada mes.") + "</p>";
+      if (!mw) h += "<p>" + T("Loading…", "Cargando…") + "</p>" + msgHtml();
+      else {
+        h += '<div class="bm-st"><span class="bm-dot' + (mw.ready ? " on" : "") + '"></span><div><b>' + (mw.ready ? (/^pub_test_/.test(mw.public_key || "") ? T("Connected · test mode", "Conectado · modo de pruebas") : T("Connected · ready to sell", "Conectado · listo para vender")) : T("Not connected yet: you can’t upload products", "Todavía sin conectar: no puedes subir productos")) + "</b><br><small>" +
+          T("Your commission: ", "Tu comisión: ") + esc(Number(mw.commission_pct)) + "% " + T("of each sale (shipping excluded), set by Bodega.", "de cada venta (sin envío), la define Bodega.") + "</small></div></div>" + msgHtml() +
+          '<form data-f="mywompi"><label for="bm-tn">' + T("Name shown on your products", "Nombre que se ve en tus productos") + '</label><input id="bm-tn" maxlength="80" value="' + esc(mw.name || "") + '">' +
+          '<label for="bm-tl">' + T("ID or NIT (for your commission invoices)", "Cédula o NIT (para tus facturas de comisión)") + '</label><input id="bm-tl" maxlength="40" value="' + esc(mw.legal_id || "") + '">' +
+          '<label for="bm-tp">' + T("Phone", "Teléfono") + '</label><input id="bm-tp" maxlength="40" value="' + esc(mw.phone || "") + '">' +
+          '<label for="bm-pk">' + T("Public key", "Llave pública") + ' (pub_test_… / pub_prod_…)</label><input id="bm-pk" autocomplete="off" spellcheck="false" value="' + esc(mw.public_key || "") + '">' +
+          '<label for="bm-is">' + T("Integrity secret", "Secreto de integridad") + '</label><input id="bm-is" type="password" autocomplete="off" placeholder="' + (mw.has_integrity ? T("Saved ✓ (leave empty to keep)", "Guardado ✓ (déjalo vacío para no cambiarlo)") : "test_integrity_…") + '">' +
+          '<label for="bm-es">' + T("Events secret", "Secreto de eventos") + '</label><input id="bm-es" type="password" autocomplete="off" placeholder="' + (mw.has_events ? T("Saved ✓ (leave empty to keep)", "Guardado ✓ (déjalo vacío para no cambiarlo)") : "test_events_…") + '">' +
+          btn(null, T("Save", "Guardar")) + "</form>" +
+          "<p><small>" + T("Find the keys in your Wompi → Developers. The secrets stay in the database; nobody can read them back.", "Las llaves están en tu Wompi → Desarrolladores. Los secretos quedan en la base; nadie puede volver a leerlos.") + "</small></p>" +
+          '<label for="bm-wh">' + T("Events URL (paste it in your Wompi → Developers → Events URL)", "URL de eventos (pégala en tu Wompi → Desarrolladores → URL de eventos)") + '</label><input id="bm-wh" readonly value="' + esc(WEBHOOK) + '" onclick="this.select()">';
+        if (mw.ready) h += '<button class="bm-b" data-a="go" data-h="inventory">' + T("Go to the inventory", "Ir al inventario") + ARR + "</button>";
+      }
+      h += '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
     } else if (view === "comm") {
       var stl = { pending: T("To invoice", "Por facturar"), invoiced: T("Invoiced", "Facturada"), paid: T("Paid", "Pagada") };
-      h += "<h2>" + T("Commissions", "Comisiones") + "</h2><p>" + T("Approved sales of each seller in the month, and the commission you invoice them.", "Ventas aprobadas de cada vendedor en el mes y la comisión que le facturas.") + "</p>" +
+      h += "<h2>" + (commMine ? T("My sales", "Mis ventas") : T("Commissions", "Comisiones")) + "</h2><p>" + (commMine
+          ? T("Your approved online sales in the month, and the commission Bodega invoices you.", "Tus ventas en línea aprobadas en el mes y la comisión que te factura Bodega.")
+          : T("Approved sales of each admin in the month, and the commission you invoice them.", "Ventas aprobadas de cada admin en el mes y la comisión que le facturas.")) + "</p>" +
         '<form data-f="comm"><label for="bm-cm">' + T("Month", "Mes") + '</label><input id="bm-cm" type="month" value="' + esc(commMonth) + '"></form>' +
         '<div class="bm-rows">' + (commRows == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : commRows.length ? commRows.map(function (r) {
-          var nxt = r.pending > 0 ? "invoiced" : r.invoiced > 0 ? "paid" : null;
+          var nxt = commMine ? null : r.pending > 0 ? "invoiced" : r.invoiced > 0 ? "paid" : null;
           return '<div class="bm-row"><div class="em"><b>' + esc(r.name) + "</b><small>" + r.orders + " " + T("orders", "pedidos") + " · " + T("sales ", "ventas ") + esc(cop(r.sales)) +
             (r.legal_id ? " · " + esc(r.legal_id) : "") + "</small></div>" +
             '<div class="em" style="flex:0 1 auto;text-align:right"><b>' + esc(cop(r.commission)) + "</b><small>" +
             [["pending", r.pending], ["invoiced", r.invoiced], ["paid", r.paid]].filter(function (x) { return x[1] > 0; }).map(function (x) { return stl[x[0]] + " " + cop(x[1]); }).join(" · ") + "</small></div>" +
-            (nxt ? '<button class="bm-b s" data-a="cmark" data-id="' + esc(r.id) + '" data-s="' + nxt + '">' + (nxt === "invoiced" ? T("Mark invoiced", "Marcar facturada") : T("Mark paid", "Marcar pagada")) + "</button>" : '<span class="bm-tag on">' + T("Settled", "Al día") + "</span>") +
+            (nxt ? '<button class="bm-b s" data-a="cmark" data-id="' + esc(r.id) + '" data-s="' + nxt + '">' + (nxt === "invoiced" ? T("Mark invoiced", "Marcar facturada") : T("Mark paid", "Marcar pagada")) + "</button>" : commMine || r.commission <= 0 ? "" : '<span class="bm-tag on">' + T("Settled", "Al día") + "</span>") +
             '<button class="bm-b s o" data-a="cdet" data-id="' + esc(r.id) + '">' + (commOpen === r.id ? T("Hide", "Ocultar") : T("Orders", "Pedidos")) + "</button>" +
             (commOpen === r.id ? '<div class="bm-det">' + (r.detail || []).map(function (d) {
               return "<div><span>" + esc(String(d.order || "").toUpperCase()) + " · " + esc(fmtDate(d.at)) + "</span><span>" + esc(cop(d.sales)) + " × " + esc(Number(d.pct)) + "% = <b>" + esc(cop(d.commission)) + "</b> · " + esc(stl[d.status] || "—") + "</span></div>";
             }).join("") + "</div>" : "") + "</div>";
-        }).join("") : "<p>" + T("No seller sales this month.", "No hay ventas de vendedores este mes.") + "</p>") + "</div>" + msgHtml() +
-        '<button class="bm-b o" data-a="sellers">' + T("Back", "Volver") + "</button>";
-    } else if (view === "admin") {
-      h += "<h2>" + T("Memberships", "Membresías") + "</h2><p>" + T("Find a person by email and add a month, or remove their membership.", "Busca a alguien por correo y súmale un mes, o quítale la membresía.") + "</p>" +
-        '<form data-f="adminq"><label for="bm-q">' + T("Search by email", "Buscar por correo") + '</label><input id="bm-q" type="search" value="' + esc(adminQ) + '"></form>' + msgHtml() +
-        '<div class="bm-rows">' + (adminRows == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : adminRows.length ? adminRows.map(function (r) {
-          var on = r.active;
-          return '<div class="bm-row"><div class="em">' + esc(r.email) + (r.is_admin ? ' <span class="bm-tag">admin</span>' : "") +
-            "<small>" + (on ? T("Active until ", "Activa hasta el ") + esc(fmtDate(r.current_period_end)) : r.status === "canceled" ? T("Canceled", "Cancelada") : T("No membership", "Sin membresía")) + "</small></div>" +
-            '<span class="bm-tag' + (on ? " on" : "") + '">' + (on ? T("Active", "Activa") : T("Free", "Gratis")) + "</span>" +
-            '<button class="bm-b s" data-a="grant" data-id="' + esc(r.user_id) + '">' + T("+1 month", "+1 mes") + "</button>" +
-            (on ? '<button class="bm-b s r" data-a="revoke" data-id="' + esc(r.user_id) + '">' + (armed === r.user_id ? T("Confirm", "Confirmar") : T("Remove", "Quitar")) + "</button>" : "") + "</div>";
+        }).join("") : "<p>" + (commMine ? T("No online sales this month.", "No hay ventas en línea este mes.") : T("No admin sales this month.", "No hay ventas de admins este mes.")) + "</p>") + "</div>" + msgHtml() +
+        '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
+    } else if (view === "accts") {
+      var RL = { master: T("Master", "Maestra"), admin: "Admin", paused: T("Admin · paused", "Admin · en pausa"), member: T("Member", "Miembro"), free: T("Free", "Gratis") };
+      var FL = [["all", T("All", "Todas")], ["member", T("Members", "Miembros")], ["free", T("Free", "Gratis")], ["staff", T("Team", "Equipo")]];
+      var rows = accts && accts.rows ? accts.rows.filter(function (r) { return acctF === "all" || (acctF === "staff" ? /^(master|admin|paused)$/.test(r.role) : r.role === acctF); }) : null;
+      h += "<h2>" + T("Accounts", "Cuentas") + "</h2><p>" + T("Every account on the site and its status. Only you can give or remove memberships.", "Todas las cuentas de la web y su estado. Solo tú puedes dar o quitar membresías.") + "</p>" +
+        (accts ? '<div class="bm-det" style="margin-top:10px"><div><span>' + T("Accounts", "Cuentas") + "</span><span><b>" + accts.total + "</b></span></div><div><span>" + T("Active members", "Miembros activos") + "</span><span><b>" + accts.members + "</b></span></div><div><span>" + T("Team", "Equipo") + "</span><span><b>" + accts.admins + "</b></span></div></div>" : "") +
+        '<form data-f="acctq"><label for="bm-q">' + T("Search by email or name", "Buscar por correo o nombre") + '</label><input id="bm-q" type="search" value="' + esc(acctQ) + '"></form>' +
+        '<div class="bm-tabs" role="tablist">' + FL.map(function (f) { return '<button type="button" data-a="acctf" data-id="' + f[0] + '"' + (acctF === f[0] ? ' class="on"' : "") + ">" + f[1] + "</button>"; }).join("") + "</div>" + msgHtml() +
+        '<div class="bm-rows">' + (rows == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : rows.length ? rows.map(function (r) {
+          var st0 = /^(master|admin|paused)$/.test(r.role);
+          return '<div class="bm-row"><div class="em">' + esc(r.email) + (r.name ? " · <b>" + esc(r.name) + "</b>" : "") + "<small>" +
+            (r.active ? T("Member until ", "Miembro hasta el ") + esc(fmtDate(r.current_period_end)) : r.status === "canceled" ? T("Membership canceled", "Membresía cancelada") : st0 ? T("Every app (team)", "Todas las apps (equipo)") : T("BDGA Sampler only", "Solo BDGA Sampler")) +
+            " · " + T("joined ", "creada el ") + esc(fmtDate(r.created_at)) + (r.confirmed ? "" : " · " + T("email not confirmed", "correo sin confirmar")) + "</small></div>" +
+            '<span class="bm-tag' + (r.role !== "free" && r.role !== "paused" ? " on" : "") + '">' + RL[r.role] + "</span>" +
+            (st0 ? '<button class="bm-b s o" data-a="team">' + T("Team", "Equipo") + "</button>" :
+              '<button class="bm-b s" data-a="grant" data-id="' + esc(r.id) + '">' + T("+1 month", "+1 mes") + "</button>" +
+              (r.active ? '<button class="bm-b s r" data-a="revoke" data-id="' + esc(r.id) + '">' + (armed === r.id ? T("Confirm", "Confirmar") : T("Remove", "Quitar")) + "</button>" : "") +
+              '<button class="bm-b s o" data-a="mkadm" data-id="' + esc(r.email) + '">' + T("Make admin", "Hacer admin") + "</button>") + "</div>";
         }).join("") : "<p>" + T("No accounts found.", "No hay cuentas.") + "</p>") + "</div>" +
         '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
     }
@@ -278,15 +331,27 @@
     P.innerHTML = x + (art ? '<div class="bm-g">' + artHtml() + '<div class="bm-body">' + h + "</div></div>" : '<div class="bm-body">' + h + "</div>");
   }
 
-  async function loadSellerRows() {
-    sellerRows = null; render();
-    var r = await sb.rpc("admin_sellers_list");
-    if (r.error) { sellerRows = []; msg = { k: "e", t: errText(r.error) }; } else sellerRows = r.data || [];
-    render();
+  /* Abre una vista y carga lo que necesita. */
+  async function enter(v, m) {
+    armed = null;
+    if (v === "team") { team = null; show(v, m); var r1 = await sb.rpc("master_team"); if (r1.error) { team = []; msg = { k: "e", t: errText(r1.error) }; } else team = r1.data || []; return render0(); }
+    if (v === "accts") { accts = null; show(v, m); return loadAccts(); }
+    if (v === "mywompi") { myt = null; show(v, m); var r2 = await sb.rpc("my_team"); if (r2.error) msg = { k: "e", t: errText(r2.error) }; else myt = r2.data; return render0(); }
+    if (v === "paycfg") { payCfg = null; show(v, m); var r3 = await sb.rpc("admin_pay_settings_get"); if (r3.error) msg = { k: "e", t: errText(r3.error) }; else payCfg = r3.data; return render(); }
+    if (v === "comm") {
+      if (!commMonth) { var d0 = new Date(); commMonth = d0.getFullYear() + "-" + String(d0.getMonth() + 1).padStart(2, "0"); }
+      commMine = !isM(); commOpen = null; commRows = null; show(v, m); return loadComm();
+    }
+    show(v, m);
+  }
+  async function loadAccts() {
+    var r = await sb.rpc("master_accounts", { q: acctQ });
+    if (r.error) { accts = { total: 0, members: 0, admins: 0, rows: [] }; msg = { k: "e", t: errText(r.error) }; } else accts = r.data;
+    render0();
   }
   async function loadComm() {
     commRows = null; render();
-    var r = await sb.rpc("admin_commissions", { month: commMonth + "-01" });
+    var r = await sb.rpc(commMine ? "my_sales" : "master_commissions", { month: commMonth + "-01" });
     if (r.error) { commRows = []; msg = { k: "e", t: errText(r.error) }; } else commRows = r.data || [];
     render();
   }
@@ -294,39 +359,27 @@
   function payQueue() { try { return JSON.parse(sessionStorage.getItem("bc-payq") || "[]"); } catch (e) { return []; } }
   function payQueueSet(q) { try { if (q.length) sessionStorage.setItem("bc-payq", JSON.stringify(q)); else sessionStorage.removeItem("bc-payq"); } catch (e) {} }
 
-  async function loadAdmin() {
-    adminRows = null; render();
-    var r = await sb.rpc("admin_list_members", { q: adminQ });
-    if (r.error) { adminRows = []; msg = { k: "e", t: errText(r.error) }; } else adminRows = r.data || [];
-    render();
-  }
-
   ov.addEventListener("click", async function (e) {
     if (e.target === ov) { hide(); return; }
     var b = e.target.closest("button[data-a]"); if (!b) return;
     var a = b.dataset.a, id = b.dataset.id;
     if (a === "close") return hide();
     if (a === "signin" || a === "signup" || a === "forgot" || a === "account") return show(a);
-    if (a === "admin") { view = "admin"; msg = null; return loadAdmin(); }
-    if (a === "paycfg") { view = "paycfg"; msg = null; payCfg = null; render(); var g0 = await sb.rpc("admin_pay_settings_get"); if (g0.error) msg = { k: "e", t: errText(g0.error) }; else payCfg = g0.data; return render(); }
-    if (a === "sellers") { view = "sellers"; msg = null; armed = null; sellersP = null; return loadSellerRows(); }
-    if (a === "selnew") { sellerEd = {}; armed = null; return show("seller"); }
-    if (a === "selled") { sellerEd = (sellerRows || []).filter(function (r) { return r.id === id; })[0] || {}; armed = null; return show("seller"); }
-    if (a === "seldel") {
+    if (/^(team|accts|mywompi|paycfg|comm)$/.test(a)) return enter(a);
+    if (a === "tmed") { tmEd = (team || []).filter(function (r) { return r.id === id; })[0] || {}; armed = null; return show("tmed"); }
+    if (a === "tmdel") {
       if (armed !== id) { armed = id; return render0(); }
       b.disabled = true;
-      var dr = await sb.rpc("admin_seller_delete", { seller_id: id }); armed = null;
+      var dr = await sb.rpc("master_team_remove", { target: id }); armed = null;
       if (dr.error) { msg = { k: "e", t: errText(dr.error) }; return render0(); }
-      sellerRows = dr.data || []; sellersP = null; view = "sellers"; msg = { k: "k", t: T("Seller deleted.", "Vendedor borrado.") }; return render();
+      team = dr.data || []; sellersP = null; return show("team", { k: "k", t: T("Removed from the team.", "Quitado del equipo.") });
     }
-    if (a === "comm") {
-      if (!commMonth) { var d0 = new Date(); commMonth = d0.getFullYear() + "-" + String(d0.getMonth() + 1).padStart(2, "0"); }
-      view = "comm"; msg = null; commOpen = null; return loadComm();
-    }
+    if (a === "acctf") { acctF = id; return render0(); }
+    if (a === "mkadm") { tmAdd = id; return enter("team"); }
     if (a === "cdet") { commOpen = commOpen === id ? null : id; return render(); }
     if (a === "cmark") {
       b.disabled = true;
-      var cm = await sb.rpc("admin_commissions_mark", { seller_id: id, month: commMonth + "-01", status: b.dataset.s });
+      var cm = await sb.rpc("master_commissions_mark", { seller_id: id, month: commMonth + "-01", status: b.dataset.s });
       if (cm.error) msg = { k: "e", t: errText(cm.error) }; else { commRows = cm.data || []; msg = { k: "k", t: T("Saved.", "Guardado.") }; }
       return render();
     }
@@ -347,35 +400,50 @@
       b.disabled = true;
       var g = await sb.rpc("admin_grant_membership", { target: id, months: 1 });
       msg = g.error ? { k: "e", t: errText(g.error) } : { k: "k", t: T("Membership active until ", "Membresía activa hasta el ") + fmtDate(g.data) };
-      armed = null; return loadAdmin();
+      armed = null; return loadAccts();
     }
     if (a === "revoke") {
       if (armed !== id) { armed = id; return render(); }
       b.disabled = true;
       var rv = await sb.rpc("admin_revoke_membership", { target: id });
       msg = rv.error ? { k: "e", t: errText(rv.error) } : { k: "k", t: T("Membership removed.", "Membresía quitada.") };
-      armed = null; return loadAdmin();
+      armed = null; return loadAccts();
     }
   });
 
   ov.addEventListener("submit", async function (e) {
     e.preventDefault();
     var f = e.target.dataset.f, em = P.querySelector("#bm-em"), pw = P.querySelector("#bm-pw");
-    if (f === "adminq") { adminQ = P.querySelector("#bm-q").value.trim(); return loadAdmin(); }
+    if (f === "acctq") { acctQ = P.querySelector("#bm-q").value.trim(); accts = null; msg = null; render0(); return loadAccts(); }
     if (f === "comm") { var mv = P.querySelector("#bm-cm").value; if (/^\d{4}-\d{2}$/.test(mv)) { commMonth = mv; commOpen = null; msg = null; return loadComm(); } return; }
-    if (f === "seller") {
-      var sv0 = function (i) { return P.querySelector(i).value.trim(); }, nm = sv0("#bm-sn");
-      var sid = sellerEd && sellerEd.id || nm.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32);
-      if (!sellerEd || !sellerEd.id) { var taken = (sellerRows || []).map(function (r) { return r.id; }), base = sid || "vendedor", k = 2; sid = base; while (taken.indexOf(sid) >= 0) sid = base + "-" + k++; }
+    var gv = function (i) { var el = P.querySelector(i); return el ? el.value.trim() : ""; };
+    if (f === "tmadd") {
       busy = true; msg = null; render0();
-      var ss = await sb.rpc("admin_seller_set", { seller_id: sid, name: nm, email: sv0("#bm-se") || null, legal_id: sv0("#bm-sl") || null,
-        commission_pct: sv0("#bm-sc") === "" ? null : Number(sv0("#bm-sc")), public_key: sv0("#bm-pk") || null, integrity_secret: sv0("#bm-is") || null,
-        events_secret: sv0("#bm-es") || null, active: P.querySelector("#bm-sa").checked });
+      var ta = await sb.rpc("master_team_add", { email: gv("#bm-ta"), commission_pct: gv("#bm-tc") === "" ? 0 : Number(gv("#bm-tc")), name: gv("#bm-tn") || null });
       busy = false;
-      if (ss.error) { msg = { k: "e", t: errText(ss.error) }; return render0(); }
-      sellerRows = ss.data || []; sellersP = null;
-      sellerEd = sellerRows.filter(function (r) { return r.id === sid; })[0] || sellerEd;
+      if (ta.error) { msg = { k: "e", t: errText(ta.error) }; return render0(); }
+      team = ta.data || []; tmAdd = ""; sellersP = null; msg = { k: "k", t: T("Added. They now see “Manage the shop” in their account and must connect their Wompi to sell.", "Listo. Ya ve «Administrar la tienda» en su cuenta y debe conectar su Wompi para vender.") };
+      render(); return;
+    }
+    if (f === "tmed") {
+      var ms = tmEd && tmEd.is_master;
+      busy = true; msg = null; render0();
+      var te = await sb.rpc("master_team_set", { target: tmEd.id, name: gv("#bm-tn"), legal_id: gv("#bm-tl"), phone: gv("#bm-tp"),
+        commission_pct: ms || gv("#bm-tc") === "" ? null : Number(gv("#bm-tc")), active: ms ? null : P.querySelector("#bm-tx").checked });
+      busy = false;
+      if (te.error) { msg = { k: "e", t: errText(te.error) }; return render0(); }
+      team = te.data || []; sellersP = null; tmEd = team.filter(function (r) { return r.id === tmEd.id; })[0] || tmEd;
       msg = { k: "k", t: T("Saved.", "Guardado.") }; return render();
+    }
+    if (f === "mywompi") {
+      busy = true; msg = null; render0();
+      var mw = await sb.rpc("my_team_set", { name: gv("#bm-tn") || null, legal_id: gv("#bm-tl") || null, phone: gv("#bm-tp") || null,
+        public_key: gv("#bm-pk") || null, integrity_secret: gv("#bm-is") || null, events_secret: gv("#bm-es") || null });
+      busy = false;
+      if (mw.error) { msg = { k: "e", t: errText(mw.error) }; return render0(); }
+      myt = mw.data; sellersP = null; await refresh();
+      msg = { k: "k", t: myt.ready ? T("Saved. Your Wompi is connected: you can upload products.", "Guardado. Tu Wompi quedó conectado: ya puedes subir productos.") : T("Saved.", "Guardado.") };
+      return render();
     }
     if (f === "paycfg") {
       var v = function (i) { return P.querySelector(i).value.trim(); }, n = function (i) { var x = v(i); return x === "" ? null : Math.round(Number(x)); };
@@ -419,7 +487,7 @@
       if (ev === "PASSWORD_RECOVERY") { show("recovery"); return; }
       if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "USER_UPDATED") {
         await refresh();
-        if (ev === "SIGNED_OUT") { cache = {}; idbClear(); adminRows = null; if (!ov.hidden) show("signin"); }
+        if (ev === "SIGNED_OUT") { cache = {}; idbClear(); team = accts = myt = null; if (!ov.hidden) show("signin"); }
         if (ev === "SIGNED_IN" && !ov.hidden && (view === "signin" || view === "signup")) {
           if (pending) hide(); else show("account");
         }
@@ -569,7 +637,7 @@
   window.BDGA = {
     client: sb,
     openApp: openApp,
-    account: function (v) { ctxApp = pending && pending.c || null; show(v === "account" && !session ? "signin" : v || (session ? "account" : "signin")); },
+    account: function (v, m) { ctxApp = pending && pending.c || null; if (session && /^(team|accts|mywompi|paycfg|comm)$/.test(v || "")) return enter(v, m); show(v === "account" && !session ? "signin" : v || (session ? "account" : "signin"), m); },
     payInfo: function () { return payOn() ? pay : null; },
     payReady: function () { return pay ? Promise.resolve(pay) : loadPay(); },
     payPublic: function () { return pay; },

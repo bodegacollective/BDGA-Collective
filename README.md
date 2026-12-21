@@ -43,27 +43,26 @@ La web abre cada app en un iframe con `<base href=".../object/public/assets/<app
 | Sin cuenta | Nada: ve la web y la vitrina de apps. |
 | Cuenta gratis | BDGA Sampler. |
 | Membresía Bodega (30.000 COP / mes) | Todas las apps. |
-| Admin | Todas las apps y el panel de membresías. |
+| Admin | Todas las apps gratis; sube productos y eventos y edita solo lo suyo. |
+| Cuenta maestra (una sola) | Todo: equipo de admins, cuentas, membresías, pagos y comisiones. |
 
 - **Cuentas:** correo y contraseña (Supabase Auth). El botón de cuenta del encabezado abre el panel: entrar, crear cuenta, recuperar contraseña y ver la membresía.
 - **Pago:** la membresía se paga con Wompi y se activa sola por un mes (ver *Pagos*).
-- **Activación manual:** un admin abre *Tu cuenta → Membresías*, busca por correo y suma un mes o quita la membresía.
-- **Hacer admin a alguien** (Supabase → SQL Editor):
-
-  ```sql
-  insert into public.admins (user_id)
-  select id from auth.users where email = 'correo@ejemplo.com';
-  ```
+- **Activación manual:** solo la cuenta maestra, en *Tu cuenta → Cuentas y membresías*: ve todas las cuentas
+  con su estado, busca por correo y suma un mes o quita la membresía.
+- **Hacer admin a alguien:** la persona crea su cuenta gratis; la cuenta maestra abre *Tu cuenta → Equipo*,
+  escribe su correo, el nombre que se verá en sus productos y el % de comisión. Ahí mismo se pausa o se quita.
 
 ## Tienda
 
 - **Dónde vive:** productos, eventos y pedidos en la tabla `shop_docs` de Supabase (migración `0004_tienda.sql`);
   fotos en el bucket público `shop`. `js/bdga-shop.js` conecta la tienda de `index.html` con Supabase
   (antes usaba la base de datos del artifact de Claude).
-- **Quién la maneja:** las cuentas admin (tabla `admins`). En la web: botón de cuenta → *Administrar la tienda*.
-  Desde ahí se crean y editan productos y eventos (fotos incluidas), se cambia el stock y el orden,
-  y se ven los pedidos y su estado.
-- **Pedidos:** el cliente necesita una cuenta. Cada cliente ve solo sus pedidos; los admins ven todos.
+- **Quién la maneja:** el equipo (tabla `admins`, migración `0007_equipo.sql`). En la web: botón de cuenta →
+  *Administrar la tienda*. Todos ven todo el inventario, pero cada admin edita y borra solo lo que subió
+  (la base pone el dueño, campo `owner`); la cuenta maestra edita todo y es la única que cambia el orden.
+- **Pedidos:** el cliente necesita una cuenta. Cada cliente ve solo sus pedidos; cada admin ve y cambia de
+  estado solo los pedidos de sus productos (`staff_orders`); la cuenta maestra ve todos.
   Se paga en línea con Wompi o se acuerda con el cliente.
 - **Fotos:** se achican en el navegador antes de subir (máx. 1600 px, WebP).
 
@@ -107,18 +106,19 @@ docs/                      Mapa de la web y copia del estilo anterior (estilos-v
 ## Pagos (Wompi)
 - Tienda y membresía se cobran con Wompi (tarjeta, Nequi, PSE…). Migración `supabase/migrations/0005_wompi.sql`
   y función `supabase/functions/wompi-webhook` (publicada sin verificación de JWT).
-- Las llaves, el precio de la membresía y el envío se ponen en la web: cuenta → **Pagos (Wompi)** (solo admins).
+- Las llaves, el precio de la membresía y el envío se ponen en la web: cuenta → **Pagos (Wompi)** (solo la cuenta maestra).
   Los secretos quedan en la tabla privada `pay_settings` y no se pueden volver a leer.
 - En Wompi → Desarrolladores, la **URL de eventos** es `https://yvhwadoirepjjolabmfb.supabase.co/functions/v1/wompi-webhook`.
 - Pago aprobado: membresía +1 mes, o pedido en estado "paid". Rechazado: pedido "cancelled" (libera el inventario).
 
-## Vendedores y comisiones
-- Migración `supabase/migrations/0006_vendedores.sql`. Cada vendedor tiene su propia cuenta de Wompi:
-  sus ventas le llegan directo. Membresías y productos de Bodega siguen entrando a la cuenta de Bodega.
-- Alta: cuenta → **Vendedores y comisiones** → Agregar vendedor (nombre, correo, NIT/cédula, % de comisión
-  y sus 3 llaves de Wompi). El vendedor pone en su Wompi la misma URL de eventos de arriba.
-- En el inventario, cada producto tiene el campo **Vendedor** (vacío = Bodega Collective).
+## Equipo, ventas y comisiones
+- Migración `supabase/migrations/0007_equipo.sql` (reemplaza a los "vendedores" de `0006`). El dinero sigue
+  al dueño del producto: lo que sube la cuenta maestra (y lo antiguo, sin dueño) entra al Wompi de Bodega;
+  lo que sube un admin, a **su propio Wompi**. Las membresías siempre entran a Bodega.
+- Cada admin conecta su Wompi en cuenta → **Mi Wompi y datos** (3 llaves + la URL de eventos de arriba).
+  Sin Wompi no puede subir productos: la web lo lleva sola a esa sección (error `wompi_required`).
 - Un carrito con productos de varios vendedores se parte en un pedido por vendedor (envío por pedido) y se
   pagan uno tras otro.
-- La comisión se calcula sobre el subtotal (sin envío) al aprobarse el pago. En **Comisiones por mes** se ve
-  cuánto facturarle a cada vendedor y se marca: pendiente → facturada → pagada.
+- La comisión (el % que la cuenta maestra pone a cada admin) se calcula sobre el subtotal, sin envío, al
+  aprobarse el pago. Cuenta maestra → **Comisiones**: cuánto facturarle a cada admin y se marca
+  pendiente → facturada → pagada. Cada admin ve lo suyo en **Mis ventas**.

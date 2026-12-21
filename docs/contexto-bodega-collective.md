@@ -32,8 +32,10 @@ la dirección nueva. `_redirects` hace que Cloudflare sirva `index.html` en esta
 - **Membresía:** `/membership` (`renderMembership()`): qué incluye (cuenta gratis vs. miembro), pasos según el
   estado de la cuenta, calculadora de meses, formas de pago y preguntas. Usa `BDGA.access()` y `BDGA.joinMember()`.
 - **Legal:** `/legal/<terms|privacy|shipping|contact>` (`legal-…`, textos todavía en borrador).
-- **Cuenta y admin:** `/account`, `/inventory` (productos, eventos, pedidos). El panel de cuenta,
-  membresías y pagos está en `js/bdga-membership.js`.
+- **Cuenta y admin:** `/account`, `/inventory` (productos, eventos, pedidos). El panel de cuenta está en
+  `js/bdga-membership.js`: la cuenta maestra ve Equipo, Cuentas y membresías, Pagos y Comisiones; un admin,
+  Mi Wompi y datos y Mis ventas. En `index.html`, `canEdit` = admin, `isMaster`, `staffReady` (Wompi listo),
+  `mine(d)` = puede editar ese producto/evento y `needWompi()` lleva al admin a conectar su Wompi.
 - Sección nueva: agregarla en `route()`, en `h2p()`/`p2h()` si su dirección no es `/<clave>`, y en `_redirects`.
 
 ## 4. Datos
@@ -41,7 +43,8 @@ la dirección nueva. `_redirects` hace que Cloudflare sirva `index.html` en esta
 tenía el runtime de los artifacts de claude.ai. Por eso el código de la tienda en `index.html` habla con
 `claude.use(...)`: no es código viejo, es el adaptador. Productos, eventos y pedidos viven en la tabla
 `shop_docs`; las fotos, en el bucket público `shop`.
-Un producto con `seller` (id de la tabla `sellers`) lo vende ese vendedor: el checkout agrupa por vendedor
+Cada producto y evento tiene `owner` (uid de quien lo subió; lo pone un trigger de `0007_equipo.sql`). En
+productos, `seller` = uid del admin dueño (`""` = Bodega): el checkout agrupa por vendedor
 (`totals().G`), crea un pedido por grupo y la cola de pagos va en `sessionStorage` `bc-payq`.
 
 ## 5. Estilo
