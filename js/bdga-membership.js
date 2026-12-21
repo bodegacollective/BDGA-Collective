@@ -85,6 +85,7 @@
     }
     var b = document.getElementById("acct");
     if (b) b.classList.toggle("bm-on", !!session);
+    try { window.dispatchEvent(new Event("bdgaaccess")); } catch (e) {}
   }
 
   function errText(e) {
@@ -177,7 +178,7 @@
       } else if (!on && !adm) h += "<p>" + T("Every app for <b>" + esc(PRICE) + " a month</b>. Online payment is coming soon; for now the Bodega team activates it.",
                                 "Todas las apps por <b>" + esc(PRICE) + " al mes</b>. Pronto podrás pagar aquí; por ahora el equipo de Bodega la activa.") + "</p>";
       var row = function (a, label, hh, cls) { return '<button type="button"' + (cls ? ' class="' + cls + '"' : "") + ' data-a="' + a + '"' + (hh ? ' data-h="' + hh + '"' : "") + "><span>" + label + "</span>" + ARR + "</button>"; };
-      h += '<div class="bm-menu">' + row("go", T("My orders", "Mis pedidos"), "account") +
+      h += '<div class="bm-menu">' + row("go", T("My orders", "Mis pedidos"), "account") + row("go", T("How membership works", "Cómo funciona la membresía"), "membership") +
         (adm ? row("go", T("Manage the shop", "Administrar la tienda"), "inventory") + row("admin", T("Memberships", "Membresías")) + row("paycfg", T("Payments (Wompi)", "Pagos (Wompi)")) + row("sellers", T("Sellers & commissions", "Vendedores y comisiones")) : "") +
         row("signout", T("Sign out", "Cerrar sesión"), null, "q") + "</div>" + msgHtml();
     } else if (view === "paying") {
@@ -575,6 +576,13 @@
     sellers: function () { return loadSellers(); },
     sellersNow: function () { return sellers; },
     payQueue: function (q) { payQueueSet(q || []); },
+    /* Página de membresía: estado de la cuenta y botón de pago. */
+    access: function () { return { signed: !!session, a: access, email: session && session.user && session.user.email || "" }; },
+    joinMember: async function () {
+      if (!session) { ctxApp = null; return show("signup"); }
+      show("account"); busy = true; msg = null; render();
+      try { await payStart("pay_membership_start"); } catch (x) { busy = false; msg = { k: "e", t: errText(x) }; render(); }
+    },
     payOrder: function (oid) { return payStart("pay_order_start", { oid: oid }); },
     retry: function () { if (pending && pending.F && pending.F.isConnected) { delete cache[pending.c.id]; openApp(pending.c, pending.F, true); } }
   };

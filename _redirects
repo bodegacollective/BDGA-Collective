@@ -6,6 +6,7 @@
 /checkout        / 200
 /order           / 200
 /account         / 200
+/membership      / 200
 /collective      / 200
 /about           / 200
 /gallery         / 200
