@@ -29,6 +29,8 @@ la dirección nueva. `_redirects` hace que Cloudflare sirva `index.html` en esta
 - **Events:** `/events`, evento `/events/<id>` (`e-<id>`), formularios admin `/inventory/new-event`
   (`upload-event`) y `/inventory/event/<id>` (`edit-event-<id>`).
 - **Collective:** `/collective` (`about`; `/about` también sirve), manifiesto que se enciende con el scroll.
+- **Membresía:** `/membership` (`renderMembership()`): qué incluye (cuenta gratis vs. miembro), pasos según el
+  estado de la cuenta, calculadora de meses, formas de pago y preguntas. Usa `BDGA.access()` y `BDGA.joinMember()`.
 - **Legal:** `/legal/<terms|privacy|shipping|contact>` (`legal-…`, textos todavía en borrador).
 - **Cuenta y admin:** `/account`, `/inventory` (productos, eventos, pedidos). El panel de cuenta,
   membresías y pagos está en `js/bdga-membership.js`.
