@@ -1938,7 +1938,7 @@ function renderMembership(){
    '<div class="mvrule"'+D(1.35)+'></div>'+
    '<div class="mvfoot mvf"'+D(1.6)+'>'+mvLogo()+'<p class="mvnote">'+t("Not ready?")+' <button class="mbfree">'+t("The Sampler is free")+'</button></p></div>'+
   '</div></section>'+
-  '<nav class="mvstrip" aria-label="'+t("Apps")+'">'+tools.map(function(c,i){return '<button data-id="'+c.id+'"><i>0'+(i+1)+'</i><b>'+esc(tcase(c.title).replace(/^BDGA /,""))+'</b><small>'+esc(c.id==="sampler"?t("Free with an account"):t(c.sub))+'</small></button>'}).join("")+'</nav>'+
+  '<nav class="mvstrip" aria-label="'+t("Apps")+'">'+tools.map(function(c,i){return '<button data-id="'+c.id+'"><span class="mvth"><img alt="" loading="lazy" decoding="async" src="'+c.cover.replace("img/","img/thumb/")+'"></span><i>0'+(i+1)+'</i><b>'+esc(tcase(c.title).replace(/^BDGA /,""))+'</b><small>'+esc(c.id==="sampler"?t("Free with an account"):t(c.sub))+'</small></button>'}).join("")+'</nav>'+
   '<section class="mvinfo"><span class="bcsheen" aria-hidden="true"></span><div class="mvihd"><p class="mbk">'+t("Good to know")+'</p><h2 class="mvih">'+t("Everything about the membership,")+' <em>'+t("in six lines.")+'</em></h2></div><ol class="mvlist">'+
    [["What’s included",t("Seven apps:")+' '+tools.map(function(c){return esc(tcase(c.title).replace(/^BDGA /,""))}).join(", ")+'. '+t("The Sampler is free with any account; the other six open with the membership.")],
     ["How you pay",t("On Wompi, never on this site: card, Nequi, PSE or Bancolombia. We never see your card details.")],
