@@ -172,3 +172,7 @@ html .bm-p .bm-ac.on{border-radius:10px}
 .gph img{border-radius:var(--r)}
 #gvbtn,#gvmenu{border-radius:10px}
 .strip img{border-radius:8px}
+/* Collective: el manifiesto en Cormorant Garamond recta; la cursiva solo resalta una frase */
+.ab-man p{font-family:"Cormorant Garamond","Cormorant",serif!important;font-style:normal;font-weight:400}
+.ab-man p .w.i{font-family:var(--f-i);font-style:italic;font-weight:300}
+.ab-rd{text-transform:none}
