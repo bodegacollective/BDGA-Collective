@@ -181,3 +181,28 @@ html .bm-p .bm-ac.on{border-radius:10px}
 .ab-man2 p{font-size:clamp(22px,2.4vw,38px)!important;line-height:1.3;max-width:24em}
 .ab-man .w{opacity:.18}
 .ab-rt{font-family:"Cormorant Garamond","Cormorant",serif!important;font-style:normal;font-weight:400;font-size:clamp(40px,6.4vw,96px);letter-spacing:-.015em}
+
+/* ── Celular: zonas seguras del iPhone (notch y barra de estado) y nada se sale de lado ── */
+html,body{overflow-x:clip}
+@supports not (overflow:clip){body{overflow-x:hidden}}
+header.hd{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(clamp(12px,2vw,28px),env(safe-area-inset-left,0px));padding-right:max(clamp(12px,2vw,28px),env(safe-area-inset-right,0px))}
+.lbx{top:max(8px,env(safe-area-inset-top,0px))}
+.evzoom{padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.bm-ov{padding-top:env(safe-area-inset-top,0px)}
+
+/* ── Fondo 1: grano de película que se mueve (como una proyección) ── */
+html[data-theme="dark"] body::after{inset:0;background-size:180px 180px;animation:bcGrain 1s steps(6) infinite}
+html:not([data-theme="dark"]) body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;animation:bcGrain 1s steps(6) infinite}
+@keyframes bcGrain{0%{background-position:0 0}17%{background-position:-37px 21px}33%{background-position:52px -44px}50%{background-position:-18px 63px}67%{background-position:71px 9px}83%{background-position:-60px -30px}100%{background-position:0 0}}
+
+/* ── Fondo 2: luz tenue que sigue el cursor (hero de la membresía y manifiestos; no en celular) ── */
+.mvh,.ab-man{position:relative;isolation:isolate}
+.mvh::before,.ab-man::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s ease;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--ink) 7%,transparent),transparent 70%)}
+.bc-glow::before{opacity:1}
+@media (hover:none),(pointer:coarse){.mvh::before,.ab-man::before{display:none}}
+@media (prefers-reduced-motion:reduce){html body::after{animation:none!important}.mvh::before,.ab-man::before{display:none}}
+html[data-theme="dark"] .mvh::before,html[data-theme="dark"] .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(218,220,223,.075),transparent 70%)}
+html:not([data-theme="dark"]) .mvh::before,html:not([data-theme="dark"]) .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.85),transparent 70%)}
