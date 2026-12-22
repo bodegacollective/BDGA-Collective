@@ -59,7 +59,7 @@ h1{font-weight:600}
 .ab-man p{font-weight:300}
 
 /* ---- Etiquetas: Geist Mono, mayúsculas, aire ---- */
-.gmeta dt,.gph figcaption,.lbc,.elh,.evtop,.evsec h3,.evcdate i,.evcv,.ups h3 em,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
+.gmeta dt,.gph figcaption,.lbc,.evtop,.evsec h3,.evcdate i,.evcv,.ups h3 em,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
 .itile .itop{font-size:11px;text-transform:uppercase;color:rgba(218,220,223,.8)}
 .gmeta dt,.gph figcaption{color:var(--mute)}
 
@@ -149,7 +149,6 @@ html .bm-menu button{text-transform:none}
 .evcplus{background:#DADCDF;color:#0D0E10}
 .evco{background:rgba(13,14,16,.94);color:#DADCDF}
 .evcat,html[data-theme="dark"] .evcat,.evco .evcat{border-radius:999px;font-family:var(--f-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
-.elh{border-bottom-color:var(--line)}
 html:not([data-theme="dark"]) header.hd{background:rgba(13,14,16,.95)}
 
 /* Esquinas redondeadas en toda la página (mismo radio que la Shop y las tarjetas): botones 12px, tarjetas e imágenes var(--r)/14px */
@@ -259,12 +258,12 @@ html:not([data-theme="dark"]) #bcglow{background:radial-gradient(closest-side,rg
 @media (hover:none),(pointer:coarse){#bcglow{display:none}}
 @media (prefers-reduced-motion:reduce){#bcglow{display:none}}
 /* Cromado: cursivas del pie y etiquetas pequeñas de las demás páginas */
-.ft-nav span,.elh span:first-child,.evtop,.evsec h3,.lgs h3,.lgn,.itile .itop span{
+.ft-nav span,.evtop,.evsec h3,.lgs h3,.lgn,.itile .itop span{
   background-image:linear-gradient(110deg,transparent 38%,var(--chs) 50%,transparent 62%),var(--chv);background-size:260% 100%,100% 100%;background-repeat:no-repeat;
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:bcChrome 7s ease-in-out infinite}
 .itile .itop span{--chs:rgba(255,255,255,.95);--chv:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%)}
 .ft-nav button:hover span,.ft-nav button:focus-visible span{background:none;-webkit-text-fill-color:currentColor;color:inherit;animation:none}
-@media (prefers-reduced-motion:reduce){.ft-nav span,.elh span:first-child,.evtop,.evsec h3,.lgs h3,.lgn,.itile .itop span{animation:none}}
+@media (prefers-reduced-motion:reduce){.ft-nav span,.evtop,.evsec h3,.lgs h3,.lgn,.itile .itop span{animation:none}}
 
 /* Luz del cursor también en las secciones invertidas (grafito en tema oscuro, oscuras en tema claro) */
 html .mvinfo::before,html[data-theme="dark"] .ab-man.ab-con::before,html:not([data-theme="dark"]) .ab-man.ab-con::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.07),transparent 70%)}
@@ -399,3 +398,87 @@ html:not([data-theme="dark"]) .mvth{box-shadow:0 14px 24px -18px rgba(13,14,16,.
 .mvstrip button.lk .mvth img{filter:grayscale(.55) brightness(.78)}
 .mvstrip button.lk:hover .mvth img{filter:none}
 @media (prefers-reduced-motion:reduce){.mvth img{transition:none}}
+
+/* ══ Eventos · Agenda ══
+   Cabecera y filtros como el Archivo de la Galería; el próximo evento en grande y filas tipo programa de sala. */
+.evag{padding:clamp(4px,2.4vw,40px) clamp(0px,1.8vw,24px) clamp(40px,6vw,96px)}
+.evnone{margin:clamp(28px,3.4vw,44px) 0 0;font:400 clamp(18px,1.6vw,22px)/1.4 "Cormorant Garamond",serif;color:var(--mute)}
+/* destacado */
+.evfeat{position:relative;display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(28px,3.4vw,44px);padding:clamp(20px,2.4vw,32px);border-radius:var(--r);background:var(--t2);outline:1px solid var(--line);outline-offset:-1px;cursor:pointer;isolation:isolate;overflow:hidden}
+.evfeat[hidden]{display:none}
+.evfp{aspect-ratio:4/5;border-radius:12px;overflow:hidden;box-shadow:0 34px 60px -30px rgba(0,0,0,.9),0 4px 12px -4px rgba(0,0,0,.5)}
+.evfp>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.evfp .evposter{height:100%;border-radius:0;box-shadow:none}
+.evfi{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.evfk{display:flex;gap:14px;margin:0;font:400 10px/1 var(--f-m);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.evfk span:first-child{background:var(--chv);-webkit-background-clip:text;background-clip:text;color:transparent}
+.evfi h2{margin:0;font:400 clamp(44px,5.6vw,88px)/.95 "Cormorant Garamond",serif;letter-spacing:-.02em;color:var(--ink)}
+.evfs{margin:0;font:400 clamp(15px,1.3vw,18px)/1.4 var(--f-s);color:var(--mute)}
+.evfl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;width:100%;margin:12px 0 8px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.evfl dt{font:400 10px/1 var(--f-m);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.evfl dd{margin:8px 0 0;font:400 15px/1.35 var(--f-s);color:var(--ink)}
+html .evfeat .evfgo{width:min(320px,100%);justify-content:space-between}
+@media (hover:hover){.evfeat:hover .evfp>img{transform:scale(1.04)}}
+/* filas */
+.evrows{margin-top:clamp(28px,3.4vw,44px);border-top:1px solid var(--line)}
+.evr{position:relative;display:grid;grid-template-columns:clamp(70px,8vw,110px) minmax(0,1fr) minmax(0,.8fr) 28px;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(20px,2.4vw,30px) clamp(4px,1vw,14px);border-bottom:1px solid var(--line);cursor:pointer;isolation:isolate;transition:background .4s}
+.evr[hidden]{display:none}
+.evr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--t3),transparent 80%);opacity:0;transition:opacity .5s}
+.evrd{display:flex;align-items:flex-end;gap:10px}
+.evrd b{font:300 clamp(40px,4.4vw,64px)/.85 var(--f-s);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.evrd span{padding-bottom:2px;font:400 10px/1.5 var(--f-m);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.evrm{display:flex;flex-direction:column;gap:8px;min-width:0}
+.evrk{font:400 10px/1 var(--f-m);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.evrm h2{margin:0;font:400 clamp(28px,3vw,44px)/1 "Cormorant Garamond",serif;letter-spacing:-.015em;color:var(--ink);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.evrm p{margin:0;font:400 14px/1.4 var(--f-s);color:var(--mute)}
+.evrx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font:400 14px/1.35 var(--f-s);color:var(--ink)}
+.evrx small{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+.evra{font-size:16px;line-height:0;opacity:.4;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s}
+.evrf{position:absolute;z-index:3;top:50%;left:var(--fx,70%);width:clamp(120px,11vw,170px);aspect-ratio:4/5;border-radius:10px;overflow:hidden;pointer-events:none;box-shadow:0 30px 50px -20px rgba(0,0,0,.85);
+  opacity:0;transform:translate3d(-50%,-50%,0) rotate(-3deg) scale(.86);transition:opacity .35s,transform .6s cubic-bezier(.16,1,.3,1)}
+.evrf img{display:block;width:100%;height:100%;object-fit:cover}
+.evr.evpast .evrd b,.evr.evpast .evrm h2{color:var(--mute)}
+@media (hover:hover){
+  .evr:hover::before{opacity:1}
+  .evr:hover .evrm h2{transform:translateX(8px)}
+  .evr:hover .evra{opacity:1;transform:translate(3px,-3px)}
+  .evr:hover .evrf{opacity:1;transform:translate3d(-50%,-50%,0) rotate(-3deg) scale(1)}
+}
+@media (max-width:820px){
+  .evfeat{grid-template-columns:1fr;padding:16px}
+  .evfp{max-width:420px}
+  .evr{grid-template-columns:64px minmax(0,1fr) 20px;gap:16px}
+  .evrx{grid-column:2/3;grid-row:2;grid-template-columns:1fr 1fr;font-size:13px}
+  .evra{grid-column:3;grid-row:1}
+  .evrf{display:none}
+}
+
+/* ══ Póster tipográfico (sin flyer): la B del logo, título en serif, fecha grande ══ */
+.evposter.evph{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:clamp(20px,2.2vw,30px);isolation:isolate;overflow:hidden;
+  background:radial-gradient(90% 60% at 30% 0%,rgba(255,255,255,.07),transparent 60%),linear-gradient(180deg,#17181B,#0C0D0F);color:#E6E7EA;text-align:left}
+.evphb{position:absolute;z-index:-1;top:6%;bottom:6%;right:-18%;aspect-ratio:502/572;-webkit-mask:url(../img/bodega-b.svg) center/contain no-repeat;mask:url(../img/bodega-b.svg) center/contain no-repeat;
+  background:linear-gradient(160deg,#fff 0%,#8d9096 38%,#f4f5f7 52%,#6e7177 70%,#d9dbdf 100%);opacity:.07}
+.evpht{display:flex;justify-content:space-between;gap:12px;font:400 10px/1 var(--f-m);letter-spacing:.22em;text-transform:uppercase;color:rgba(230,231,234,.6)}
+.evph .evpht .evcat{opacity:1;font:inherit;letter-spacing:inherit;color:inherit}
+.evposter.evph b{display:block;font:400 clamp(40px,4.6vw,68px)/.95 "Cormorant Garamond",serif;letter-spacing:-.02em;color:#F2F3F5}
+.evphd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.evphd strong{font:300 clamp(56px,6vw,92px)/.8 var(--f-s);letter-spacing:-.05em;color:#F2F3F5}
+.evphd>span{flex:1;padding-bottom:4px;font:400 10px/1.6 var(--f-m);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,231,234,.65)}
+.evphd em{font:400 10px/1.6 var(--f-m);font-style:normal;letter-spacing:.2em;text-transform:uppercase;text-align:right;color:rgba(230,231,234,.65)}
+
+/* ══ Detalle: «Sobre el evento» en metal satinado (como «Para saber») y «Más eventos» ══ */
+html .e2body{position:relative;isolation:isolate;overflow:hidden;--bg:#15161A;--ink:#E8E9EC;--mute:#9A9DA4;--line:#2C2E34;border-top:0;padding-left:clamp(16px,3.4vw,52px);padding-right:clamp(16px,3.4vw,52px);color:var(--ink);
+  background:linear-gradient(90deg,transparent 4%,rgba(255,255,255,.16) 28%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.16) 72%,transparent 96%) top/100% 1px no-repeat,
+    radial-gradient(90% 70% at 50% -10%,rgba(255,255,255,.065),transparent 60%),linear-gradient(180deg,#1A1B1F 0%,#141518 55%,#111215 100%)}
+.e2body>.bcsheen{position:absolute;top:-10%;bottom:-10%;left:0;width:min(46vw,640px);z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.025) 30%,rgba(255,255,255,.075) 48%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.075) 52%,rgba(255,255,255,.025) 70%,transparent 100%);
+  transform:translate3d(-110%,0,0) skewX(-14deg);will-change:transform;animation:bcSheen 11s cubic-bezier(.65,0,.35,1) 1.2s infinite}
+@media (prefers-reduced-motion:reduce){.e2body>.bcsheen{display:none}}
+.e2more{padding:clamp(48px,6vw,90px) clamp(16px,3.4vw,52px) clamp(40px,5vw,72px)}
+.e2more .e2all{padding:0;border:0;background:none;cursor:pointer;transition:color .3s}
+.e2more .e2all:hover{color:var(--ink)}
+.e2more .evrows{margin-top:0;border-top:0}
+.evfi h2,.evrm h2,.evposter.evph b{text-transform:none}
+html .evph .evpht .evcat{padding:0;border:0;border-radius:0;background:none;color:inherit}
+html .e2body{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);box-sizing:border-box}
+@media (max-width:820px){.evr{grid-template-columns:54px minmax(0,1fr) 20px}.evrd{flex-direction:column;align-items:flex-start;gap:6px}.evrd b{font-size:40px}.evrd span br{display:none}.evrd span{white-space:nowrap}}
