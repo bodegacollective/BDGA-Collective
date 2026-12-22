@@ -793,6 +793,7 @@ a.e2row:hover b{text-decoration-color:var(--ink)}
 .updz{all:unset;box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;padding:16px}
 .updz b{font:300 54px/1 "Helvetica Neue",Arial,sans-serif}.updz span{font-size:15px;font-weight:600}.updz small{font-size:12px;opacity:.6}
 .upimg{position:absolute;inset:0}.upimg img{width:100%;height:100%;object-fit:cover;display:block}
+.upbgw{margin-top:18px}.upbg{width:min(360px,100%);aspect-ratio:16/9;border:1px dashed var(--ink);position:relative;overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,var(--bg))}.upbgi{position:absolute;inset:0}.upbgi img{width:100%;height:100%;object-fit:cover;display:block}
 .upact{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:8px}
 .upact button{flex:1;padding:8px;border:1px solid #000;background:#fff;color:#000;font:inherit;font-size:13px;cursor:pointer}
 .upwarn{position:absolute;left:0;right:0;top:0;margin:0;padding:6px 8px;background:#f0b84a;color:#000;opacity:1;font-size:11px}
@@ -1100,6 +1101,7 @@ button{text-transform:capitalize}
 <div id="cartmsg" role="status"></div>
 <script src="js/bdga-ring.js"></script>
 <script src="js/bdga-faq.js"></script>
+<script src="js/bdga-agenda.js"></script>
 <script src="js/bdga-shop.js"></script>
 <script>
 /* Rutas: direcciones limpias (/shop/<id>, /events/<id>, /gallery/<id>…). Por dentro cada sección
@@ -1280,7 +1282,7 @@ function xMin(x){var m=evTm(x);if(m==null)return"";var h=Math.floor(m/60),n=m%60
 var uS=null,uMode="card";
 var UCATS=["Graffiti","Music","Film","Party","Market","Workshop","Exhibition"];
 function uDoc(){
-  var d=uS;return{title:d.title.trim(),sub:d.sub.trim(),cat:d.cat.trim(),date:d.date,start:d.start,end:d.end,venue:d.venue.trim(),city:d.city.trim(),price:d.free?"Free entry":d.price.trim(),flyer:d.flyer,fmt:d.fmt.trim(),desc:d.desc.trim(),lineup:d.lineup.slice()}
+  var d=uS;return{title:d.title.trim(),sub:d.sub.trim(),cat:d.cat.trim(),date:d.date,start:d.start,end:d.end,venue:d.venue.trim(),city:d.city.trim(),price:d.free?"Free entry":d.price.trim(),flyer:d.flyer,bg:d.bg||"",fmt:d.fmt.trim(),desc:d.desc.trim(),lineup:d.lineup.slice()}
 }
 function uEvent(){var d=uDoc(),e=evNorm(uS.id||"preview",d);if(!d.date)e.nodate=true;if(!e.title)e.title=t("Event title");return e}
 function uPreview(){var P=$("upcard");if(!P)return;P.innerHTML=evCardHtml(uEvent(),uMode==="hover"?"evforce":"");P.firstChild.removeAttribute("tabindex");tr()}
@@ -1290,6 +1292,10 @@ function uFly(){
   var F=$("upfly");
   F.innerHTML=uS.busy?'<div class="updz"><span>'+t("Uploading…")+'</span></div>':uS.flyer?'<div class="upimg"><img src="'+esc(evFly(uS.flyer))+'" alt=""></div><div class="upact"><button type="button" data-a="rep">'+t("Replace")+'</button><button type="button" data-a="rm">'+t("Remove")+'</button></div>'+(uS.warn?'<p class="uphint upwarn">'+t("This image isn’t 4:5, so it will be cropped on the card.")+'</p>':''):'<button type="button" class="updz" data-a="rep"><b>+</b><span>'+t("Add the flyer")+'</span><small>'+t("Click or drop an image here")+'</small></button>';
 }
+function uBg(){
+  var F=$("upbg");if(!F)return;
+  F.innerHTML=uS.bgBusy?'<div class="updz"><span>'+t("Uploading…")+'</span></div>':uS.bg?'<div class="upbgi"><img src="'+esc(evFly(uS.bg))+'" alt=""></div><div class="upact"><button type="button" data-a="rep">'+t("Replace")+'</button><button type="button" data-a="rm">'+t("Remove")+'</button></div>':'<button type="button" class="updz" data-a="rep"><b>+</b><span>'+t("Add a background")+'</span></button>';
+}
 function renderEvUp(h){
   var V=$("evup"),id=h.indexOf("edit-event-")===0?h.slice(11):null,ex=id?EVENTS.filter(function(x){return x.id===id})[0]:null;
   var head='<div class="dhead">'+backBtn()+'<div><h2>'+t(id?"Edit event":"Upload an event")+'</h2></div></div>',back=function(){$("back").onclick=function(){bcGo("account")}};
@@ -1298,11 +1304,11 @@ function renderEvUp(h){
   if(id&&!ex){V.innerHTML=head+(evLoaded?'<p class="empty">'+t("Event not found.")+'</p>':'');back();tr();return}
   if(ex&&!mine(ex.raw)){V.innerHTML=head+'<p class="empty">'+t("Only the person who uploaded this event can edit it.")+'</p>';back();tr();return}
   var r=ex?ex.raw:{},pr=typeof r.price==="string"?r.price:"";
-  uS={id:id,flyer:r.flyer||"",title:r.title||"",sub:r.sub||"",cat:r.cat||"",catOther:false,date:r.date||"",start:xMin(r.start),end:xMin(r.end),venue:r.venue||"",city:typeof r.city==="string"?r.city:"",free:!pr||/^free/i.test(pr),price:/^free/i.test(pr)?"":pr,fmt:typeof r.fmt==="string"?r.fmt:"",desc:typeof r.desc==="string"?r.desc:"",lineup:(r.lineup||[]).slice(),busy:false,warn:false};
+  uS={id:id,flyer:r.flyer||"",bg:r.bg||"",title:r.title||"",sub:r.sub||"",cat:r.cat||"",catOther:false,date:r.date||"",start:xMin(r.start),end:xMin(r.end),venue:r.venue||"",city:typeof r.city==="string"?r.city:"",free:!pr||/^free/i.test(pr),price:/^free/i.test(pr)?"":pr,fmt:typeof r.fmt==="string"?r.fmt:"",desc:typeof r.desc==="string"?r.desc:"",lineup:(r.lineup||[]).slice(),busy:false,warn:false};
   uMode="card";
   var req='<em class="req">'+t("required")+'</em>',opt='<em class="opt">'+t("optional")+'</em>';
   V.innerHTML=head+'<div class="up"><div class="upf" id="upf">'+
-   '<section class="ups"><h3><i>1</i>'+t("Flyer")+req+'</h3><div id="upfly" class="upfly" tabindex="0"></div><input id="upfi" type="file" accept="image/*" hidden><p class="uphint">'+t("Vertical image, 1080 × 1350 px (4:5). It’s the main picture of your event.")+'</p></section>'+
+   '<section class="ups"><h3><i>1</i>'+t("Flyer")+req+'</h3><div id="upfly" class="upfly" tabindex="0"></div><input id="upfi" type="file" accept="image/*" hidden><p class="uphint">'+t("Vertical image, 1080 × 1350 px (4:5). It’s the main picture of your event.")+'</p><div class="upl upbgw"><span>'+t("Background image")+opt+'</span><div id="upbg" class="upbg"></div><input id="upbi" type="file" accept="image/*" hidden><p class="uphint">'+t("Horizontal, 1920 × 1080 px. It fills the screen behind your card on the Events page. Without it, the flyer is used.")+'</p></div></section>'+
    '<section class="ups"><h3><i>2</i>'+t("What is it?")+'</h3><div class="upg"><label><span>'+t("Event name")+req+'</span><input id="uet" type="text" maxlength="80" placeholder="'+t("e.g. Muros Vivos")+'"></label><label><span>'+t("Short subtitle")+opt+'</span><input id="ues" type="text" maxlength="80" placeholder="'+t("e.g. Graffiti Jam")+'"></label></div><div class="upl"><span>'+t("Type of event")+req+'</span><div id="uecats" class="chips"></div><input id="ueco" type="text" maxlength="30" hidden placeholder="'+t("Write the type")+'"></div></section>'+
    '<section class="ups"><h3><i>3</i>'+t("When?")+'</h3><div class="upg upg3"><label><span>'+t("Date")+req+'</span><input id="ued" type="date"></label><label><span>'+t("Starts at")+opt+'</span><input id="uest" type="time"></label><label><span>'+t("Ends at")+opt+'</span><input id="ueen" type="time"></label></div></section>'+
    '<section class="ups"><h3><i>4</i>'+t("Where?")+'</h3><div class="upg"><label><span>'+t("Venue")+req+'</span><input id="uev" type="text" maxlength="80" placeholder="'+t("e.g. Bodega Yard")+'"></label><label><span>'+t("City")+opt+'</span><input id="ueci" type="text" maxlength="60" placeholder="'+t("e.g. Bogotá, Colombia")+'"></label></div></section>'+
@@ -1314,7 +1320,14 @@ function renderEvUp(h){
   var set=function(k,v){var el=$(k);if(el)el.value=v};
   set("uet",uS.title);set("ues",uS.sub);set("ued",uS.date);set("uest",uS.start);set("ueen",uS.end);set("uev",uS.venue);set("ueci",uS.city);set("uep",uS.price);set("uedsc",uS.desc);set("uefm",uS.fmt);set("ueco",uS.cat&&UCATS.indexOf(uS.cat)<0?uS.cat:"");
   var ent=function(){$("ueent").innerHTML='<button type="button" class="chip" data-f="1" aria-pressed="'+uS.free+'">'+t("Free entry")+'</button><button type="button" class="chip" data-f="0" aria-pressed="'+!uS.free+'">'+t("With a ticket or price")+'</button>';$("uepw").hidden=uS.free};
-  uFly();uCats();ent();uLine();uPreview();
+  uFly();uBg();uCats();ent();uLine();uPreview();
+  $("upbg").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.a==="rep")$("upbi").click();if(b.dataset.a==="rm"){uS.bg="";uBg()}};
+  $("upbi").onchange=async function(){var f=this.files&&this.files[0];this.value="";if(!f)return;
+    if(!/^image\//.test(f.type)){$("upmsg").textContent=t("Choose image files.");return}
+    if(!assets){$("upmsg").textContent=t("Image upload needs editor access.");return}
+    uS.bgBusy=true;uBg();$("upmsg").textContent="";
+    try{var r=await withTO(assets.upload(f),60000);uS.bg=r.id}catch(er){$("upmsg").textContent=t("Upload failed")+": "+(er&&(er.message||er.code)||"error")}
+    uS.bgBusy=false;uBg()};
   var P=V.querySelector(".up"),bad=function(el){if(el)el.classList.remove("bad")};
   var map={uet:"title",ues:"sub",ued:"date",uest:"start",ueen:"end",uev:"venue",ueci:"city",uep:"price",uedsc:"desc",uefm:"fmt"};
   P.addEventListener("input",function(e){var k=map[e.target.id];if(k){uS[k]=e.target.value;bad(e.target);uPreview()}if(e.target.id==="ueco"){uS.cat=e.target.value;uPreview()}});
@@ -1662,6 +1675,7 @@ function route(keep){
   if(cs)renderColl();
   if(ix)renderInteractive();
   if(ev)renderEvents();
+  if(!ev)document.body.classList.remove("agon");
   if(ed)renderEvent(h.slice(2));
   if(up){if(!keep||$("evup").dataset.built!==h)renderEvUp(h)}else $("evup").dataset.built="";
   if($("smpwrap")&&h!=="c-"+$("gallery").dataset.tool){smpFs(false);$("gallery").innerHTML="";$("gallery").dataset.tool=""}
@@ -1740,7 +1754,7 @@ var EVENTS=[],evLoaded=false;
 function evTm(x){if(typeof x==="number")return Math.round(x*60);var m=/^(\d{1,2}):(\d{2})/.exec(x||"");return m?(+m[1])*60+(+m[2]):null}
 function evFlyAdm(f){return !f?"":(/^(img\/|https:|\/|data:)/.test(f)?f:img(f))}
 function evFly(f){return !f||f==="img/ev-muros-vivos.jpg"?"":(/^(img\/|https:|\/|data:)/.test(f)?f:img(f))}
-function evNorm(id,d){var dt=String(d.date||"").split("-").map(Number);return{id:id,title:d.title||"",sub:d.sub||"",cat:d.cat||"",date:dt.length===3&&dt[0]?dt:[2099,1,1],start:evTm(d.start),end:evTm(d.end),venue:d.venue||"",city:d.city||"",price:d.price||"",flyer:evFly(d.flyer),fmt:d.fmt||"",desc:d.desc||"",lineup:Array.isArray(d.lineup)?d.lineup:[],raw:d}}
+function evNorm(id,d){var dt=String(d.date||"").split("-").map(Number);return{id:id,title:d.title||"",sub:d.sub||"",cat:d.cat||"",date:dt.length===3&&dt[0]?dt:[2099,1,1],start:evTm(d.start),end:evTm(d.end),venue:d.venue||"",city:d.city||"",price:d.price||"",flyer:evFly(d.flyer),bg:evFly(d.bg),fmt:d.fmt||"",desc:d.desc||"",lineup:Array.isArray(d.lineup)?d.lineup:[],raw:d}}
 function evL(o){if(!o)return"";return typeof o==="string"?o:(o[lang==="es"?"es":"en"]||o.en||"")}
 function evDate(e){var d=new Date(e.date[0],e.date[1]-1,e.date[2]);return d.toLocaleDateString(lang==="es"?"es-CO":"en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"})}
 function evHr(m){if(m==null)return"";var h=Math.floor(m/60),n=m%60,z=(n<10?"0":"")+n;if(lang==="es")return h+":"+z;var a=h>=12?"PM":"AM",x=h%12||12;return x+(n?":"+z:"")+" "+a}
@@ -1759,7 +1773,7 @@ function evCardHtml(e,cls){
     '<div class="evcb"><h2>'+esc(e.title)+'</h2><p>'+(e.nodate?'':esc(evP(e,{weekday:"short",month:"short",day:"numeric"}).replace(/\./g,"")))+(e.venue?(e.nodate?'':' · ')+esc(e.venue):'')+(e.past?' · '+t("Past"):'')+'</p></div></article>'}
 /* Agenda: encabezado con filtros, el próximo evento destacado y filas tipo programa de sala
    (el flyer aparece al pasar el cursor). Escala a muchos eventos. evCardHtml queda para la vista previa del panel. */
-try{Object.assign(Z.es,{"Agenda":"Agenda","Where Bodega happens in person.":"Donde Bodega pasa en persona.","Next up":"Lo próximo","Past events":"Pasados","upcoming":"próximos","past":"pasados","Nothing on the calendar right now. Here's what already happened.":"Por ahora no hay nada en el calendario. Esto es lo que ya pasó.","More events":"Más eventos"})}catch(e){}
+try{Object.assign(Z.es,{"Agenda":"Agenda","Where Bodega happens in person.":"Donde Bodega pasa en persona.","Next up":"Lo próximo","Past events":"Pasados","upcoming":"próximos","past":"pasados","Nothing on the calendar right now. Here's what already happened.":"Por ahora no hay nada en el calendario. Esto es lo que ya pasó.","More events":"Más eventos","Background image":"Imagen de fondo","Add a background":"Agregar un fondo","Horizontal, 1920 × 1080 px. It fills the screen behind your card on the Events page. Without it, the flyer is used.":"Horizontal, 1920 × 1080 px. Llena la pantalla detrás de tu tarjeta en la página de Eventos. Si no la subes, se usa el flyer.","Move over the card to clear the glass · scroll or use the arrows":"Pasa el cursor por la tarjeta para aclarar el vidrio · desliza o usa las flechas","Upcoming":"Próximos","Next":"Siguiente","Previous":"Anterior"})}catch(e){}
 function evPad(n){return(n<10?"0":"")+n}
 function evPh(e){return '<span class="evphb" aria-hidden="true"></span><span class="evpht"><span class="evcat">'+esc(t(e.cat||"Event"))+'</span><span>Nº '+evPad(Math.max(1,EVENTS.indexOf(e)+1))+'</span></span><b>'+esc(e.title)+'</b>'+
   '<span class="evphd">'+(e.nodate?'':'<strong>'+evP(e,{day:"numeric"})+'</strong><span>'+esc(evP(e,{month:"long"}))+'<br>'+e.date[0]+'</span>')+'<em>'+esc(e.venue||"")+(e.city?'<br>'+esc(evL(e.city)):'')+'</em></span>'}
@@ -1770,7 +1784,17 @@ function evRow(e){
    '<div class="evrm"><span class="evrk">'+esc(t(e.cat||"Event"))+(e.past?' · '+t("Past"):'')+'</span><h2>'+esc(e.title)+'</h2>'+(e.sub?'<p>'+esc(e.sub)+'</p>':'')+'</div>'+
    '<div class="evrx">'+(e.venue?'<span>'+esc(e.venue)+(e.city?'<small>'+esc(evL(e.city))+'</small>':'')+'</span>':'')+'<span>'+(e.start!=null?esc(evTime(e)):'')+(e.price?'<small>'+esc(evL(e.price))+'</small>':'')+'</span></div>'+
    '<span class="evra" aria-hidden="true">'+ARR_UR+'</span>'+fl+'</article>'}
+function evAgenda(){
+  var C=$("events");
+  if(!window.BDGAAgenda||!BDGAAgenda.ok()||!EVENTS.length)return false;
+  var L=EVENTS.map(function(e){var nd=e.nodate||e.date[0]===2099;return{id:e.id,title:e.title,sub:e.sub,cat:t(e.cat||"Event"),past:!!e.past,
+    day:nd?"":String(evP(e,{day:"numeric"})),mon:nd?"":evP(e,{month:"long"}).replace(".",""),wd:nd?"":evP(e,{weekday:"long"}).replace(".","")+" · "+e.date[0],
+    time:evTime(e),venue:e.venue?e.venue+(e.city?" · "+evL(e.city):""):"",price:e.price?t(evL(e.price)):"",bg:e.bg||e.flyer||""}});
+  return BDGAAgenda.mount(C,{events:L,t:t,open:function(id){bcGo("e-"+id)}});
+}
 function renderEvents(){
+  document.body.classList.toggle("agon",false);
+  if(evAgenda()){document.body.classList.add("agon");window.scrollTo(0,0);return}
   var C=$("events"),U=EVENTS.filter(function(e){return !e.past}),P=EVENTS.filter(function(e){return e.past}),nx=U[0];
   var feat=nx?'<article class="evfeat mbx" data-cur="View" tabindex="0" data-id="'+esc(nx.id)+'">'+
     '<div class="evfp">'+(nx.flyer?'<img alt="'+esc(nx.title)+'" src="'+esc(nx.flyer)+'">':'<div class="evposter evph">'+evPh(nx)+'</div>')+'</div>'+
