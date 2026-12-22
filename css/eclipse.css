@@ -861,7 +861,8 @@ html:not([data-theme="dark"]) .fxsh{--fxs:#9a9da3}
 @media (prefers-reduced-motion:reduce){.fxsh{animation:none;background:none;-webkit-text-fill-color:currentColor}.fxsh *{-webkit-text-fill-color:currentColor}}
 
 /* =====================================================================
-   Homepage (/): manifiesto, galería y colectivo (js/bdga-home.js).
+   Homepage (/): portada de mercurio (js/bdga-mercury.js), manifiesto, galería y
+   colectivo (js/bdga-home.js).
    Misma tipografía que el resto del sitio: titulares en Cormorant Garamond
    recta, etiquetas en Geist Mono, texto en Geist.
    ===================================================================== */
@@ -872,6 +873,16 @@ html:not([data-theme="dark"]) .fxsh{--fxs:#9a9da3}
 .hm .ar{flex:none;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .hm-lk:hover .ar,.hm-tw:hover .ar{transform:translate(3px,-3px)}
 .hm-h,.hm-big,.hm-tw b{font-family:"Cormorant Garamond","Times New Roman",serif;font-style:normal;font-weight:400;text-transform:none}
+
+/* Portada: mercurio sobre blanco puro (claro) o negro puro (oscuro), con BODEGA en
+   cromo con las letras del logo; sin foto y sin texto */
+.hm-hero{position:relative;height:clamp(480px,calc(100svh - var(--hdh,68px)),1000px);overflow:hidden;isolation:isolate;background:#fff;border-bottom:1px solid var(--line);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html[data-theme="dark"] .hm-hero{background:#000}
+.mc-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* sin WebGL: la misma palabra en cromo con CSS */
+.mc-wm{position:absolute;left:50%;top:50%;width:min(44%,720px,240svh);aspect-ratio:916/152;transform:translate(-50%,-50%);
+  -webkit-mask:url(../img/bodega-word.svg) center/100% 100% no-repeat;mask:url(../img/bodega-word.svg) center/100% 100% no-repeat;
+  background-image:linear-gradient(110deg,transparent 38%,var(--chs) 50%,transparent 62%),var(--chv);background-size:260% 100%,100% 100%;background-repeat:no-repeat;animation:bcChrome 7s ease-in-out infinite}
 
 /* Manifiesto */
 .hm-man{padding:clamp(80px,11vw,180px) var(--hp) clamp(60px,8vw,120px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:end;border-bottom:1px solid var(--line)}
@@ -920,6 +931,7 @@ body.hmon .banner{display:none}
   .hm-man{grid-template-columns:1fr}
 }
 @media (max-width:820px){
+  .mc-wm{width:min(74%,520px)}
   .hm-chh{grid-template-columns:1fr}
   .hm-st{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
   .hm-three{grid-template-columns:1fr}
@@ -927,7 +939,7 @@ body.hmon .banner{display:none}
   .hm-tw b{margin-top:16px}
 }
 @media (prefers-reduced-motion:reduce){
-  .hm-track{animation:none}
+  .hm-track,.mc-wm{animation:none}
 }
 
 /* Pie en celular: más corto (logo y botón en una fila, menú en dos columnas, datos esenciales).
