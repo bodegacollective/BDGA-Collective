@@ -14,7 +14,7 @@
 
   var FS = [
     "precision highp float;varying vec2 v;",
-    "uniform sampler2D tA,tB,tM;uniform vec2 res,aA,aB,vc;uniform vec4 card;uniform float mixT,tm,ag,rad,hasM;",
+    "uniform sampler2D tA,tB,tM;uniform vec2 res,aA,aB,vc;uniform vec4 card;uniform float mixT,tm,ag,rad,hasM,ga;",
     "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
     "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}",
     "float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+1.7;a*=.5;}return s;}",
@@ -32,9 +32,9 @@
     " vec3 outc=col*dim;",
     // la tarjeta (en píxeles, origen abajo a la izquierda)
     " vec2 c=card.xy+card.zw*.5;vec2 lp=px-c;float sd=sdr(lp,card.zw*.5,rad);",
-    " float sh=(1.-smoothstep(0.,60.,sdr(lp+vec2(0.,18.),card.zw*.5,rad)))*.55;",
+    " float sh=(1.-smoothstep(0.,60.,sdr(lp+vec2(0.,18.),card.zw*.5,rad)))*.55*ga;",
     " outc*=1.-sh*step(0.,sd);",
-    " if(sd>1.5){gl_FragColor=vec4(outc,1.);return;}",
+    " if(sd>1.5||ga<.004){gl_FragColor=vec4(outc,1.);return;}",
     " vec2 cu=lp/card.zw+.5;",                      // 0..1 dentro de la tarjeta (y hacia arriba)
     " float t=tm*.06*(1.+ag*3.);",
     " vec2 w=cu*vec2(2.6,3.4);w+=vec2(fb(w+vec2(t,0.)),fb(w-vec2(0.,t)+4.))*(1.1+ag*.8);",
@@ -58,7 +58,7 @@
     " cc*=lg;cc=cc/(1.+cc*.4)*1.25;",
     // canto de cromo
     " float rim=1.-smoothstep(0.,2.2,abs(sd));cc+=rim*mix(.14,.38,smoothstep(.2,1.,cu.y));",
-    " float a=1.-smoothstep(-1.,1.,sd);",
+    " float a=(1.-smoothstep(-1.,1.,sd))*ga;",
     " gl_FragColor=vec4(mix(outc,cc,a),1.);}"
   ].join("\n");
 
@@ -108,7 +108,7 @@
 
   function build(C, o, mode) {
     var DET = mode === "detail";
-    var st = { C: C, o: o, mode: mode, list: [], cur: 0, raf: 0, mixT: 1, ag: 0, last: 0, wheel: 0, lock: 0, filter: "" };
+    var st = { C: C, o: o, mode: mode, list: [], cur: 0, raf: 0, mixT: 1, ag: 0, gl: 1, glT: 1, last: 0, wheel: 0, lock: 0, filter: "" };
     var X = document.createElement("div"); X.className = DET ? "ag agd" : "ag";
     var CH = function (d) { return '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + (d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' };
     var BG = '<div class="agbg" aria-hidden="true"><img class="agb" alt=""><img class="agb" alt=""></div>';
@@ -165,7 +165,7 @@
     if (g && window.IntersectionObserver) { var vio = new IntersectionObserver(function (es) { st.off = !es[es.length - 1].isIntersecting; if (!st.off) kick() }); vio.observe(cv); st.vio = vio }
     function frame(ts) {
       st.raf = 0; if (!X.isConnected || C.hidden || !slotR || st.lost || document.hidden || st.off) return;
-      var busy = LITE || st.mixT < 1 || st.melt || st.ag > .02 || ts < (st.until || 0);
+      var busy = LITE || st.mixT < 1 || st.gl !== st.glT || st.melt || st.ag > .02 || ts < (st.until || 0);
       if (!busy && !RM && st.last && ts - st.last < 48) { st.raf = requestAnimationFrame(frame); return }
       var dt = st.last ? Math.min((ts - st.last) / 1000, .05) : 1 / 60; st.last = ts;
       if (LITE) {
@@ -175,18 +175,20 @@
         return;
       }
       if (st.mixT < 1) st.mixT = Math.min(1, st.mixT + dt * 1.1);
+      /* el vidrio del lienzo se apaga mientras las tarjetas se mueven y vuelve cuando la nueva queda quieta */
+      if (st.gl < st.glT) st.gl = Math.min(st.glT, st.gl + dt * 2.4); else if (st.gl > st.glT) st.gl = Math.max(st.glT, st.gl - dt * 6);
       st.ag += ((st.agT || 0) - st.ag) * Math.min(1, dt * 3); st.agT = Math.max(0, (st.agT || 0) - dt * .8);
       if (st.melt) { refreeze(Math.min(.2, dt * (RM ? 3 : .9))); st.meltT = (st.meltT || 0) + dt; if (st.meltT > 5) { st.melt = 0; st.meltT = 0 } }
       /* la máscara solo se vuelve a subir si cambió */
       if (st.mDirty) { g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, TM); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, M); st.mDirty = false }
       g.uniform2f(U("res"), cv.width, cv.height);
       g.uniform4f(U("card"), slotR.x * dpr, (Hh - slotR.y - slotR.h) * dpr, slotR.w * dpr, slotR.h * dpr);
-      g.uniform1f(U("rad"), 22 * dpr); g.uniform1f(U("hasM"), 1);
+      g.uniform1f(U("rad"), 22 * dpr); g.uniform1f(U("hasM"), 1); g.uniform1f(U("ga"), st.gl);
       g.uniform2f(U("vc"), (slotR.x + slotR.w / 2) / W, 1 - (slotR.y + slotR.h * .5) / Hh + .02);
       g.uniform2f(U("aA"), aA[0] / (W / Hh), 1); g.uniform2f(U("aB"), aB[0] / (W / Hh), 1);
       g.uniform1f(U("mixT"), st.mixT); g.uniform1f(U("tm"), RM ? 7 : ts / 1000); g.uniform1f(U("ag"), RM ? 0 : st.ag);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
-      if (!RM || st.mixT < 1 || st.melt) st.raf = requestAnimationFrame(frame);
+      if (!RM || st.mixT < 1 || st.melt || st.gl !== st.glT) st.raf = requestAnimationFrame(frame);
     }
 
     function setBg(e) {
@@ -227,11 +229,19 @@
       });
       if (now) requestAnimationFrame(function () { [].forEach.call(deck.querySelectorAll(".agk.now"), function (k) { k.classList.remove("now") }) });
     }
+    /* Al cambiar de evento cada tarjeta se mueve entera: el vidrio fijo del lienzo se apaga y la
+       tarjeta del centro lleva su propio vidrio (clase .mv) hasta llegar; luego vuelve el del lienzo. */
+    function moving(ms) {
+      if (LITE) return;
+      X.classList.add("mv"); st.glT = 0; clearTimeout(st.mvT);
+      st.mvT = setTimeout(function () { X.classList.remove("mv"); st.glT = 1; kick() }, RM ? 250 : ms);
+      kick();
+    }
     function go(i, quiet) {
       var N = st.list.length; if (!N) return;
       if (DET) { if (i >= 0 && i < N && i !== st.cur) st.o.go(st.list[i].id); return }
       i = Math.max(0, Math.min(N - 1, i)); if (i === st.cur && !quiet) return;
-      st.cur = i; layout(); setBg(st.list[i]); st.agT = 1.2; refreeze(1); st.melt = 0;
+      moving(720); st.cur = i; layout(); setBg(st.list[i]); st.agT = 1.2; refreeze(1); st.melt = 0;
       [].forEach.call(q(".agtk").children, function (b, j) { b.className = j === i ? "on" : "" });
       try { sessionStorage.setItem("bc-ag", st.list[i].id) } catch (x) {}
       kick();
@@ -250,7 +260,7 @@
       deck.insertAdjacentHTML("beforeend", cardHtml(e, i, N, t, st.o.rsvpLabel || t("RSVP")));
       var k = deck.querySelector(".agk"); k.removeAttribute("data-cur");
       try { sessionStorage.setItem("bc-ag", e.id) } catch (x) {}
-      if (!same && st.curId) { k.classList.add(i > prev ? "inR" : "inL"); setTimeout(function () { k.classList.remove("inR", "inL") }, 900) }
+      if (!same && st.curId) { moving(640); k.classList.add(i > prev ? "inR" : "inL"); setTimeout(function () { k.classList.remove("inR", "inL") }, 900) }
       layout(true);
       var P = q(".agp"); P.innerHTML = st.o.panel || ""; if (!same) P.scrollTop = 0;
       if (!same) { st.curId = e.id; setBg(e); st.agT = 1.2; refreeze(1); st.melt = 0 }
@@ -327,7 +337,7 @@
 
   /* Se llama al entrar a Eventos (lista) o a un evento (detalle), y cada vez que cambian
      los eventos o el idioma. Cada modo guarda su lienzo y lo reutiliza. */
-  function dispose(s) { s.dead = true; if (s.ro) s.ro.disconnect(); if (s.vio) s.vio.disconnect(); document.removeEventListener("keydown", s.key); cancelAnimationFrame(s.raf); free(s.g) }
+  function dispose(s) { s.dead = true; clearTimeout(s.mvT); if (s.ro) s.ro.disconnect(); if (s.vio) s.vio.disconnect(); document.removeEventListener("keydown", s.key); cancelAnimationFrame(s.raf); free(s.g) }
   function remount(s) { open(s.C, s.o, s.mode, true) }
   function gone(s) { return s.lost || !!(s.g && s.g.isContextLost()) }
   function wake() { ["list", "detail"].forEach(function (m) { var s = SS[m]; if (!s || !s.X.isConnected) return; if (gone(s)) { remount(s); return } s.size(); s.kick() }) }
