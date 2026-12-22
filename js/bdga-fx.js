@@ -1,10 +1,9 @@
 /* Bodega · Efectos de cromo líquido para toda la página.
    Un solo motor WebGL (un solo contexto) dibuja todos los efectos y copia cada
    resultado a su propio lienzo 2D. Solo trabaja lo que está a la vista.
-   Efectos: intro (el logo se forma de metal líquido), transición entre secciones,
-   cursor (gota de cromo con imán), títulos (brillo y lente al pasar el cursor),
-   pie (BODEGA se derrite bajo el cursor), galería (look de película) y la llave de
-   la membresía. Sin WebGL, o con «reducir movimiento», la página queda como antes. */
+   Efectos: cursor (gota de cromo con imán), títulos (brillo y lente al pasar el
+   cursor), pie (BODEGA se derrite bajo el cursor), galería (look de película) y la
+   llave de la membresía. Sin WebGL, o con «reducir movimiento», la página queda como antes. */
 (function () {
   "use strict";
   var FX = window.BDGAFx = { ok: false };
@@ -99,103 +98,11 @@
 
   /* Texto o imagen → lienzo con la forma (alfa nítido) y su versión difuminada (para el relieve). */
   function blurOf(src, w, h, r) { var c = el("canvas"); c.width = w; c.height = h; var x = c.getContext("2d"); x.filter = "blur(" + r + "px)"; x.drawImage(src, 0, 0); return c }
-  function bgc() { var s = getComputedStyle(D.body).backgroundColor; if (/rgba\(0, 0, 0, 0\)|transparent/.test(s)) s = getComputedStyle(H).backgroundColor; if (/rgba\(0, 0, 0, 0\)|transparent/.test(s)) return light() ? [.949, .949, .953] : [.051, .055, .063]; return rgb(s) }
   function rgb(s) { var m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [m[0] / 255, m[1] / 255, m[2] / 255] }
   function visible(e, cb) { if (!("IntersectionObserver" in window)) { cb(true); return } var o = new IntersectionObserver(function (es) { cb(es[es.length - 1].isIntersecting) }, { rootMargin: "80px" }); o.observe(e); return o }
 
   /* =====================================================================
-     1) Intro: el logo BODEGA se forma de gotas de metal líquido mientras carga
-     ===================================================================== */
-  var INTRO_FS = [
-    "uniform sampler2D A,B;uniform float p,asp;",
-    "float field(vec2 q){",
-    " float w=smoothstep(.12,.88,p);",
-    " vec2 s=vec2((q.x-.5)*asp,q.y-.5);float b=0.;",
-    " for(int i=0;i<7;i++){float fi=float(i);",
-    "  float an=fi*.8976+tm*(.55+.07*fi)*(1.-w*.85);",
-    "  float R=mix(.32+.05*sin(tm*.7+fi),.0,w);",
-    "  vec2 c=vec2(cos(an)*R*1.6,sin(an)*R*.75)+vec2((fi/6.-.5)*asp*.72*w,0.);",
-    "  float r=mix(.085+.02*sin(fi*2.3),.05,w);vec2 d=s-c;b+=r*r/(dot(d,d)+.0004);}",
-    " float l=max(texture2D(B,q).a*1.9,texture2D(A,q).a*.95);",
-    " return b*(1.-w)+l*w+b*w*(1.-w)*.5;}",
-    "void main(){vec2 q=v;float w=smoothstep(.12,.88,p);",
-    " q+=(vec2(fbm(q*5.+tm*.6),fbm(q*5.-tm*.5))-.5)*.035*(1.-w*.8);",
-    " float f=field(q);vec2 e=vec2(1.5/res.x,1.5/res.y);",
-    " float fx=field(q+vec2(e.x,0.))-field(q-vec2(e.x,0.)),fy=field(q+vec2(0.,e.y))-field(q-vec2(0.,e.y));",
-    " float a=smoothstep(.46,.54,f);",
-    " float sh=texture2D(A,v).a;a=mix(a,max(a*.0,sh),smoothstep(.9,1.,p));",
-    " float hh=clamp((f-.5)*2.2,0.,1.);",
-    " vec3 n=normalize(vec3(-fx*6.,-fy*6.,.25+hh));",
-    " vec3 c=chrome(n);c+=pow(max(0.,1.-abs(f-.5)*7.),3.)*.25;",
-    " gl_FragColor=vec4(c,a);}"
-  ].join("\n");
-  (function () {
-    var I = D.getElementById("intro"), L = D.getElementById("iload"); if (!FX.ok || !I || !L) return;
-    var mark = D.querySelector(".fmark"), c = el("canvas", "fxil"), x = c.getContext("2d"), TA = {}, TB = {}, W = 0, Hh = 0, ready = false;
-    c.setAttribute("aria-hidden", "true"); L.insertBefore(c, L.firstChild);
-    function build() {
-      var r = c.getBoundingClientRect(); if (!r.width) return false;
-      var k = dpr(1.5); W = Math.round(r.width * k); Hh = Math.round(r.height * k); c.width = W; c.height = Hh;
-      var a = el("canvas"); a.width = W; a.height = Hh; var ax = a.getContext("2d");
-      var iw = W * .78, ih = iw * mark.naturalHeight / mark.naturalWidth; ax.drawImage(mark, (W - iw) / 2, (Hh - ih) / 2, iw, ih);
-      TA.src = a; TA.up = 1; TB.src = blurOf(a, W, Hh, 4 * k); TB.up = 1; ready = true; return true;
-    }
-    var fx = add({ on: false,
-      frame: function () {
-        if (I.style.display === "none" || I.classList.contains("out")) { fx.on = false; return false }
-        if (!ready && !build()) return true;
-        var p = parseFloat(I.style.getPropertyValue("--p")) / 100 || 0;
-        var P = prog("intro", INTRO_FS);
-        draw(x, W, Hh, P, function (u) { g.uniform1f(u("p"), p); g.uniform1f(u("asp"), W / Hh); bind(P, 0, "A", TA); bind(P, 1, "B", TB) });
-        return !I.classList.contains("on") || p < 1;
-      },
-      fail: function () { I.classList.remove("fxi") },
-      restored: function () { ready = false }
-    });
-    function start() { if (!mark || !mark.naturalWidth) { if (mark) mark.addEventListener("load", start, { once: true }); return } I.classList.add("fxi"); ready = false; fx.on = true; kick() }
-    window.addEventListener("bcreset", start);
-    if (I.style.display !== "none") start();
-  })();
-
-  /* =====================================================================
-     2) Transición entre secciones: una lámina de cromo líquido cae y se retira
-     ===================================================================== */
-  var WIPE_FS = [
-    "uniform float k,dir;uniform vec3 bg;",
-    "float fld(vec2 uv){vec2 p=vec2(uv.x*res.x/res.y,uv.y);float y=dir>0.?uv.y:1.-uv.y;return fbm(p*2.2+vec2(0.,tm*.7))*.6+fbm(p*6.5-tm*.5)*.16+y*.62;}",
-    "void main(){float f=fld(v);float d=f-mix(1.42,-.2,k);",
-    " vec2 e=vec2(2.5/res.y,0.);float gx=fld(v+e.xy)-fld(v-e.xy),gy=fld(v+e.yx)-fld(v-e.yx);",
-    " float m=smoothstep(-.003,.003,d);float rim=exp(-abs(d)*58.);",
-    " vec3 c=chrome(normalize(vec3(-gx*60.,-gy*60.,1.)));",
-    " gl_FragColor=vec4(mix(bg,c,clamp(rim*1.5,0.,1.)),max(m,rim*.95));}"
-  ].join("\n");
-  (function () {
-    if (!FX.ok) return;
-    var c = el("canvas", "fxwipe"), x = c.getContext("2d"), st = { ph: 0, k: 0, cb: null, t0: 0 }, W = 0, Hh = 0;
-    c.setAttribute("aria-hidden", "true"); D.body.appendChild(c);
-    function size() { var k = .5 * dpr(2); W = Math.round(innerWidth * k); Hh = Math.round(innerHeight * k); c.width = W; c.height = Hh }
-    var fx = add({ on: false,
-      frame: function (ts) {
-        var e = (ts - st.t0) / 1000;
-        if (st.ph === 1) { st.k = clamp(e / .36, 0, 1); if (st.k >= 1) { st.ph = 2; st.t0 = ts; var cb = st.cb; st.cb = null; try { cb && cb() } catch (x) {} } }
-        else if (st.ph === 2) { st.k = 1 - clamp((e - .06) / .62, 0, 1); if (st.k <= 0) { st.ph = 0; c.classList.remove("on"); fx.on = false; return false } }
-        var bg = bgc(), P = prog("wipe", WIPE_FS), kk = st.ph === 1 ? 1 - Math.pow(1 - st.k, 2) : st.k * st.k * (3 - 2 * st.k);
-        draw(x, W, Hh, P, function (u) { g.uniform1f(u("k"), kk); g.uniform1f(u("dir"), st.ph === 1 ? 1 : -1); g.uniform3f(u("bg"), bg[0], bg[1], bg[2]) });
-        return true;
-      },
-      fail: function (e) { c.classList.remove("on"); var cb = st.cb; st.cb = null; st.ph = 0; if (cb) cb() },
-      lost: function () { if (st.cb) { var cb = st.cb; st.cb = null; cb() } st.ph = 0; c.classList.remove("on") }
-    });
-    FX.wipe = function (cb) {
-      if (FX.lost || D.hidden) { cb(); return }
-      if (st.ph === 1) { var o = st.cb; st.cb = function () { o && o(); cb() }; return }
-      if (st.ph === 2) { cb(); return }
-      size(); st.ph = 1; st.k = 0; st.cb = cb; st.t0 = performance.now(); c.classList.add("on"); fx.on = true; kick();
-    };
-  })();
-
-  /* =====================================================================
-     3) Cursor: una gota de cromo que sigue al mouse y se pega a los botones
+     1) Cursor: una gota de cromo que sigue al mouse y se pega a los botones
      ===================================================================== */
   var CUR_FS = [
     "uniform vec2 vel;uniform float hov,dn,S,R;",
@@ -216,7 +123,7 @@
     c.width = W; c.height = W; c.setAttribute("aria-hidden", "true"); D.body.appendChild(c);
     var st = { x: -200, y: -200, px: -200, py: -200, vx: 0, vy: 0, hov: 0, dn: 0, R: 22, on: false, el: null, mx: 0, my: 0, rel: [] };
     var SEL = "a,button,[role=button],summary,label[for],select,.tile,.rcard,.ab-row,.agk,.bxtk i";
-    function magnetOk(e) { if (!e || e.closest(".bx,.fxwipe,#intro,.lb")) return false; var r = e.getBoundingClientRect(); return r.width <= 340 && r.height <= 130 }
+    function magnetOk(e) { if (!e || e.closest(".bx,#intro,.lb")) return false; var r = e.getBoundingClientRect(); return r.width <= 340 && r.height <= 130 }
     D.addEventListener("pointermove", function (e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
       st.px = e.clientX; st.py = e.clientY;
@@ -256,7 +163,7 @@
   })();
 
   /* =====================================================================
-     4) Títulos: brillo que los recorre; al pasar el cursor, una lente de cromo
+     2) Títulos: brillo que los recorre; al pasar el cursor, una lente de cromo
      ===================================================================== */
   var TITLE_FS = [
     "uniform sampler2D A,B;uniform vec2 m;uniform float k;uniform vec3 ink;",
@@ -270,8 +177,8 @@
     " vec3 c=chrome(n);c+=exp(-r*r*40.)*.25*k;",
     " gl_FragColor=vec4(mix(ink,c,clamp(k*1.15,0.,1.)),a);}"
   ].join("\n");
-  var TSEL = ".rhl p,.dhead h1,.dhead h2,.ab-rt,.agp-h,.e2h,.mvdear,.mvh1 .mva,.mvih";
-  var TEX = "header,footer,#intro,.bx,.agk,.lb,.fxwipe";
+  var TSEL = ".hm-h,.rhl p,.dhead h1,.dhead h2,.ab-rt,.agp-h,.e2h,.mvdear,.mvh1 .mva,.mvih";
+  var TEX = "header,footer,#intro,.bx,.agk,.lb";
   function scanTitles() {
     if (RM) return;
     D.querySelectorAll(TSEL).forEach(function (e) {
@@ -333,7 +240,7 @@
   })();
 
   /* =====================================================================
-     5) Pie: BODEGA en cromo líquido que se derrite bajo el cursor
+     3) Pie: BODEGA en cromo líquido que se derrite bajo el cursor
      ===================================================================== */
   var FOOT_FS = [
     "uniform sampler2D A,B,M;uniform float sw;",
@@ -392,7 +299,7 @@
   })();
 
   /* =====================================================================
-     6) Galería: look de película (halo, grano, vaivén del cuadro y luz) al pasar
+     4) Galería: look de película (halo, grano, vaivén del cuadro y luz) al pasar
         el cursor y en el visor; las fotos se inclinan con la velocidad del scroll
      ===================================================================== */
   var FILM_FS = [
@@ -411,7 +318,7 @@
     " c*=1.-.22*k*pow(length((uv-.5)*vec2(1.,1.2)),2.2);",
     " gl_FragColor=vec4(c,1.);}"
   ].join("\n");
-  function isFilm(i) { var s = i.getAttribute("src") || ""; return /(^|\/)img\/r\d-\d+\.jpg$/.test(s) && !!i.closest("#collections,#gallery") }
+  function isFilm(i) { var s = i.getAttribute("src") || ""; return /(^|\/)img\/(hm\/)?r\d-\d+\.jpg$/.test(s) && !!i.closest("#collections,#gallery,#homepage") }
   (function () {
     if (!FX.ok) return;
     var A = null, lbI = D.getElementById("lbi"), lb = D.getElementById("lb");
@@ -468,7 +375,7 @@
   })();
 
   /* =====================================================================
-     7) Membresía: una llave de cromo en 3D que gira y refleja según el cursor
+     5) Membresía: una llave de cromo en 3D que gira y refleja según el cursor
      ===================================================================== */
   var KEY_FS = [
     "uniform vec2 m;uniform float ang;",
@@ -525,7 +432,7 @@
 
   /* Revisa la página cuando cambia: marca los títulos grandes y las fotos de la galería */
   var sT = 0;
-  function scan() { sT = 0; scanTitles(); D.querySelectorAll("#collections .rcard,#gallery .gph").forEach(function (e) { e.classList.add("fxsk") }) }
+  function scan() { sT = 0; scanTitles(); D.querySelectorAll("#collections .rcard,#gallery .gph,#homepage .hm-ph").forEach(function (e) { e.classList.add("fxsk") }) }
   new MutationObserver(function () { if (!sT) sT = setTimeout(scan, 120) }).observe(D.body, { childList: true, subtree: true });
   scan();
   if (FX.ok) H.classList.add("fxgl");
