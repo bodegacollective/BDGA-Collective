@@ -264,3 +264,19 @@ html #cartpage .dhead h2{font-family:"Cormorant Garamond","Cormorant",serif!impo
 html .evcb h2{font-family:"Cormorant Garamond","Cormorant",serif!important;font-weight:400!important;letter-spacing:-.02em!important;font-size:clamp(30px,2.6vw,40px);line-height:1.02}
 /* Teclado: foco visible y coherente en todo lo que se puede tocar */
 a:focus-visible,[role="button"]:focus-visible,.itile:focus-visible,.cban:focus-visible,.evc:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px;border-radius:var(--r-s)}
+
+/* ══ Luz y cromado en toda la web (lo mismo que en Membership y Collective) ══ */
+/* Luz que sigue el cursor, detrás del contenido de cualquier página */
+#bcglow{position:fixed;left:0;top:0;width:1120px;height:1120px;margin:-560px 0 0 -560px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .9s ease;will-change:transform;
+  background:radial-gradient(closest-side,rgba(218,220,223,.075),rgba(218,220,223,.025) 55%,transparent)}
+html:not([data-theme="dark"]) #bcglow{background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,.35) 55%,transparent)}
+#bcglow.on{opacity:1}
+@media (hover:none),(pointer:coarse){#bcglow{display:none}}
+@media (prefers-reduced-motion:reduce){#bcglow{display:none}}
+/* Cromado: cursivas del pie y etiquetas pequeñas de las demás páginas */
+.ft-nav span,.elh span:first-child,.evtop,.evsec h3,.lgs h3,.lgn,.itile .itop span{
+  background-image:linear-gradient(110deg,transparent 38%,var(--chs) 50%,transparent 62%),var(--chv);background-size:260% 100%,100% 100%;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:bcChrome 7s ease-in-out infinite}
+.itile .itop span{--chs:rgba(255,255,255,.95);--chv:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%)}
+.ft-nav button:hover span,.ft-nav button:focus-visible span{background:none;-webkit-text-fill-color:currentColor;color:inherit;animation:none}
+@media (prefers-reduced-motion:reduce){.ft-nav span,.elh span:first-child,.evtop,.evsec h3,.lgs h3,.lgn,.itile .itop span{animation:none}}
