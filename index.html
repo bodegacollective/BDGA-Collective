@@ -2213,6 +2213,8 @@ window.addEventListener("message",async function(ev){var d=ev.data;if(!d||d.bdga
   function manPlay(){manClear();var tx=manText(),red=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     man.classList.remove("gone");
     man.innerHTML='<small>'+tx[0]+'</small>'+tx[1].split(" ").map(function(w){return '<span class="w">'+w.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})+'</span>'}).join(" ");
+    /* cursiva solo como acento: la frase final */
+    var wa=man.querySelectorAll(".w"),acc=5;for(var k=Math.max(0,wa.length-acc);k<wa.length;k++)wa[k].classList.add("i");
     I.classList.add("man");
     var ws=man.querySelectorAll(".w"),step=red?0:85,lead=red?0:500;
     ws.forEach(function(w,i){manT.push(setTimeout(function(){w.classList.add("lit")},lead+i*step))});
