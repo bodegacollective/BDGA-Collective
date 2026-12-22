@@ -332,3 +332,12 @@ html .mvinfo,html .ab-man.ab-con{--bg:#15161A;--ink:#E8E9EC;--mute:#9A9DA4;--lin
   transform:translate3d(-100%,0,0) skewX(-14deg);will-change:transform;animation:bcSheen 11s cubic-bezier(.65,0,.35,1) 1.2s infinite}
 @keyframes bcSheen{0%{transform:translate3d(-110%,0,0) skewX(-14deg)}60%,100%{transform:translate3d(calc(100vw + 20%),0,0) skewX(-14deg)}}
 @media (prefers-reduced-motion:reduce){.mvinfo>.bcsheen,.ab-con>.bcsheen{display:none}}
+
+/* ══ Galería: banners con profundidad y un poco más de aire entre ellos ══ */
+#collections .clist{gap:clamp(16px,1.8vw,24px)}
+#collections .cban{box-shadow:0 22px 44px -22px rgba(0,0,0,.85),0 3px 10px -2px rgba(0,0,0,.5);outline:1px solid rgba(255,255,255,.07);outline-offset:-1px;
+  transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s cubic-bezier(.16,1,.3,1)}
+html:not([data-theme="dark"]) #collections .cban{box-shadow:0 22px 40px -24px rgba(13,14,16,.45),0 3px 10px -3px rgba(13,14,16,.22);outline-color:rgba(255,255,255,.12)}
+@media (hover:hover){#collections .cban:hover{transform:translateY(-3px);box-shadow:0 30px 56px -24px rgba(0,0,0,.9),0 4px 14px -2px rgba(0,0,0,.55)}
+  html:not([data-theme="dark"]) #collections .cban:hover{box-shadow:0 30px 52px -26px rgba(13,14,16,.5),0 4px 14px -3px rgba(13,14,16,.26)}}
+@media (prefers-reduced-motion:reduce){#collections .cban{transition:none}#collections .cban:hover{transform:none}}
