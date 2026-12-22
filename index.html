@@ -1098,6 +1098,7 @@ button{text-transform:capitalize}
   <div class="ft-bot"><span>© 2026 Bodega Collective. All rights reserved.</span><nav class="ft-legal" aria-label="Legal"><a href="/legal/terms">Terms</a><a href="/legal/privacy">Privacy</a><a href="/legal/shipping">Shipping &amp; returns</a><a href="/legal/contact">Contact</a></nav><button id="ftop">Back to top ↑</button></div>
 </footer>
 <div id="cartmsg" role="status"></div>
+<script src="js/bdga-ring.js"></script>
 <script src="js/bdga-shop.js"></script>
 <script>
 /* Rutas: direcciones limpias (/shop/<id>, /events/<id>, /gallery/<id>…). Por dentro cada sección
@@ -1650,7 +1651,7 @@ function route(keep){
   var h=bcH().slice(1),pd=h.indexOf("p-")===0,c=h==="cart",iv=h==="inventory",co=h==="checkout",cf=h==="order",ab=h==="about",mb=h==="membership",lg=h.indexOf("legal-")===0,ac=h==="account",cs=h==="collections",ix=h==="interactive",cg=h.indexOf("c-")===0,ev=h==="events",ed=h.indexOf("e-")===0,up=h==="upload-event"||h.indexOf("edit-event-")===0,o=up||ev||ed||pd||c||iv||co||cf||ab||lg||ac||cs||ix||cg||mb;
   $("shopnow").classList.toggle("on",h===""||pd);var ct=cg&&(collById(h.slice(2))||{}).tool;$("colllink").classList.toggle("on",cs||(cg&&!ct));$("intlink").classList.toggle("on",ix||!!ct);$("evlink").classList.toggle("on",ev||ed);$("mblink").classList.toggle("on",mb);$("aboutlink").classList.toggle("on",ab);
   var bn=document.querySelector(".banner");if(bn)bn.hidden=iv;var sb=$("sub"),sr=document.querySelector(".srow");if(sb)sb.hidden=!(!o||pd);if(sr)sr.hidden=o&&!pd;
-  main.hidden=o;fl.hidden=cl.hidden=o;det.hidden=!pd;cartv.hidden=!c;inv.hidden=!iv;$("checkout").hidden=!co;$("orderdone").hidden=!cf;$("about").hidden=!ab;$("membership").hidden=!mb;$("legal").hidden=!lg;$("account").hidden=!ac;$("collections").hidden=!cs;$("interactive").hidden=!ix;$("gallery").hidden=!cg;$("events").hidden=!(ev||ed);$("evup").hidden=!up;
+  main.hidden=o;fl.hidden=cl.hidden=o;det.hidden=!pd;cartv.hidden=!c;inv.hidden=!iv;$("checkout").hidden=!co;$("orderdone").hidden=!cf;$("about").hidden=!ab;$("membership").hidden=!mb;$("legal").hidden=!lg;$("account").hidden=!ac;$("collections").hidden=!cs;$("interactive").hidden=!ix;document.body.classList.toggle("ixon",ix);$("gallery").hidden=!cg;$("events").hidden=!(ev||ed);$("evup").hidden=!up;
   if(pd)renderDetail(h.slice(2));
   if(c)renderCart();
   if(iv)renderInv();
@@ -1688,6 +1689,7 @@ function rtOld(){var h=location.hash.slice(1);if(!RT_OLD.test(h))return false;tr
 rtOld();window.addEventListener("hashchange",function(){if(rtOld())window.dispatchEvent(new Event("bcroute"))});
 /* Archivo de rollos: cuadrícula de fichas tipo hoja de contactos. Escala a muchas colecciones;
    filtros por marca de película (salen solos de c.film). La tira de fotogramas carga al primer hover. */
+try{Object.assign(Z.es,{"Engine on":"Motor encendido","Turn off":"Apagar","Next":"Siguiente","Previous":"Anterior","Drag, scroll or use the arrows":"Arrastra, desliza o usa las flechas","App engine":"Motor de apps","Start the engine.":"Enciende el motor.","Slide to start":"Desliza para encender","Loading apps":"Cargando apps"})}catch(e){}
 try{Object.assign(Z.es,{"Archive":"Archivo","rolls":"rollos","roll":"rollo","All":"Todo","Film rolls shot by the collective.":"Rollos de película hechos por el colectivo."})}catch(e){}
 function rBrand(c){return String(c.film||c.title||"").split(" ")[0]}
 function rName(x){return String(x).split(" ").map(function(w){return /\d/.test(w)?w.toUpperCase():w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(" ")}
@@ -1720,11 +1722,16 @@ function intTiles(){
   return '<div class="igrid">'+T.map(function(c,i){var k=K[c.id]||{tag:c.tag||""};return '<button type="button" data-cur="Launch" class="itile dark" data-id="'+c.id+'" aria-label="'+esc(c.title)+'"><span class="iimg"><img alt="" loading="lazy" decoding="async" src="'+c.cover+'"></span><span class="itop"><span>'+(i<9?"0":"")+(i+1)+'</span><span>'+esc(tcase(t(k.tag)))+'</span></span><span class="ibot"><span class="itx"><h2>'+esc(tcase(c.title))+'</h2><em>'+esc(tcase(t(c.sub)))+'</em></span><span class="iar">'+ARR_UR+'</span></span></button>'}).join("")+'</div>';
 }
 function intBind(root){var g=root.querySelector(".igrid");if(g)g.onclick=function(e){var b=e.target.closest(".itile[data-id]");if(b){fsNext=true;bcGo("c-"+b.dataset.id)}}}
+/* Interactivo = el motor de apps (js/bdga-ring.js). Sin WebGL queda la cuadrícula. */
 function renderInteractive(){
   var C=$("interactive");
-  C.innerHTML='<div class="ihub">'+intTiles()+'</div>';
   window.scrollTo(0,0);setTimeout(function(){if(bcH()==="#interactive")window.scrollTo(0,0)},120);
-  intBind(C);
+  var S=mbState(),K={sampler:"Sound",tee:"Apparel",studio:"Photo",master:"Sound"};
+  var A=COLL.filter(function(c){return c.tool&&!c.off}).map(function(c){var free=c.id==="sampler";
+    return{id:c.id,title:tcase(c.title),sub:tcase(t(c.sub)),tag:t(K[c.id]||c.tag||""),cover:c.cover,
+      lock:free?(S.signed?"":t("Free with an account")):(S.active||S.admin?"":t("Members only"))}});
+  if(window.BDGARing&&BDGARing.ok()&&BDGARing.mount(C,{apps:A,t:t,open:function(id){fsNext=true;bcGo("c-"+id)}}))return;
+  C.innerHTML='<div class="ihub">'+intTiles()+'</div>';intBind(C);
 }
 
 /* ---- Events (fictional sample data; replace with real events / backend) ---- */
