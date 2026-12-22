@@ -52,7 +52,7 @@ h1{font-weight:600}
 #gallery .dhead h2{font-size:clamp(15px,1.6vw,19px);color:var(--mute)}
 
 /* Titulares de eventos, legal y tarjetas: Geist (sin cursiva) */
-.evhead .evh,.evlu span,.evcdate b,.evcs,.evcb h2,.lg h1{font-family:var(--f-s)!important;font-style:normal!important;font-weight:600!important;letter-spacing:-.035em!important}
+.evcdate b,.evcs,.evcb h2,.lg h1{font-family:var(--f-s)!important;font-style:normal!important;font-weight:600!important;letter-spacing:-.035em!important}
 .cban h1{font-weight:600;letter-spacing:-.035em}
 .itile h2{font-weight:600;letter-spacing:-.03em}
 
@@ -61,7 +61,7 @@ h1{font-weight:600}
 .ab-man p,.ab-cta>h3{font-weight:300}
 
 /* ---- Etiquetas: Geist Mono, mayúsculas, aire ---- */
-.cban .cnum,.cban .cmeta,.gmeta dt,.gph figcaption,.lbc,.elh,.evtop,.evf small,.evpr2 small,.evsec h3,.evcdate i,.evcv,.ups h3 em,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
+.cban .cnum,.cban .cmeta,.gmeta dt,.gph figcaption,.lbc,.elh,.evtop,.evsec h3,.evcdate i,.evcv,.ups h3 em,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
 .itile .itop{font-size:11px;text-transform:uppercase;color:rgba(218,220,223,.8)}
 .gmeta dt,.gph figcaption{color:var(--mute)}
 
