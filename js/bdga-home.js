@@ -1,5 +1,6 @@
 /* Bodega · Homepage (/).
-   Empieza con el manifiesto (título de la página y las cifras vivas de la tienda, el
+   Arriba, la portada de mercurio (js/bdga-mercury.js): fondo puro y BODEGA en cromo con
+   las letras del logo; el cursor o el dedo dejan ondas. Sigue el manifiesto (título de la página y las cifras vivas de la tienda, el
    archivo, las apps y la agenda); siguen la galería (dos tiras de película) y el colectivo.
    El esqueleto se arma una vez por idioma; los datos se vuelven a llenar cada vez
    que cambian, sin rehacer la página. */
@@ -31,6 +32,8 @@
   var ROW2 = ["r2-60.jpg", "r1-21.jpg", "r2-10.jpg", "r3-25.jpg", "r1-33.jpg", "r2-51.jpg", "r1-28.jpg", "r2-47.jpg", "r1-11.jpg", "r2-34.jpg", "r1-20.jpg", "r1-29.jpg"];
   var ROLL = { r1: "cinestill-800", r2: "fujifilm-200", r3: "kodak-vision-500t" };
   var EDGE = { r1: "CINESTILL 800T", r2: "FUJIFILM 200", r3: "KODAK VISION 500T" };
+  var merc = null;
+
   function chapter(n, id, label, title, lead, link, go, body) {
     return '<section class="hm-ch" id="hm-' + id + '"><div class="hm-chh hmr">' +
       '<span class="hm-n"><i>Nº ' + pad(n) + '</i>' + E(T(label)) + '</span>' +
@@ -44,8 +47,11 @@
   }
 
   function build(C) {
+    if (merc) { merc.destroy(); merc = null }
     C.innerHTML =
       '<div class="hm">' +
+      /* Portada: mercurio con BODEGA en cromo, sin texto */
+      '<section class="hm-hero" role="img" aria-label="Bodega Collective"></section>' +
       /* Manifiesto */
       '<section class="hm-man"><h1 class="hm-big hmr"><b>Bodega Collective</b> ' + E(T("is a store, an archive, a set of tools and a calendar.")) + '</h1>' +
       '<div class="hm-mr hmr"><p class="hm-p">' + E(T("Everything here was made by someone who also sells it: no middlemen, no algorithm, no warehouse. Just people who make things and a place to show them.")) + '</p><dl class="hm-st"></dl></div></section>' +
@@ -57,6 +63,9 @@
       '</div>';
     C.dataset.lang = typeof lang === "string" ? lang : "en";
     bind(C);
+    var hero = C.querySelector(".hm-hero"), hd = document.querySelector("header.hd");
+    if (hd) hero.style.setProperty("--hdh", hd.offsetHeight + "px");
+    if (window.BDGAMercury) merc = BDGAMercury.mount(hero);
   }
 
   function bind(C) {
