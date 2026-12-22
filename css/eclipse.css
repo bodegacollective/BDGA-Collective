@@ -193,7 +193,7 @@ html body::after{content:none!important;display:none!important}
 @media (hover:none),(pointer:coarse){.mvh::before,.ab-man::before,.mvinfo::before{display:none}}
 @media (prefers-reduced-motion:reduce){.mvh::before,.ab-man::before,.mvinfo::before{display:none}}
 html[data-theme="dark"] .mvh::before,html[data-theme="dark"] .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(218,220,223,.075),transparent 70%)}
-html:not([data-theme="dark"]) .mvh::before,html:not([data-theme="dark"]) .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.85),transparent 70%)}
+html:not([data-theme="dark"]) .mvh::before,html:not([data-theme="dark"]) .ab-man::before{background:radial-gradient(620px circle at var(--mx,50%) var(--my,40%),#fff 0%,rgba(255,255,255,.7) 24%,rgba(13,14,16,.03) 52%,rgba(13,14,16,.015) 70%,transparent 88%)}
 
 /* ══ Cada sección con su identidad (sin cambiar la diagramación) ══
    Acento cromado en las dos páginas; Collective lleva además el número de cada sección como marca de agua.
@@ -253,7 +253,8 @@ a:focus-visible,[role="button"]:focus-visible,.itile:focus-visible,.rcard:focus-
 /* Luz que sigue el cursor, detrás del contenido de cualquier página */
 #bcglow{position:fixed;left:0;top:0;width:1120px;height:1120px;margin:-560px 0 0 -560px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .9s ease;will-change:transform;
   background:radial-gradient(closest-side,rgba(218,220,223,.075),rgba(218,220,223,.025) 55%,transparent)}
-html:not([data-theme="dark"]) #bcglow{background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,.35) 55%,transparent)}
+/* En claro, la luz blanca sola no se ve sobre el papel: centro blanco y un halo gris muy suave alrededor, como un foco */
+html:not([data-theme="dark"]) #bcglow{background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.7) 24%,rgba(13,14,16,.03) 54%,rgba(13,14,16,.015) 74%,transparent)}
 #bcglow.on{opacity:1}
 @media (hover:none),(pointer:coarse){#bcglow{display:none}}
 @media (prefers-reduced-motion:reduce){#bcglow{display:none}}
