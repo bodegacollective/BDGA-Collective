@@ -978,15 +978,15 @@ body.hmon .banner{display:none}
 }
 
 /* =====================================================================
-   Membresía (/membership): los planes como cartas con un líquido de cromo de su color
-   (js/bdga-plans.js) y, debajo, la información. Una sola escala de espacios: --pp dentro
+   Membresía (/membership): los planes como cartas con un líquido de cromo, cada uno en su gris
+   (plata clara, acero y grafito; js/bdga-plans.js) y, debajo, la información. Una sola escala de espacios: --pp dentro
    de la carta y múltiplos de 8 px afuera; título y cifra de la derecha a la misma altura.
    La carta es oscura en tema oscuro y clara en tema claro; el líquido es el mismo en los dos.
    ===================================================================== */
 .pl{--pw:min(1180px,calc(100% - 2*clamp(20px,4.4vw,72px)));--cw:clamp(290px,min(31vw,(100svh - 340px)*.7),440px);--ch:calc(var(--cw)/.7);--pp:clamp(20px,1.9vw,28px)}
-.pl [data-id="free"]{--tc:#C9CBD0;--td:#6E7177;--t0:#F2F3F5;--t1:#A7AAB0;--t2:#3E4045}
-.pl [data-id="member"]{--tc:#E2BC6E;--td:#94691E;--t0:#FBE7B8;--t1:#C99A45;--t2:#4A3412}
-.pl [data-id="team"]{--tc:#E8897B;--td:#A54A3A;--t0:#FAD2C8;--t1:#C86A5C;--t2:#4A1E19}
+.pl [data-id="free"]{--tc:#E4E5E8;--td:#8A8D93;--t0:#F4F5F6;--t1:#B9BCC1;--t2:#4A4C51}
+.pl [data-id="member"]{--tc:#A9ACB2;--td:#5E6167;--t0:#DADCE0;--t1:#8D9096;--t2:#303236}
+.pl [data-id="team"]{--tc:#75787E;--td:#2E3034;--t0:#B4B7BC;--t1:#5F6268;--t2:#1C1D20}
 .pl-k{margin:0;font:500 10.5px/1.4 var(--f-m);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 
 /* encabezado: título a la izquierda, tu cuenta a la derecha */
