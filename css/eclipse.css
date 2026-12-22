@@ -248,3 +248,19 @@ html:not([data-theme="dark"]) .mvinfo,html:not([data-theme="dark"]) .ab-con{--ch
   font:200 clamp(150px,24vw,380px)/1 var(--f-s);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:transparent;
   -webkit-text-stroke:1px color-mix(in srgb,var(--ink) 11%,transparent)}
 @media (max-width:760px){.ab-wm{font-size:clamp(120px,42vw,200px);right:6px}}
+
+/* ══ Pasada de diseño: un solo sistema tipográfico en todas las páginas ══
+   Títulos grandes en Cormorant recta; la cursiva solo como acento (cromada); Geist para lo funcional. */
+/* Intro: recta, con la frase final en cursiva cromada */
+.wman{font:400 clamp(25px,4.2vw,50px)/1.16 "Cormorant Garamond","Cormorant",serif!important;letter-spacing:-.012em}
+.wman .w.i{font-family:var(--f-i);font-style:italic;background-image:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wman small{font-family:var(--f-m)!important;font-weight:400!important;letter-spacing:.18em}
+/* Galería: el nombre de cada rollo en serif recta, como Música/Film/Merch */
+html .cban h1{font-family:"Cormorant Garamond","Cormorant",serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:.005em!important;font-size:clamp(40px,5.8vw,96px)!important;line-height:.95!important;font-variant-numeric:lining-nums}
+/* Carrito y encabezados de página en serif recta */
+html #cartpage .dhead h2{font-family:"Cormorant Garamond","Cormorant",serif!important;font-weight:400!important;letter-spacing:-.025em!important;font-size:clamp(44px,5.6vw,84px);line-height:1}
+#cartbody .empty{color:var(--mute);font-size:16px}
+/* Eventos: el nombre del evento en serif, igual que su ficha */
+html .evcb h2{font-family:"Cormorant Garamond","Cormorant",serif!important;font-weight:400!important;letter-spacing:-.02em!important;font-size:clamp(30px,2.6vw,40px);line-height:1.02}
+/* Teclado: foco visible y coherente en todo lo que se puede tocar */
+a:focus-visible,[role="button"]:focus-visible,.itile:focus-visible,.cban:focus-visible,.evc:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px;border-radius:var(--r-s)}
