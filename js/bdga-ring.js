@@ -2,14 +2,15 @@
    1) Pantalla de encendido: un interruptor de cromo líquido que se desliza.
    2) El anillo: las apps son pantallas en un anillo que te rodea, vistas por un
       lente que se abomba, separa el color y se arrastra cuando el anillo gira.
-   Todo se dibuja con WebGL. Sin WebGL, la página usa la cuadrícula de siempre. */
+   Se dibuja con WebGL. Si el navegador no deja usar WebGL (o lo bloqueó), el mismo anillo
+   se arma con CSS 3D: mismas pantallas, barra, puntos y pantalla de encendido. */
 (function () {
   "use strict";
   var R = {}, S = null;
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function ctx(cv, o) { try { return cv.getContext("webgl", o) || cv.getContext("experimental-webgl", o) } catch (e) { return null } }
-  R.ok = function () { if (R._ok == null) { var g = ctx(document.createElement("canvas")); R._ok = !!g; free(g) } return R._ok };
+  R.ok = function () { return true };
   function free(g) { try { var x = g && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext() } catch (e) {} }
 
   function program(g, fs) {
@@ -107,8 +108,9 @@
     st.rot = st.tgt = start;
 
     var X = el("div", "bx");
+    var ESC = function (x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) };
     X.innerHTML =
-      '<canvas class="bxc" aria-hidden="true"></canvas>' +
+      '<canvas class="bxc" aria-hidden="true"></canvas><div class="bxlt" aria-hidden="true"></div>' +
       '<div class="bxhud"><span class="bxst"><i></i><span class="bxstt"></span></span>' +
       '<span class="bxnm"><b></b><em></em><s></s></span>' +
       '<button type="button" class="bxpw">' + PW + '</button></div>' +
@@ -126,15 +128,25 @@
     st.X = X; st.cv = q(".bxc");
 
     /* WebGL del anillo */
-    var g = ctx(st.cv, { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
-    var U = program(g, RING_FS);
-    var tex = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tex);
+    var g = ctx(st.cv, { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false }), U = null, tex = null;
+    if (g) { try { U = program(g, RING_FS) } catch (e) { free(g); g = null } }
+    var LITE = !g; st.lite = LITE; if (LITE) X.classList.add("lite");
+    if (g) {
+    tex = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tex);
     g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([20, 20, 22, 255]));
     [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T].forEach(function (k) { g.texParameteri(g.TEXTURE_2D, k, g.CLAMP_TO_EDGE) });
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+    }
     st.g = g; st.U = U;
-    st.cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (st.dead) return; st.lost = true; cancelAnimationFrame(st.raf); st.raf = 0 });
-    st.cv.addEventListener("webglcontextrestored", function () { if (!st.dead && S === st && X.isConnected) R.mount(C, st.o) });
+    /* Versión CSS: una tarjeta por app con la portada y su ficha encima */
+    var LT = q(".bxlt");
+    if (LITE) LT.innerHTML = A.map(function (a, i) {
+      return '<div class="bxlc"><img alt="" src="' + ESC(a.cover) + '" decoding="async" draggable="false"><div class="bxlf">' +
+        '<div class="bxlh"><span>' + pad(i) + ' / ' + pad(N - 1) + (a.tag ? ' · ' + ESC(a.tag) : '') + '</span>' + (a.lock ? '<em>' + ESC(a.lock) + '</em>' : '') + '</div>' +
+        '<div class="bxlb"><div><b>' + ESC(a.title) + '</b><small>' + ESC(a.sub) + '</small></div><span>' + ESC(t("Launch")) + ' ↗</span></div></div></div>' }).join("");
+    var LC = LT.children;
+    if (g) st.cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (st.dead) return; st.lost = true; cancelAnimationFrame(st.raf); st.raf = 0 });
+    if (g) st.cv.addEventListener("webglcontextrestored", function () { if (!st.dead && S === st && X.isConnected) R.mount(C, st.o) });
     var P = Math.PI * 2 / 10, Wd = P * .9; st.P = P; st.W = Wd;
 
     /* Portadas: se cargan una vez y se arman en una sola textura */
@@ -147,7 +159,7 @@
     imgs.forEach(function (im) { if (im.complete) return; im.onload = im.onerror = prog }); setTimeout(prog, 0);
 
     function atlas() {
-      if (!st.ready || !st.pa) return;
+      if (!st.ready || !st.pa || LITE) return;
       var mx = g.getParameter(g.MAX_TEXTURE_SIZE) || 4096, cols = 2, rows = Math.ceil(N / cols), cw = st.wide ? 1536 : 1024, chh = Math.round(cw / st.pa);
       if (cw * cols > mx || chh * rows > mx) { cw = 1024; chh = Math.round(cw / st.pa) }
       var c = document.createElement("canvas"); c.width = cw * cols; c.height = chh * rows;
@@ -211,7 +223,8 @@
       var hd = document.querySelector(".hd"), hb = hd ? Math.max(0, hd.getBoundingClientRect().height) : 68;
       X.style.setProperty("--hdh", hb + "px");
       var w = st.cv.clientWidth, h = st.cv.clientHeight; if (!w || !h) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      if (LITE) { var asp0 = w / h, wd0 = asp0 > 1.05, cwl = Math.min(w * (wd0 ? .62 : .84), (h - 150) * (wd0 ? 1.5 : asp0 < .8 ? 1 : 1.25)); st.lw = cwl; X.style.setProperty("--lw", cwl + "px"); X.style.setProperty("--lh", cwl / (wd0 ? 1.5 : asp0 < .8 ? 1 : 1.25) + "px"); kick(); return }
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       st.cv.width = Math.round(w * dpr); st.cv.height = Math.round(h * dpr);
       g.viewport(0, 0, st.cv.width, st.cv.height);
       var asp = w / h, wide = asp > 1.05, pa = wide ? 1.5 : asp < .8 ? 1 : 1.25;
@@ -230,6 +243,7 @@
 
     /* Qué pantalla hay debajo del puntero (la misma cuenta del shader) */
     function hit(cx, cy) {
+      if (LITE) { var best = null, bd = 9; [].forEach.call(LC, function (c, i) { var r = c.getBoundingClientRect(), d = Math.abs(+c.dataset.d); if (c.style.visibility !== "hidden" && cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom && d < bd) { bd = d; best = Math.round(st.rot) + Math.round(+c.dataset.d) } }); return best }
       var r = st.cv.getBoundingClientRect(), sx = (cx - r.left) / r.width * 2 - 1, sy = (1 - (cy - r.top) / r.height * 2) * r.height / r.width;
       var r2 = sx * sx + sy * sy, k0 = (.1 + Math.min(Math.abs(st.vs * 4.5), 1) * .32) * r2;
       sx *= 1 + k0; sy *= 1 + k0;
@@ -249,6 +263,20 @@
       var inst = (st.rot - prev) / (dt * 60);
       st.vs += (inst - st.vs) * Math.min(1, dt * 14);
       if (st.intro < 1) st.intro = Math.min(1, st.intro + dt * 1.3);
+      if (LITE) {
+        var it = 1 - Math.pow(1 - st.intro, 3), stp = (st.lw || 600) * .86;
+        [].forEach.call(LC, function (c, i) {
+          var d = i - st.rot; d = ((d % N) + N + N / 2) % N - N / 2; var a = Math.abs(d);
+          c.dataset.d = d.toFixed(3);
+          c.style.transform = "translate(-50%,-50%) translate3d(" + (d * stp) + "px,0," + (-a * a * 60 - (1 - it) * 300) + "px) rotateY(" + (-d * 28) + "deg)";
+          c.style.opacity = (a > 2.2 ? 0 : Math.max(0, 1 - Math.max(0, a - .6) * .55)) * it;
+          c.style.visibility = a > 2.2 ? "hidden" : "visible"; c.style.zIndex = 100 - Math.round(a * 10);
+          c.classList.toggle("on", a < .5);
+        });
+        var i0 = md(Math.round(st.rot), N); if (i0 !== st.idx) show(i0);
+        if (st.drag || Math.abs(st.tgt - st.rot) > 1e-4 || st.intro < 1) st.raf = requestAnimationFrame(frame);
+        return;
+      }
       var bg = rgb(getComputedStyle(document.body).backgroundColor), dark = document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0;
       var vel = RM ? 0 : Math.max(-1, Math.min(1, st.vs * 4.5)), taps = Math.abs(vel) < .02 ? 1 : Math.abs(vel) < .25 ? 4 : 7;
       g.uniform1f(U("rot"), st.rot); g.uniform1f(U("vel"), vel); g.uniform1i(U("taps"), taps);
@@ -381,12 +409,13 @@
   }
 
   /* Se llama cada vez que se entra a Interactivo (y al cambiar idioma o sesión). */
+  function gone(s) { return s.lost || !!(s.g && s.g.isContextLost()) }
   function dispose(s) { s.dead = true; if (s.ro) s.ro.disconnect(); if (s.mo) s.mo.disconnect(); document.removeEventListener("keydown", s.key); cancelAnimationFrame(s.raf); cancelAnimationFrame(s.kraf); free(s.g); free(s.kg) }
-  function wake() { if (!S || !S.X.isConnected) return; if (S.lost || S.g.isContextLost()) { R.mount(S.C, S.o); return } S.until = performance.now() + 600; S.size(); S.kick() }
+  function wake() { if (!S || !S.X.isConnected) return; if (gone(S)) { R.mount(S.C, S.o); return } S.until = performance.now() + 600; S.size(); S.kick() }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) wake() });
   window.addEventListener("pageshow", wake);
   R.mount = function (C, o) {
-    if (S && S.C === C && S.X.isConnected && !S.lost && !S.g.isContextLost() && S.o.apps.length === o.apps.length && S.o.apps.every(function (a, i) { return a.id === o.apps[i].id })) {
+    if (S && S.C === C && S.X.isConnected && !gone(S) && S.o.apps.length === o.apps.length && S.o.apps.every(function (a, i) { return a.id === o.apps[i].id })) {
       S.o = o; labels(S); S.until = performance.now() + 800; S.size(); S.kick(); if (!S.on) { S.X.classList.add("eng"); S.kkick() }
       return true;
     }

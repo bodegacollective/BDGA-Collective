@@ -10,7 +10,7 @@
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function ctx(cv) { try { return cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false }) || cv.getContext("experimental-webgl") } catch (e) { return null } }
   function free(g) { try { var x = g && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext() } catch (e) {} }
-  A.ok = function () { if (A._ok == null) { var g = ctx(document.createElement("canvas")); A._ok = !!g; free(g) } return A._ok };
+  A.ok = function () { return true };
 
   var FS = [
     "precision highp float;varying vec2 v;",
@@ -97,7 +97,7 @@
   }
 
   function cardHtml(e, i, N, t, go) {
-    return '<article class="agk" data-i="' + i + '" tabindex="-1" aria-label="' + esc(e.title) + '">' +
+    return '<article class="agk" data-i="' + i + '" tabindex="-1" aria-label="' + esc(e.title) + '"><i class="agk-fz" aria-hidden="true"></i>' +
       '<div class="agk-top"><span class="agk-st' + (e.past ? '' : ' up') + '"><i></i>' + esc(e.past ? t("Past") : t("Upcoming")) + '</span><span class="agk-n">' + pad(i) + ' / ' + pad(N - 1) + '</span></div>' +
       '<div class="agk-dt">' + (e.day ? '<b>' + esc(e.day) + '</b><span>' + esc(e.mon) + '<br>' + esc(e.wd) + '</span>' : '<b>—</b>') + '</div>' +
       (e.cat ? '<span class="agk-cat">' + esc(e.cat) + '</span>' : '') +
@@ -111,10 +111,11 @@
     var st = { C: C, o: o, mode: mode, list: [], cur: 0, raf: 0, mixT: 1, ag: 0, last: 0, wheel: 0, lock: 0, filter: "" };
     var X = document.createElement("div"); X.className = DET ? "ag agd" : "ag";
     var CH = function (d) { return '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + (d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' };
-    if (DET) X.innerHTML = '<div class="agst"><canvas class="agc" aria-hidden="true"></canvas>' +
+    var BG = '<div class="agbg" aria-hidden="true"><img class="agb" alt=""><img class="agb" alt=""></div>';
+    if (DET) X.innerHTML = '<div class="agst"><canvas class="agc" aria-hidden="true"></canvas>' + BG +
       '<div class="agbar"><button type="button" class="agback"><b aria-hidden="true">←</b> <span></span></button><div class="agnav"><button type="button" class="agpv">' + CH(-1) + '</button><span class="agpos"></span><button type="button" class="agnx">' + CH(1) + '</button></div></div>' +
       '<div class="agdeck"><div class="agslot" aria-hidden="true"></div></div></div><div class="agp"></div>';
-    else X.innerHTML = '<canvas class="agc" aria-hidden="true"></canvas>' +
+    else X.innerHTML = '<canvas class="agc" aria-hidden="true"></canvas>' + BG +
       '<div class="aghd"><div><span class="aglab"></span><span class="agtt"></span></div><div class="agr"><span class="agct"></span><div class="agflt" role="group"></div></div></div>' +
       '<div class="agdeck"><div class="agslot" aria-hidden="true"></div></div>' +
       '<div class="agft"><div class="agtk"></div><span class="aghint"></span></div>' +
@@ -122,19 +123,22 @@
     C.innerHTML = ""; C.appendChild(X);
     var q = function (s) { return X.querySelector(s) };
     st.X = X; var cv = q(".agc"), deck = q(".agdeck"), slot = q(".agslot");
-    var g = ctx(cv); if (!g) throw new Error("no webgl");
+    var g = ctx(cv), U = null, TA, TB, TM;
+    if (g) { try { U = program(g) } catch (x) { free(g); g = null } }
+    var LITE = !g; if (LITE) X.classList.add("lite");
     st.g = g;
-    cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (st.dead) return; st.lost = true; cancelAnimationFrame(st.raf); st.raf = 0 });
-    cv.addEventListener("webglcontextrestored", function () { if (!st.dead && SS[mode] === st && X.isConnected) remount(st) });
-    var U = program(g);
-    var TA = tex(g, 0), TB = tex(g, 1), TM = tex(g, 2);
-    g.uniform1i(U("tA"), 0); g.uniform1i(U("tB"), 1); g.uniform1i(U("tM"), 2);
+    var BI = X.querySelectorAll(".agb"), bi = 0;
+    if (g) cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (st.dead) return; st.lost = true; cancelAnimationFrame(st.raf); st.raf = 0 });
+    if (g) cv.addEventListener("webglcontextrestored", function () { if (!st.dead && SS[mode] === st && X.isConnected) remount(st) });
+    if (g) { TA = tex(g, 0); TB = tex(g, 1); TM = tex(g, 2);
+    g.uniform1i(U("tA"), 0); g.uniform1i(U("tB"), 1); g.uniform1i(U("tM"), 2) }
     var aA = [1, 1], aB = [1, 1];
 
     /* Máscara del derretido: un lienzo pequeño que se pinta donde pasa el cursor y se vuelve a congelar */
     var M = document.createElement("canvas"); M.width = 160; M.height = 220; var mx = M.getContext("2d");
     mx.fillStyle = "#000"; mx.fillRect(0, 0, M.width, M.height); st.melt = 0;
     function meltAt(x, y, s) {
+      if (LITE) { var k = deck.querySelector(".agk.on"); if (k) { k.style.setProperty("--mx", (x / M.width * 100).toFixed(1) + "%"); k.style.setProperty("--my", (y / M.height * 100).toFixed(1) + "%") } st.hr = 1; kick(); return }
       var r = M.width * (.2 + .06 * s), gr = mx.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, "rgba(255,255,255,.55)"); gr.addColorStop(.55, "rgba(255,255,255,.22)"); gr.addColorStop(1, "rgba(255,255,255,0)");
       mx.globalCompositeOperation = "lighter"; mx.fillStyle = gr; mx.beginPath(); mx.arc(x, y, r, 0, 6.2832); mx.fill(); mx.globalCompositeOperation = "source-over";
@@ -145,10 +149,11 @@
     var dpr = 1, W = 0, Hh = 0, slotR = null;
     function size() {
       var hd = document.querySelector(".hd"); X.style.setProperty("--hdh", (hd ? hd.getBoundingClientRect().height : 68) + "px");
-      W = cv.clientWidth; Hh = cv.clientHeight; if (!W || !Hh) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); g.viewport(0, 0, cv.width, cv.height);
-      var r = slot.getBoundingClientRect(), c = cv.getBoundingClientRect();
+      var host = LITE ? (DET ? q(".agst") : X) : cv;
+      W = host.clientWidth; Hh = host.clientHeight; if (!W || !Hh) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      if (g) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); g.viewport(0, 0, cv.width, cv.height) }
+      var r = slot.getBoundingClientRect(), c = host.getBoundingClientRect();
       slotR = { x: r.left - c.left, y: r.top - c.top, w: r.width, h: r.height };
       M.height = Math.round(M.width * r.height / Math.max(1, r.width)); mx.fillStyle = "#000"; mx.fillRect(0, 0, M.width, M.height);
       layout(true); kick();
@@ -158,9 +163,15 @@
     st.kick = kick;
     function frame(ts) {
       st.raf = 0; if (!X.isConnected || C.hidden || !slotR || st.lost || document.hidden) return;
-      var busy = st.mixT < 1 || st.melt || st.ag > .02 || ts < (st.until || 0);
+      var busy = LITE || st.mixT < 1 || st.melt || st.ag > .02 || ts < (st.until || 0);
       if (!busy && !RM && st.last && ts - st.last < 48) { st.raf = requestAnimationFrame(frame); return }
       var dt = st.last ? Math.min((ts - st.last) / 1000, .05) : 1 / 60; st.last = ts;
+      if (LITE) {
+        st.hr = Math.max(0, (st.hr || 0) - dt * .7);
+        var kk = deck.querySelector(".agk.on"); if (kk) kk.style.setProperty("--hr", (st.hr * 130).toFixed(1) + "px");
+        if (st.hr > 0) st.raf = requestAnimationFrame(frame);
+        return;
+      }
       if (st.mixT < 1) st.mixT = Math.min(1, st.mixT + dt * 1.1);
       st.ag += ((st.agT || 0) - st.ag) * Math.min(1, dt * 3); st.agT = Math.max(0, (st.agT || 0) - dt * .8);
       if (st.melt) { refreeze(Math.min(.2, dt * (RM ? 3 : .9))); st.meltT = (st.meltT || 0) + dt; if (st.meltT > 5) { st.melt = 0; st.meltT = 0 } }
@@ -179,6 +190,10 @@
       var src = e.bg || FALLBACK[st.cur % FALLBACK.length], my = ++st.bgv;
       load(src, function (im) {
         if (my !== st.bgv) return;
+        if (LITE) {
+          if (!im) { if (src !== FALLBACK[0]) { e.bg = FALLBACK[st.cur % FALLBACK.length]; setBg(e) } return }
+          bi ^= 1; BI[bi].src = src; BI[bi].classList.add("on"); BI[bi ^ 1].classList.remove("on"); return
+        }
         if (!im) { if (src !== FALLBACK[0]) { e.bg = FALLBACK[st.cur % FALLBACK.length]; setBg(e) } return }
         // la imagen actual pasa a ser la anterior, y la nueva entra encima con un fundido
         g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, TB);
@@ -311,12 +326,13 @@
      los eventos o el idioma. Cada modo guarda su lienzo y lo reutiliza. */
   function dispose(s) { s.dead = true; if (s.ro) s.ro.disconnect(); document.removeEventListener("keydown", s.key); cancelAnimationFrame(s.raf); free(s.g) }
   function remount(s) { open(s.C, s.o, s.mode, true) }
-  function wake() { ["list", "detail"].forEach(function (m) { var s = SS[m]; if (!s || !s.X.isConnected) return; if (s.lost || s.g.isContextLost()) { remount(s); return } s.size(); s.kick() }) }
+  function gone(s) { return s.lost || !!(s.g && s.g.isContextLost()) }
+  function wake() { ["list", "detail"].forEach(function (m) { var s = SS[m]; if (!s || !s.X.isConnected) return; if (gone(s)) { remount(s); return } s.size(); s.kick() }) }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) wake() });
   window.addEventListener("pageshow", wake);
   function open(C, o, mode, fresh) {
     var s = SS[mode];
-    if (s && !fresh && s.C === C && !s.lost && !s.g.isContextLost()) { if (!s.X.isConnected) { C.innerHTML = ""; C.appendChild(s.X) } s.o = o; s.fill(); s.size(); s.kick(); return true }
+    if (s && !fresh && s.C === C && !gone(s)) { if (!s.X.isConnected) { C.innerHTML = ""; C.appendChild(s.X) } s.o = o; s.fill(); s.size(); s.kick(); return true }
     if (s) { dispose(s); SS[mode] = null }
     try { SS[mode] = build(C, o, mode); return true } catch (e) { try { console.warn("BDGA agenda", e) } catch (_) {} SS[mode] = null; return false }
   }
