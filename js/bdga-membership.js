@@ -68,7 +68,37 @@
   css.textContent += ".bm-p label.bm-ck{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:400;opacity:.85;margin-top:18px}" +
     ".bm-p label.bm-ck input{width:18px;height:18px;margin:0;flex:none}" +
     ".bm-det{flex:1 1 100%;margin-top:6px;font-size:13px}.bm-det div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:8px 0;border-top:1px dashed var(--l)}.bm-det span:first-child{opacity:.6}" +
-    ".bm-row>.bm-dot{flex:none}";
+    ".bm-row>.bm-dot{flex:none}" +
+    /* panel maestro interactivo */
+    ".bm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:20px 0 6px;background:var(--l);border:1px solid var(--l)}" +
+    ".bm-kpi{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;padding:16px 16px 14px;border:0;background:var(--b);color:var(--i);text-align:left;font:inherit;text-transform:none;cursor:default;transition:background .35s,color .35s}" +
+    "button.bm-kpi{cursor:pointer}button.bm-kpi:hover{background:color-mix(in srgb,var(--i) 6%,var(--b))}button.bm-kpi.on{background:var(--i);color:var(--b)}" +
+    ".bm-kpi b{font:300 clamp(28px,3.4vw,40px)/1 \"Cormorant Garamond\",\"Cormorant\",serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}" +
+    ".bm-kpi span{font:400 10px/1.3 \"Geist Mono\",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.65}" +
+    ".bm-srch{position:relative;margin:18px 0 6px}.bm-srch svg{position:absolute;left:0;top:50%;transform:translateY(-50%);opacity:.5}.bm-p .bm-srch input{padding-left:28px}" +
+    ".bm-av{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--i) 10%,var(--b));color:var(--i);font:500 12px/1 \"Geist Mono\",ui-monospace,monospace;letter-spacing:.06em}.bm-av.k{background:var(--i);color:var(--b)}" +
+    ".bm-chip{flex:none;padding:5px 9px;border:1px solid var(--l);border-radius:999px;font:400 10px/1 \"Geist Mono\",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.bm-chip.g{border-color:#2f9e5a;color:#2f9e5a}.bm-chip.k{border-color:var(--i);background:var(--i);color:var(--b)}.bm-chip.w{border-color:#c98a2b;color:#c98a2b}" +
+    ".bm-list{margin-top:10px;border-top:1px solid var(--l)}.bm-none{padding:18px 0}" +
+    ".bm-ac{border-bottom:1px solid var(--l);transition:background .35s}.bm-ac.on{background:color-mix(in srgb,var(--i) 4%,transparent)}" +
+    ".bm-ah{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:14px 8px;border:0;background:none;color:var(--i);text-align:left;font:inherit;text-transform:none;cursor:pointer}" +
+    ".bm-ah:hover .bm-an b{transform:translateX(4px)}.bm-an{flex:1;min-width:0}.bm-an b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;transition:transform .5s cubic-bezier(.16,1,.3,1)}.bm-an small{display:block;opacity:.6;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".bm-bar{display:block;height:2px;margin-top:8px;max-width:220px;background:var(--l)}.bm-bar i{display:block;height:100%;background:#2f9e5a;transform-origin:left;animation:bmBar 1.2s cubic-bezier(.16,1,.3,1) .2s both}" +
+    ".bm-cv{flex:none;width:9px;height:9px;margin:0 4px 0 2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.5;transition:transform .45s cubic-bezier(.16,1,.3,1)}.bm-ac.on .bm-cv{transform:translateY(2px) rotate(225deg)}" +
+    ".bm-dr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1)}.bm-dr.on{grid-template-rows:1fr}.bm-dr>div{min-height:0;overflow:hidden}" +
+    ".bm-ac .bm-dr>div{padding:0 8px 0 60px}.bm-ac.on .bm-dr>div{padding-bottom:16px}.bm-ac .bm-det{margin-top:0}.bm-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bm-acts .bm-b.s{margin:0}" +
+    ".bm-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}" +
+    ".bm-tc{display:flex;flex-direction:column;gap:16px;margin:0;padding:18px;border:1px solid var(--l);background:var(--b);color:var(--i);text-align:left;font:inherit;text-transform:none;cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .5s}" +
+    ".bm-tc:hover{transform:translateY(-3px);border-color:var(--i);box-shadow:0 22px 40px -28px rgba(0,0,0,.7)}.bm-tc.off{opacity:.6}" +
+    ".bm-tc-h{display:flex;align-items:center;gap:12px}.bm-tc-n{flex:1;min-width:0}.bm-tc-n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.bm-tc-n small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;opacity:.6}" +
+    ".bm-tc-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}.bm-tc-s span{display:flex;flex-direction:column;gap:4px;font:400 9px/1.2 \"Geist Mono\",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.bm-tc-s b{font:300 22px/1 \"Cormorant Garamond\",\"Cormorant\",serif;letter-spacing:0;text-transform:none;opacity:1}" +
+    ".bm-tc-f{display:flex;align-items:center;gap:8px;font-size:12px}.bm-tc-f>span:nth-child(2){flex:1;opacity:.7}.bm-go{display:inline-flex;align-items:center;gap:6px;font:400 10px/1 \"Geist Mono\",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.bm-go svg{width:12px;height:12px;transition:transform .35s}.bm-tc:hover .bm-go svg{transform:translate(3px,-3px)}" +
+    ".bm-add{align-items:center;justify-content:center;gap:8px;min-height:180px;border-style:dashed;text-align:center}.bm-add small{opacity:.6;font-size:12px}" +
+    ".bm-plus{position:relative;width:34px;height:34px;border:1px solid var(--l);border-radius:50%;transition:transform .5s cubic-bezier(.16,1,.3,1),background .35s}.bm-plus:before,.bm-plus:after{content:\"\";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:currentColor}.bm-plus:after{transform:rotate(90deg)}.bm-add.on .bm-plus{transform:rotate(45deg);background:var(--i);color:var(--b)}" +
+    ".bm-tg+.bm-dr form{padding-top:6px}" +
+    ".bm-fresh>*{animation:bmUp .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0) * 45ms + .1s)}" +
+    "@keyframes bmBar{from{transform:scaleX(0)}}" +
+    "@media (max-width:760px){.bm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-tg{grid-template-columns:1fr}.bm-ac .bm-dr>div{padding-left:8px}.bm-ah{gap:10px}.bm-ah .bm-chip{display:none}.bm-ac.on .bm-ah .bm-chip{display:inline-block}}" +
+    "@media (prefers-reduced-motion:reduce){.bm-dr,.bm-tc,.bm-cv,.bm-kpi{transition:none}.bm-fresh>*,.bm-bar i{animation:none}}";
   document.head.appendChild(css);
 
   var ov = document.createElement("div");
@@ -150,6 +180,48 @@
       esc(c ? tc(c.title) : "Bodega Collective") + "</h3><em>" + esc(c ? tx(c.sub || "") : T("Every app, one membership", "Todas las apps, una membresía")) + "</em></div></aside>";
   }
 
+  /* ── Panel maestro: piezas interactivas (cifras, avatares, filas que se despliegan) ── */
+  var tmForm = false, acctOpen = null, fresh = false;
+  function copS(n) { n = Number(n || 0); return n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(".", ",") + "M" : n >= 1e3 ? "$" + Math.round(n / 1e3) + "k" : "$" + n; }
+  function kpi(n, label, money) { return '<div class="bm-kpi"><b data-n="' + Number(n || 0) + '"' + (money ? ' data-m="1"' : "") + ">" + (fresh ? (money ? "$0" : 0) : money ? esc(copS(n)) : Number(n || 0)) + "</b><span>" + label + "</span></div>"; }
+  function avatar(s, k) { var w = String(s || "?").replace(/@.*/, "").split(/[\s._-]+/).filter(Boolean); return '<span class="bm-av' + (k ? " k" : "") + '" aria-hidden="true">' + esc(((w[0] || "?")[0] + (w[1] ? w[1][0] : "")).toUpperCase()) + "</span>"; }
+  function daysLeft(d) { return d ? Math.max(0, Math.ceil((new Date(d) - Date.now()) / 864e5)) : 0; }
+  function accRows() {
+    var RL = { master: T("Master", "Maestra"), admin: "Admin", paused: T("Admin · paused", "Admin · en pausa"), member: T("Member", "Miembro"), free: T("Free", "Gratis") };
+    var q = (P.querySelector("#bm-q") || {}).value; q = String(q == null ? acctQ : q).trim().toLowerCase();
+    var rows = accts && accts.rows ? accts.rows.filter(function (r) {
+      return (acctF === "all" || (acctF === "staff" ? /^(master|admin|paused)$/.test(r.role) : r.role === acctF)) && (!q || (String(r.email) + " " + String(r.name || "")).toLowerCase().indexOf(q) >= 0);
+    }) : null;
+    if (rows == null) return "<p>" + T("Loading…", "Cargando…") + "</p>";
+    if (!rows.length) return '<p class="bm-none">' + T("No accounts found.", "No hay cuentas.") + "</p>";
+    return rows.map(function (r, i) {
+      var st0 = /^(master|admin|paused)$/.test(r.role), dl = r.active ? daysLeft(r.current_period_end) : 0, on = acctOpen === r.id;
+      return '<div class="bm-ac' + (on ? " on" : "") + '" style="--n:' + Math.min(i, 12) + '"><button class="bm-ah" data-a="aopen" data-id="' + esc(r.id) + '" aria-expanded="' + on + '">' + avatar(r.name || r.email, r.role === "master") +
+        '<span class="bm-an"><b>' + esc(r.name || r.email) + "</b><small>" + (r.name ? esc(r.email) : r.active ? dl + " " + T("days left", "días restantes") : st0 ? T("Every app (team)", "Todas las apps (equipo)") : T("BDGA Sampler only", "Solo BDGA Sampler")) + "</small>" +
+        (r.active ? '<i class="bm-bar"><i style="width:' + Math.min(100, Math.round(dl / 31 * 100)) + '%"></i></i>' : "") + "</span>" +
+        '<span class="bm-chip' + (r.role === "master" ? " k" : r.role === "member" || r.role === "admin" ? " g" : r.role === "paused" ? " w" : "") + '">' + RL[r.role] + '</span><span class="bm-cv" aria-hidden="true"></span></button>' +
+        '<div class="bm-dr' + (on ? " on" : "") + '"><div><div class="bm-det">' + [
+          [T("Email", "Correo"), esc(r.email)],
+          [T("Status", "Estado"), r.active ? T("Member until ", "Miembro hasta el ") + esc(fmtDate(r.current_period_end)) : r.status === "canceled" ? T("Membership canceled", "Membresía cancelada") : st0 ? T("Every app (team)", "Todas las apps (equipo)") : T("BDGA Sampler only", "Solo BDGA Sampler")],
+          [T("Account created", "Cuenta creada"), esc(fmtDate(r.created_at))],
+          [T("Email confirmed", "Correo confirmado"), r.confirmed ? T("Yes", "Sí") : T("Not yet", "Todavía no")]
+        ].map(function (x) { return "<div><span>" + x[0] + "</span><span>" + x[1] + "</span></div>"; }).join("") + '</div><div class="bm-acts">' +
+        (st0 ? '<button class="bm-b s o" data-a="team">' + T("Open the team", "Ver el equipo") + "</button>" :
+          '<button class="bm-b s" data-a="grant" data-id="' + esc(r.id) + '">' + (r.active ? T("+1 month", "+1 mes") : T("Give 1 month", "Dar 1 mes")) + "</button>" +
+          (r.active ? '<button class="bm-b s r" data-a="revoke" data-id="' + esc(r.id) + '">' + (armed === r.id ? T("Confirm: remove", "Confirmar: quitar") : T("Remove membership", "Quitar membresía")) + "</button>" : "") +
+          '<button class="bm-b s o" data-a="mkadm" data-id="' + esc(r.email) + '">' + T("Make admin", "Hacer admin") + "</button>") + "</div></div></div></div>";
+    }).join("");
+  }
+  /* Las cifras suben de 0 a su valor cuando la vista llega con datos nuevos. */
+  function countUp() {
+    if (!fresh || !P.querySelector(".bm-kpi")) return; fresh = false;
+    var red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    P.querySelectorAll(".bm-kpi b[data-n]").forEach(function (el) {
+      var to = Number(el.dataset.n), m = el.dataset.m, f = function (v) { return m ? copS(v) : String(Math.round(v)); };
+      if (red || !to) { el.textContent = f(to); return; }
+      var t0 = null; (function st(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / 1100), e2 = 1 - Math.pow(1 - k, 3); el.textContent = f(to * e2); if (k < 1) requestAnimationFrame(st); })(performance.now());
+    });
+  }
   function render() {
     var h = "", art = view === "signin" || view === "signup" || view === "forgot" || view === "recovery";
     P.classList.toggle("wide", /^(accts|paycfg|team|tmed|comm|mywompi)$/.test(view));
@@ -229,23 +301,29 @@
       h += '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
     } else if (view === "team") {
       var rl = function (a) { return a.is_master ? T("Master", "Maestra") : a.active ? "Admin" : T("Paused", "En pausa"); };
-      h += "<h2>" + T("Team", "Equipo") + "</h2><p>" +
-        T("Admins upload products and events, edit only what they upload, and use every app free. Their sales go straight to their own Wompi; Bodega invoices them the commission. Only you can add admins or give memberships.",
-          "Los admins suben productos y eventos, editan solo lo que suben y usan todas las apps gratis. Sus ventas llegan directo a su propio Wompi; Bodega les factura la comisión. Solo tú puedes agregar admins o dar membresías.") + "</p>" +
-        '<div class="bm-rows">' + (team == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : team.map(function (a) {
-          return '<div class="bm-row"><span class="bm-dot' + (a.ready && (a.active || a.is_master) ? " on" : "") + '"></span><div class="em"><b>' + esc(a.name || a.email) + '</b> <span class="bm-tag' + (a.is_master || a.active ? " on" : "") + '">' + rl(a) + "</span><small>" +
-            (a.name ? esc(a.email) + " · " : "") + (a.is_master ? T("charges with Bodega’s Wompi", "cobra con el Wompi de Bodega") : esc(Number(a.commission_pct)) + "% " + T("commission", "de comisión") + " · " +
-              (a.ready ? (/^pub_test_/.test(a.public_key || "") ? T("Wompi test mode", "Wompi en modo de pruebas") : T("Wompi connected", "Wompi conectado")) : T("Wompi not connected", "Wompi sin conectar"))) + "<br>" +
-            a.products + " " + T("products", "productos") + " · " + a.events + " " + T("events", "eventos") + " · " + T("this month ", "este mes ") + esc(cop(a.month_sales)) +
-            (a.owed > 0 ? " · " + T("commission due ", "comisión por cobrar ") + esc(cop(a.owed)) : "") + "</small></div>" +
-            '<button class="bm-b s" data-a="tmed" data-id="' + esc(a.id) + '">' + T("Manage", "Gestionar") + "</button></div>";
-        }).join("")) + "</div>" + msgHtml() +
-        '<form data-f="tmadd"><p class="bm-k" style="margin:26px 0 0">' + T("Add an admin", "Agregar un admin") + "</p>" +
+      var live = team ? team.filter(function (a) { return a.is_master || a.active; }).length : 0, owed = team ? team.reduce(function (s, a) { return s + Number(a.owed || 0); }, 0) : 0,
+          sold = team ? team.reduce(function (s, a) { return s + Number(a.month_sales || 0); }, 0) : 0;
+      if (tmAdd) tmForm = true;
+      h += '<p class="bm-k">' + T("Master account", "Cuenta maestra") + "</p><h2>" + T("Team", "Equipo") + "</h2><p>" +
+        T("Admins upload products and events, edit only what they upload and use every app free. Their sales go to their own Wompi; you invoice them the commission.",
+          "Los admins suben productos y eventos, editan solo lo suyo y usan todas las apps gratis. Sus ventas van a su propio Wompi; tú les facturas la comisión.") + "</p>" +
+        (team ? '<div class="bm-kpis">' + kpi(team.length, T("On the team", "En el equipo")) + kpi(live, T("Active", "Activos")) + kpi(sold, T("Sales this month", "Ventas del mes"), 1) + kpi(owed, T("Commission due", "Comisión por cobrar"), 1) + "</div>" : "") +
+        msgHtml() +
+        '<div class="bm-tg' + (fresh ? " bm-fresh" : "") + '">' + (team == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : team.map(function (a, i) {
+          var ok = a.ready && (a.active || a.is_master);
+          return '<button class="bm-tc' + (a.active || a.is_master ? "" : " off") + '" data-a="tmed" data-id="' + esc(a.id) + '" style="--n:' + Math.min(i, 10) + '">' +
+            '<span class="bm-tc-h">' + avatar(a.name || a.email, a.is_master) + '<span class="bm-tc-n"><b>' + esc(a.name || a.email) + "</b><small>" + (a.name ? esc(a.email) : "&nbsp;") + "</small></span>" +
+            '<span class="bm-chip' + (a.is_master ? " k" : a.active ? " g" : "") + '">' + rl(a) + "</span></span>" +
+            '<span class="bm-tc-s"><span><b>' + a.products + "</b>" + T("products", "productos") + "</span><span><b>" + a.events + "</b>" + T("events", "eventos") + "</span><span><b>" + esc(copS(a.month_sales)) + "</b>" + T("this month", "este mes") + "</span><span><b>" + (a.is_master ? "—" : esc(Number(a.commission_pct)) + "%") + "</b>" + T("commission", "comisión") + "</span></span>" +
+            '<span class="bm-tc-f"><span class="bm-dot' + (ok ? " on" : "") + '"></span><span>' + (a.is_master ? T("Bodega’s Wompi", "Wompi de Bodega") : a.ready ? (/^pub_test_/.test(a.public_key || "") ? T("Wompi · test mode", "Wompi · modo de pruebas") : T("Wompi connected", "Wompi conectado")) : T("Wompi not connected", "Wompi sin conectar")) +
+            (a.owed > 0 ? " · " + T("owes ", "debe ") + esc(cop(a.owed)) : "") + '</span><span class="bm-go">' + T("Manage", "Gestionar") + " " + ARR + "</span></span></button>";
+        }).join("") + '<button class="bm-tc bm-add' + (tmForm ? " on" : "") + '" data-a="tmform" aria-expanded="' + tmForm + '" style="--n:' + Math.min((team || []).length, 10) + '"><span class="bm-plus" aria-hidden="true"></span><b>' + T("Add an admin", "Agregar un admin") + "</b><small>" + T("They need a free account first", "Primero necesita una cuenta gratis") + "</small></button>") + "</div>" +
+        '<div class="bm-dr' + (tmForm ? " on" : "") + '"><div><form data-f="tmadd">' +
         "<p>" + T("The person first creates a free account on the site. Then write their email here.", "La persona primero crea su cuenta gratis en la web. Luego escribe aquí su correo.") + "</p>" +
         '<label for="bm-ta">' + T("Email of their account", "Correo de su cuenta") + '</label><input id="bm-ta" type="email" required value="' + esc(tmAdd) + '">' +
         '<label for="bm-tn">' + T("Name shown on their products", "Nombre que se ve en sus productos") + '</label><input id="bm-tn" maxlength="80">' +
         '<label for="bm-tc">' + T("Bodega commission (% of their sales, shipping excluded)", "Comisión de Bodega (% de sus ventas, sin envío)") + '</label><input id="bm-tc" type="number" min="0" max="100" step="0.5" value="0">' +
-        btn(null, T("Add admin", "Agregar admin")) + "</form>" +
+        btn(null, T("Add admin", "Agregar admin")) + "</form></div></div>" +
         '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
     } else if (view === "tmed") {
       var e1 = tmEd || {}, ms = !!e1.is_master;
@@ -307,35 +385,23 @@
         }).join("") : "<p>" + (commMine ? T("No online sales this month.", "No hay ventas en línea este mes.") : T("No admin sales this month.", "No hay ventas de admins este mes.")) + "</p>") + "</div>" + msgHtml() +
         '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
     } else if (view === "accts") {
-      var RL = { master: T("Master", "Maestra"), admin: "Admin", paused: T("Admin · paused", "Admin · en pausa"), member: T("Member", "Miembro"), free: T("Free", "Gratis") };
-      var FL = [["all", T("All", "Todas")], ["member", T("Members", "Miembros")], ["free", T("Free", "Gratis")], ["staff", T("Team", "Equipo")]];
-      var rows = accts && accts.rows ? accts.rows.filter(function (r) { return acctF === "all" || (acctF === "staff" ? /^(master|admin|paused)$/.test(r.role) : r.role === acctF); }) : null;
-      h += "<h2>" + T("Accounts", "Cuentas") + "</h2><p>" + T("Every account on the site and its status. Only you can give or remove memberships.", "Todas las cuentas de la web y su estado. Solo tú puedes dar o quitar membresías.") + "</p>" +
-        (accts ? '<div class="bm-det" style="margin-top:10px"><div><span>' + T("Accounts", "Cuentas") + "</span><span><b>" + accts.total + "</b></span></div><div><span>" + T("Active members", "Miembros activos") + "</span><span><b>" + accts.members + "</b></span></div><div><span>" + T("Team", "Equipo") + "</span><span><b>" + accts.admins + "</b></span></div></div>" : "") +
-        '<form data-f="acctq"><label for="bm-q">' + T("Search by email or name", "Buscar por correo o nombre") + '</label><input id="bm-q" type="search" value="' + esc(acctQ) + '"></form>' +
-        '<div class="bm-tabs" role="tablist">' + FL.map(function (f) { return '<button type="button" data-a="acctf" data-id="' + f[0] + '"' + (acctF === f[0] ? ' class="on"' : "") + ">" + f[1] + "</button>"; }).join("") + "</div>" + msgHtml() +
-        '<div class="bm-rows">' + (rows == null ? "<p>" + T("Loading…", "Cargando…") + "</p>" : rows.length ? rows.map(function (r) {
-          var st0 = /^(master|admin|paused)$/.test(r.role);
-          return '<div class="bm-row"><div class="em">' + esc(r.email) + (r.name ? " · <b>" + esc(r.name) + "</b>" : "") + "<small>" +
-            (r.active ? T("Member until ", "Miembro hasta el ") + esc(fmtDate(r.current_period_end)) : r.status === "canceled" ? T("Membership canceled", "Membresía cancelada") : st0 ? T("Every app (team)", "Todas las apps (equipo)") : T("BDGA Sampler only", "Solo BDGA Sampler")) +
-            " · " + T("joined ", "creada el ") + esc(fmtDate(r.created_at)) + (r.confirmed ? "" : " · " + T("email not confirmed", "correo sin confirmar")) + "</small></div>" +
-            '<span class="bm-tag' + (r.role !== "free" && r.role !== "paused" ? " on" : "") + '">' + RL[r.role] + "</span>" +
-            (st0 ? '<button class="bm-b s o" data-a="team">' + T("Team", "Equipo") + "</button>" :
-              '<button class="bm-b s" data-a="grant" data-id="' + esc(r.id) + '">' + T("+1 month", "+1 mes") + "</button>" +
-              (r.active ? '<button class="bm-b s r" data-a="revoke" data-id="' + esc(r.id) + '">' + (armed === r.id ? T("Confirm", "Confirmar") : T("Remove", "Quitar")) + "</button>" : "") +
-              '<button class="bm-b s o" data-a="mkadm" data-id="' + esc(r.email) + '">' + T("Make admin", "Hacer admin") + "</button>") + "</div>";
-        }).join("") : "<p>" + T("No accounts found.", "No hay cuentas.") + "</p>") + "</div>" +
+      var FL = [["all", T("Accounts", "Cuentas"), accts && accts.total], ["member", T("Active members", "Miembros activos"), accts && accts.members], ["free", T("Free", "Gratis"), accts && accts.rows ? accts.rows.filter(function (r) { return r.role === "free"; }).length : 0], ["staff", T("Team", "Equipo"), accts && accts.admins]];
+      h += '<p class="bm-k">' + T("Master account", "Cuenta maestra") + "</p><h2>" + T("Accounts", "Cuentas") + "</h2><p>" + T("Every account on the site and its status. Tap a figure to filter, tap an account to see it.", "Todas las cuentas de la web y su estado. Toca una cifra para filtrar y una cuenta para verla.") + "</p>" +
+        (accts ? '<div class="bm-kpis" role="tablist">' + FL.map(function (f) { return '<button type="button" role="tab" class="bm-kpi' + (acctF === f[0] ? " on" : "") + '" data-a="acctf" data-id="' + f[0] + '" aria-selected="' + (acctF === f[0]) + '"><b data-n="' + Number(f[2] || 0) + '">' + (fresh ? 0 : Number(f[2] || 0)) + "</b><span>" + f[1] + "</span></button>"; }).join("") + "</div>" : "") +
+        '<form data-f="acctq" class="bm-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="bm-q" type="search" autocomplete="off" aria-label="' + T("Search by email or name", "Buscar por correo o nombre") + '" placeholder="' + T("Search by email or name", "Buscar por correo o nombre") + '" value="' + esc(acctQ) + '"></form>' +
+        msgHtml() + '<div class="bm-list' + (fresh ? " bm-fresh" : "") + '">' + accRows() + "</div>" +
         '<button class="bm-b o" data-a="account">' + T("Back", "Volver") + "</button>";
     }
     var x = '<button class="bm-x" data-a="close" aria-label="' + T("Close", "Cerrar") + '">×</button>';
     P.innerHTML = x + (art ? '<div class="bm-g">' + artHtml() + '<div class="bm-body">' + h + "</div></div>" : '<div class="bm-body">' + h + "</div>");
+    countUp();
   }
 
   /* Abre una vista y carga lo que necesita. */
   async function enter(v, m) {
     armed = null;
-    if (v === "team") { team = null; show(v, m); var r1 = await sb.rpc("master_team"); if (r1.error) { team = []; msg = { k: "e", t: errText(r1.error) }; } else team = r1.data || []; return render0(); }
-    if (v === "accts") { accts = null; show(v, m); return loadAccts(); }
+    if (v === "team") { team = null; tmForm = !!tmAdd; show(v, m); var r1 = await sb.rpc("master_team"); if (r1.error) { team = []; msg = { k: "e", t: errText(r1.error) }; } else { team = r1.data || []; fresh = true; } return render0(); }
+    if (v === "accts") { accts = null; acctOpen = null; show(v, m); fresh = true; return loadAccts(); }
     if (v === "mywompi") { myt = null; show(v, m); var r2 = await sb.rpc("my_team"); if (r2.error) msg = { k: "e", t: errText(r2.error) }; else myt = r2.data; return render0(); }
     if (v === "paycfg") { payCfg = null; show(v, m); var r3 = await sb.rpc("admin_pay_settings_get"); if (r3.error) msg = { k: "e", t: errText(r3.error) }; else payCfg = r3.data; return render(); }
     if (v === "comm") {
@@ -375,6 +441,17 @@
       team = dr.data || []; sellersP = null; return show("team", { k: "k", t: T("Removed from the team.", "Quitado del equipo.") });
     }
     if (a === "acctf") { acctF = id; return render0(); }
+    if (a === "aopen") {
+      var ac = b.parentNode, o = !ac.classList.contains("on");
+      P.querySelectorAll(".bm-ac.on").forEach(function (x) { if (x !== ac) { x.classList.remove("on"); x.querySelector(".bm-dr").classList.remove("on"); x.querySelector(".bm-ah").setAttribute("aria-expanded", "false"); } });
+      ac.classList.toggle("on", o); ac.querySelector(".bm-dr").classList.toggle("on", o); b.setAttribute("aria-expanded", o); acctOpen = o ? id : null; armed = null; return;
+    }
+    if (a === "tmform") {
+      tmForm = !tmForm; b.classList.toggle("on", tmForm); b.setAttribute("aria-expanded", tmForm);
+      var dr0 = P.querySelector(".bm-dr"); if (dr0) dr0.classList.toggle("on", tmForm);
+      if (tmForm) setTimeout(function () { var i0 = P.querySelector("#bm-ta"); if (i0) try { i0.focus({ preventScroll: true }); } catch (x) {} }, 350);
+      return;
+    }
     if (a === "mkadm") { tmAdd = id; return enter("team"); }
     if (a === "cdet") { commOpen = commOpen === id ? null : id; return render(); }
     if (a === "cmark") {
@@ -411,6 +488,9 @@
     }
   });
 
+  ov.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "bm-q" && view === "accts") { var L = P.querySelector(".bm-list"); if (L) { L.classList.remove("bm-fresh"); L.innerHTML = accRows(); } }
+  });
   ov.addEventListener("submit", async function (e) {
     e.preventDefault();
     var f = e.target.dataset.f, em = P.querySelector("#bm-em"), pw = P.querySelector("#bm-pw");
@@ -422,7 +502,7 @@
       var ta = await sb.rpc("master_team_add", { email: gv("#bm-ta"), commission_pct: gv("#bm-tc") === "" ? 0 : Number(gv("#bm-tc")), name: gv("#bm-tn") || null });
       busy = false;
       if (ta.error) { msg = { k: "e", t: errText(ta.error) }; return render0(); }
-      team = ta.data || []; tmAdd = ""; sellersP = null; msg = { k: "k", t: T("Added. They now see “Manage the shop” in their account and must connect their Wompi to sell.", "Listo. Ya ve «Administrar la tienda» en su cuenta y debe conectar su Wompi para vender.") };
+      team = ta.data || []; tmAdd = ""; tmForm = false; sellersP = null; msg = { k: "k", t: T("Added. They now see “Manage the shop” in their account and must connect their Wompi to sell.", "Listo. Ya ve «Administrar la tienda» en su cuenta y debe conectar su Wompi para vender.") };
       render(); return;
     }
     if (f === "tmed") {
