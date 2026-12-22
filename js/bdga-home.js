@@ -8,11 +8,7 @@
   "use strict";
   var H = window.BDGAHome = {};
   var ES = {
-    "Bodega Collective — Bogotá, Colombia": "Bodega Collective — Bogotá, Colombia",
-    "An all-night store": "Una bodega abierta toda la noche",
-    "for people who make things.": "para quien crea.",
-    "Shop now": "Ir a la tienda", "Become a member": "Hazte miembro",
-    "Move the lens · drag to change": "Mueve la lente · arrastra para cambiar", "Tap to open · swipe to change": "Toca para abrir · desliza para cambiar",
+    "Records, films, clothing and the tools we build, made and sold by independent creators.": "Discos, películas, ropa y las herramientas que construimos, hechos y vendidos por creadores independientes.",
     "Previous": "Anterior", "Next": "Siguiente",
     "Shop": "Tienda", "Gallery": "Galería", "Interactive": "Interactivo", "Events": "Eventos", "Archive": "Archivo", "Collective": "Colectivo",
     "View product": "Ver producto", "Open the app": "Abrir la app", "See the roll": "Ver el rollo", "View event": "Ver evento",
@@ -93,19 +89,16 @@
 
   function build(C) {
     if (lens) { lens.destroy(); lens = null }
-    var touch = !(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
     C.innerHTML =
       '<div class="hm">' +
-      /* Portada: lente de vidrio */
+      /* Portada: lente de vidrio al centro; debajo, el título y un texto corto */
       '<section class="hm-hero hl" tabindex="-1">' +
-      '<div class="hm-hc"><p class="hm-k">' + E(T("Bodega Collective — Bogotá, Colombia")) + '</p>' +
-      '<h1 class="hm-h1">' + E(T("An all-night store")) + ' <em>' + E(T("for people who make things.")) + '</em></h1>' +
-      '<div class="hm-cta"><button type="button" class="hm-b1" data-go="">' + E(T("Shop now")) + ' <i aria-hidden="true">→</i></button><button type="button" class="hm-b2" data-go="membership">' + E(T("Become a member")) + '</button></div>' +
-      '<p class="hm-hint">' + E(T(touch ? "Tap to open · swipe to change" : "Move the lens · drag to change")) + '</p></div>' +
+      '<div class="hm-hc"><h1 class="hm-h1">tools 2 create</h1>' +
+      '<p class="hm-lead">' + E(T("Records, films, clothing and the tools we build, made and sold by independent creators.")) + '</p></div>' +
       '</section>' +
       /* Tienda, justo debajo */
       '<section class="hm-shop" id="hm-shop"><div class="hm-sh hmr"><span class="hm-n"><i>Nº 01</i>' + E(T("Shop")) + '</span><p class="hm-p">' + E(T("Made and sold by the people who made it.")) + '</p><button type="button" class="hm-lk" data-go=""><span>' + E(T("See the whole shop")) + '</span>' + AR + '</button></div>' +
-      '<div class="hm-prs"></div></section>' +
+      '<div class="hm-grid"></div></section>' +
       /* Manifiesto */
       '<section class="hm-man"><p class="hm-big hmr"><b>Bodega Collective</b> ' + E(T("is a store, an archive, a set of tools and a calendar.")) + '</p>' +
       '<div class="hm-mr hmr"><p class="hm-p">' + E(T("Everything here was made by someone who also sells it: no middlemen, no algorithm, no warehouse. Just people who make things and a place to show them.")) + '</p><dl class="hm-st"></dl></div></section>' +
@@ -130,7 +123,7 @@
       if (b.dataset.go === "") { var sn = document.getElementById("shopnow"); if (sn) sn.click(); return }
       bcGo(b.dataset.go);
     };
-    C.onkeydown = function (e) { var a = e.target.closest && e.target.closest(".hm-pr"); if (a && e.key === "Enter" && e.target === a) bcGo("p-" + a.dataset.p) };
+    C.onkeydown = function (e) { var a = e.target.closest && e.target.closest(".tile"); if (a && e.key === "Enter" && e.target === a) bcGo("p-" + a.dataset.p) };
   }
 
   function fill(C) {
@@ -141,13 +134,19 @@
     /* cifras */
     C.querySelector(".hm-st").innerHTML = [[prods.length, "products"], [rolls.length, "rolls"], [photos, "photos"], [apps.length, "apps"], [evs.length, "events"]].map(function (x) { return '<div><dt>' + pad(x[0]) + '</dt><dd>' + E(T(x[1])) + '</dd></div>' }).join("");
     /* tienda */
-    var L = prods.filter(function (p) { return p.stock > 0 }).concat(prods.filter(function (p) { return !(p.stock > 0) })).slice(0, 8);
-    if (L.length > 4) L = L.slice(0, L.length - L.length % 4);
-    C.querySelector(".hm-prs").innerHTML = !ready && !L.length ? '<p class="hm-empty">' + E(T("Loading the shelf…")) + '</p>' : !L.length ? '<p class="hm-empty">' + E(T("The shelf is being restocked.")) + '</p>' :
-      L.map(function (p) {
-        var im = p.images && p.images[0] ? '<img alt="" loading="lazy" decoding="async" src="' + (typeof img === "function" ? img(p.images[0]) : p.images[0]) + '">' : '';
-        return '<article class="hm-pr hmr" data-p="' + E(p.id) + '" tabindex="0"><div class="hm-pi">' + im + '<span class="hm-tag">' + E(T(p.cat)) + '</span></div><div class="hm-pt"><div><b>' + E(p.name) + '</b><span>' + E(p.artist) + ' · ' + (typeof fmt === "function" ? fmt(p.price) : p.price) + '</span></div>' +
-          (p.stock > 0 ? '<button type="button" class="add" aria-label="' + E(T("Add to cart")) + ': ' + E(p.name) + '">' + E(T("Add")) + '</button>' : '<em>' + E(T("Sold out")) + '</em>') + '</div></article>' }).join("");
+    var L = prods.filter(function (p) { return p.stock > 0 }).concat(prods.filter(function (p) { return !(p.stock > 0) })).slice(0, 6);
+    if (L.length > 3) L = L.slice(0, L.length - L.length % 3);
+    var G = C.querySelector(".hm-grid");
+    if (!L.length) { G.innerHTML = '<p class="empty">' + E(T(!ready ? "Loading the shelf…" : "The shelf is being restocked.")) + '</p>' }
+    else {
+      G.innerHTML = "";
+      L.forEach(function (p) {
+        var out = !(p.stock > 0), d = document.createElement("article");
+        d.className = "tile link"; d.dataset.cur = "View"; d.tabIndex = 0; d.dataset.p = p.id;
+        d.innerHTML = '<div class="pimg">' + (typeof cover === "function" ? cover(p) + cover2(p) : '') + '</div><span class="tag">' + E(T(p.cat)) + (out ? ' · ' + E(T("Sold out")) : '') + '</span><div class="info"><div><h2>' + E(p.name) + '</h2><span>' + E(p.artist) + ' · ' + (typeof fmt === "function" ? fmt(p.price) : p.price) + '</span></div><button class="add"' + (out ? ' disabled' : '') + ' aria-label="' + E(T("Add to cart")) + ': ' + E(p.name) + '">' + E(T("Add")) + '</button></div>';
+        G.appendChild(d);
+      });
+    }
     /* lente */
     if (lens) lens.set(slides());
   }
