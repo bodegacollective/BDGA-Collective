@@ -7,19 +7,19 @@ Todo es HTML, CSS y JS sin build. **El código de las apps no está aquí**: cad
 - Sitio: `https://bodegacollective.net` (dominio comprado en Cloudflare; Cloudflare Pages, proyecto `bodega-collective`, publica `main`; cada pull request tiene su link de vista previa).
   Cloudflare corre `sh build.sh`, que arma `dist/` solo con lo público (sin README, CLAUDE.md, docs ni migraciones);
   cabeceras en `_headers`. Los links viejos (GitHub Pages y Netlify) mandan al sitio nuevo.
-- En local: `python3 -m http.server 8000` y abrir `http://localhost:8000`.
+- En local: `python3 tools/servir.py` y abrir `http://localhost:8000` (sirve las direcciones limpias igual que Cloudflare).
 
 ## Apps
 
 | # | App | Repo (privado) | Ruta en la web | Acceso |
 |---|---|---|---|---|
-| 01 | BDGA Sampler | `bodegacollective/bdga-sampler` | `#c-sampler` | Cuenta gratis |
-| 02 | Tee Studio | `bodegacollective/bdga-tee-studio` | `#c-tee` | Membresía |
-| 03 | BDGA Studio | `bodegacollective/bdga-studio` | `#c-studio` | Membresía |
-| 04 | BDGA Master Bus | `bodegacollective/bdga-master-bus` | `#c-master` | Membresía |
-| 05 | BDGA Drawbook | `bodegacollective/bdga-drawbook` | `#c-drawbook` | Membresía |
-| 06 | BDGA Blackbook | `bodegacollective/bdga-blackbook` | `#c-blackbook` | Membresía |
-| 07 | Beat Vault | `bodegacollective/bdga-beat-vault` | `#c-beatvault` | Membresía |
+| 01 | BDGA Sampler | `bodegacollective/bdga-sampler` | `/interactive/sampler` | Cuenta gratis |
+| 02 | Tee Studio | `bodegacollective/bdga-tee-studio` | `/interactive/tee` | Membresía |
+| 03 | BDGA Studio | `bodegacollective/bdga-studio` | `/interactive/studio` | Membresía |
+| 04 | BDGA Master Bus | `bodegacollective/bdga-master-bus` | `/interactive/master` | Membresía |
+| 05 | BDGA Drawbook | `bodegacollective/bdga-drawbook` | `/interactive/drawbook` | Membresía |
+| 06 | BDGA Blackbook | `bodegacollective/bdga-blackbook` | `/interactive/blackbook` | Membresía |
+| 07 | Beat Vault | `bodegacollective/bdga-beat-vault` | `/interactive/beatvault` | Membresía |
 
 Cada repo de app tiene `app.html`, sus archivos públicos en `assets/` (modelos 3D, imágenes) y `deploy.sh`, que la publica con respaldo de la versión anterior. Un cambio en una app no toca las demás ni esta web.
 
@@ -72,8 +72,15 @@ La web abre cada app en un iframe con `<base href=".../object/public/assets/<app
 index.html                 La web
 404.html                   Página de error
 css/eclipse.css            Estilo Eclipse (capa encima del CSS de index.html)
-fonts/                     Geist, Geist Mono y Cormorant Italic (OFL)
-img/                       Fotos de los rollos, flyer y portadas de las apps (tool-*.jpg)
+fonts/                     Geist, Geist Mono, Cormorant y Cormorant Italic (OFL)
+img/                       Fotos de los rollos (r1-…, r2-…, r3-…), flyer, portadas de las apps (tool-*.jpg),
+                           logos, loader e intro; img/hm/ (tiras de la homepage) e img/thumb/ (portadas chicas)
+js/bdga-home.js            Homepage (/): tienda, manifiesto, galería y colectivo
+js/bdga-mercury.js         Portada de la homepage: cromo líquido (WebGL propio)
+js/bdga-fx.js              Efectos de cromo líquido del resto de la web (cursor, títulos, pie, galería, llave)
+js/bdga-ring.js            Interactive: la pantalla de apps
+js/bdga-agenda.js          Eventos: la agenda de vidrio
+js/bdga-faq.js             Ayuda y preguntas frecuentes
 js/bdga-config.js          URL de Supabase y llave pública (publishable): pública por diseño
 js/bdga-membership.js      Panel de cuenta, membresías, pagos, pantallas de acceso y carga de apps
 js/bdga-shop.js            Conecta la tienda con Supabase
@@ -82,6 +89,7 @@ supabase/migrations/       Base de datos: membresías, respaldos, archivos públ
 supabase/functions/        wompi-webhook (avisos de pago de Wompi)
 build.sh, _headers         Arman y configuran lo que publica Cloudflare Pages
 tools/revisar.py           Revisión de código muerto, CSS e imágenes sin uso (solo lee)
+tools/servir.py            Servidor local con las direcciones de _redirects
 docs/                      Mapa de la web y copia del estilo anterior (estilos-v1/)
 ```
 
@@ -96,7 +104,8 @@ docs/                      Mapa de la web y copia del estilo anterior (estilos-v
 - Poner las llaves de Wompi en la web y hacer un pago de prueba.
 - Textos legales (términos, privacidad, envíos, contacto): siguen en borrador.
 - Beat Vault: conectar su biblioteca a Supabase (ver repo `bdga-beat-vault`).
-- Optimizar peso de `img/` (~35 MB).
+- Peso de `img/` (~35 MB): los JPG ya están en calidad ~80 y progresivos; achicarlos más se notaría
+  (el grano de la película pesa). Lo que queda es servir versiones más chicas en la cuadrícula de la galería.
 
 ## Créditos
 

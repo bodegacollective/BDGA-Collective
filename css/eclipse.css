@@ -909,7 +909,7 @@ html:not([data-theme="dark"]) .fxsh{--fxs:#9a9da3}
 @media (prefers-reduced-motion:reduce){.fxsh{animation:none;background:none;-webkit-text-fill-color:currentColor}.fxsh *{-webkit-text-fill-color:currentColor}}
 
 /* =====================================================================
-   Homepage (/): portada con lente de vidrio (js/bdga-lens.js), tienda,
+   Homepage (/): portada de mercurio (js/bdga-mercury.js), tienda,
    manifiesto, galería y colectivo (js/bdga-home.js).
    Misma tipografía que el resto del sitio: titulares en Cormorant Garamond
    recta, etiquetas en Geist Mono, texto en Geist.
