@@ -155,3 +155,20 @@ html .bm-menu button{text-transform:none}
 .evcat,html[data-theme="dark"] .evcat,.evco .evcat{border-radius:999px;font-family:var(--f-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
 .elh{border-bottom-color:var(--line)}
 html:not([data-theme="dark"]) header.hd{background:rgba(13,14,16,.95)}
+
+/* Esquinas redondeadas en toda la página (mismo radio que la Shop y las tarjetas): botones 12px, tarjetas e imágenes var(--r)/14px */
+html .mbx .mvbtn,.mvbtn{border-radius:12px}
+.mvstrip button{border-radius:12px}
+.evposter,.evzoom img{border-radius:14px}
+.evbar .mvbtn{border-radius:10px}
+#collections .clist{gap:clamp(10px,1.2vw,16px);padding:clamp(12px,2vw,28px)}
+#collections .cban{border-radius:var(--r);isolation:isolate}
+#collections .cban .cimg{border-radius:inherit}
+html #inventory .istats{border-radius:var(--r);overflow:hidden}
+html #inventory .imine{border-radius:10px}
+html .bm-p .bm-kpis{border-radius:14px;overflow:hidden}
+html .bm-p .bm-tc{border-radius:14px}
+html .bm-p .bm-ac.on{border-radius:10px}
+.gph img{border-radius:var(--r)}
+#gvbtn,#gvmenu{border-radius:10px}
+.strip img{border-radius:8px}
