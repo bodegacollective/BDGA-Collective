@@ -1928,7 +1928,7 @@ function mvLogo(){var im=document.querySelector("#hlogo img");return im?'<img cl
 function renderMembership(){
   var M=$("membership"),tools=COLL.filter(function(c){return c.tool}),D=function(s){return ' style="--d:'+s+'s"'};
   M.innerHTML='<div class="mbx mbinv">'+
-  '<section class="mvh"><p class="mbk mvside mvf"'+D(2.4)+'>'+t("Members only")+' — Nº 002</p><div class="mvcol">'+
+  '<section class="mvh"><span class="mvbmark" aria-hidden="true"><i></i></span><p class="mbk mvside mvf"'+D(2.4)+'>'+t("Members only")+' — Nº 002</p><div class="mvcol">'+
    '<p class="mvdear mva"'+D(.2)+'>'+t("Dear creator,")+'</p>'+
    '<h1 class="mvh1"><span class="mva mvl1"'+D(.4)+'>'+t("One membership opens")+' '+t("every tool we make,")+'</span> <em class="mva"'+D(.56)+'>'+t("for a month at a time.")+'</em></h1>'+
    '<p class="mvp mva"'+D(.8)+'>'+t("Seven private apps for sound, image and drawing. No subscription and no auto-renewal: when you want another month, you simply pay it.")+'</p>'+
