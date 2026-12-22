@@ -1110,6 +1110,7 @@ button{text-transform:capitalize}
 <script src="js/bdga-ring.js"></script>
 <script src="js/bdga-faq.js"></script>
 <script src="js/bdga-agenda.js"></script>
+<script src="js/bdga-fx.js"></script>
 <script src="js/bdga-shop.js"></script>
 <script>
 /* Rutas: direcciones limpias (/shop/<id>, /events/<id>, /gallery/<id>…). Por dentro cada sección
@@ -1141,6 +1142,11 @@ function p2h(p){try{p=decodeURIComponent(p||"/")}catch(e){}p=p.replace(/\/+$/,""
 function bcH(){var h=p2h(location.pathname);return h?"#"+h:""}
 function bcGo(h,rep){var p=h2p(h);if(p===location.pathname)return;try{history[rep?"replaceState":"pushState"](null,"",p)}catch(e){location.href=p;return}window.dispatchEvent(new Event("bcroute"))}
 window.bcH=bcH;window.bcGo=bcGo;
+/* Al cambiar de sección, una lámina de cromo líquido cubre y descubre la página (js/bdga-fx.js) */
+(function(){var go=bcGo,sec=function(p){return String(p||"/").split("/")[1]||""};
+  window.bcGo=bcGo=function(h,rep){var p=h2p(h);if(p===location.pathname)return;
+    if(!window.BDGAFx||!BDGAFx.wipe||sec(p)===sec(location.pathname)||document.body.classList.contains("lock"))return go(h,rep);
+    BDGAFx.wipe(function(){go(h,rep)})}})();
 window.addEventListener("popstate",function(){window.dispatchEvent(new Event("bcroute"))});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var u=a.getAttribute("href");if(u.indexOf("//")===0||/^\/(img|js|css|fonts)\//.test(u))return;e.preventDefault();bcGo(p2h(u))});
 var $=function(i){return document.getElementById(i)};
@@ -2039,7 +2045,7 @@ function mvLogo(){var im=document.querySelector("#hlogo img");return im?'<img cl
 function renderMembership(){
   var M=$("membership"),tools=COLL.filter(function(c){return c.tool}),D=function(s){return ' style="--d:'+s+'s"'};
   M.innerHTML='<div class="mbx mbinv">'+
-  '<section class="mvh"><span class="mvbmark" aria-hidden="true"><i></i></span><p class="mbk mvside mvf"'+D(2.4)+'>'+t("Members only")+' — Nº 002</p><div class="mvcol">'+
+  '<section class="mvh"><span class="mvbmark" aria-hidden="true"><i></i></span><div class="mvkey" aria-hidden="true"></div><p class="mbk mvside mvf"'+D(2.4)+'>'+t("Members only")+' — Nº 002</p><div class="mvcol">'+
    '<p class="mvdear mva"'+D(.2)+'>'+t("Dear creator,")+'</p>'+
    '<h1 class="mvh1"><span class="mva mvl1"'+D(.4)+'>'+t("One membership opens")+' '+t("every tool we make,")+'</span> <em class="mva"'+D(.56)+'>'+t("for a month at a time.")+'</em></h1>'+
    '<p class="mvp mva"'+D(.8)+'>'+t("Seven private apps for sound, image and drawing. No subscription and no auto-renewal: when you want another month, you simply pay it.")+'</p>'+
@@ -2063,6 +2069,7 @@ function renderMembership(){
    ].map(function(x,i){return '<li><i>0'+(i+1)+'</i><b>'+t(x[0])+'</b><p>'+x[1]+'</p></li>'}).join("")+'</ol></section></div>';
   M.querySelectorAll(".mvstrip button").forEach(function(b){b.onclick=function(){bcGo("c-"+b.dataset.id)}});
   M.querySelector(".mbfree").onclick=function(){bcGo("c-sampler")};
+  if(window.BDGAFx)BDGAFx.key(M.querySelector(".mvkey"));
   M.querySelector(".mbgo").onclick=function(){var S=mbState();if(S.admin&&!S.active){bcGo("interactive");return}if(!window.BDGA)return;if(S.signed&&!S.payOn){BDGA.account("account");return}BDGA.joinMember()};
   mbFit();
   mbSync();
