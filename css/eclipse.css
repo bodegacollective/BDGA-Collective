@@ -660,6 +660,7 @@ body.agon #events{padding:0}
   transition:transform .95s cubic-bezier(.16,1,.3,1),opacity .6s,background .5s,border-color .5s,-webkit-backdrop-filter .5s,backdrop-filter .5s;
   text-shadow:0 1px 14px rgba(0,0,0,.55)}
 .agk.now{transition:none}
+.agk{transform:translate(-50%,-50%)}
 .agk.side{background:rgba(20,21,24,.42);border:1px solid rgba(218,220,223,.16);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -30px rgba(0,0,0,.8)}
 .agk.side>*{opacity:.5;transition:opacity .5s}
 .agk.side:hover>*{opacity:.8}
@@ -785,3 +786,9 @@ a.agp-row:hover i{opacity:1;transform:translate(3px,-3px)}
 }
 @media (prefers-reduced-motion:reduce){.agk.inR,.agk.inL{animation:none}}
 .agp{-webkit-user-select:text;user-select:text}
+/* Espera de Eventos: el mismo escenario oscuro mientras llegan los datos */
+.agwait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse 60% 50% at 50% 50%,#17181b,#0b0c0e 70%)}
+.agwait i{width:min(300px,60vw);height:min(420px,56vh);border-radius:22px;border:1px solid rgba(218,220,223,.14);background:linear-gradient(110deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.03) 70%) 0 0/300% 100%;animation:agWait 1.6s linear infinite}
+.agwait span{font:500 10px/1 var(--f-m);letter-spacing:.22em;text-transform:uppercase;color:#8b8e94}
+@keyframes agWait{from{background-position:100% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.agwait i{animation:none}}
