@@ -57,8 +57,8 @@ h1{font-weight:600}
 .itile h2{font-weight:600;letter-spacing:-.03em}
 
 /* Cursiva fina: solo como acento editorial */
-.ft-nav span,.ab-man p,.ab-rt,.ab-cta>p,.ab-cta>h3{font-family:var(--f-i)!important;font-weight:400}
-.ab-man p,.ab-cta>h3{font-weight:300}
+.ft-nav span,.ab-man p,.ab-rt{font-family:var(--f-i)!important;font-weight:400}
+.ab-man p{font-weight:300}
 
 /* ---- Etiquetas: Geist Mono, mayúsculas, aire ---- */
 .cban .cnum,.cban .cmeta,.gmeta dt,.gph figcaption,.lbc,.elh,.evtop,.evsec h3,.evcdate i,.evcv,.ups h3 em,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
@@ -88,7 +88,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--mute);outline:none;bo
 .add,html[data-theme="dark"] .add{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:10px;font-family:var(--f-m);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px}
 .add:hover:not(:disabled),html[data-theme="dark"] .add:hover:not(:disabled){background:transparent;color:var(--ink);border-color:var(--ink)}
 .sum .add{padding:14px}
-.ibox .add,.ab-cta .add,html[data-theme="dark"] .ab-cta .add{background:#DADCDF;color:#0D0E10;border-color:#DADCDF}
+.ibox .add{background:#DADCDF;color:#0D0E10;border-color:#DADCDF}
 .tag,html[data-theme="dark"] .tag{background:rgba(13,14,16,.72);color:#DADCDF;border:1px solid rgba(218,220,223,.18);border-radius:999px;font-family:var(--f-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #cart .cn{background:var(--ink);color:var(--bg)}
 #cartmsg{background:var(--ink);color:var(--bg);font-family:var(--f-m);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
