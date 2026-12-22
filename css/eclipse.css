@@ -249,8 +249,6 @@ html[data-theme="dark"]{--chs:rgba(255,255,255,.95);--chv:linear-gradient(180deg
 .wman{font:400 clamp(25px,4.2vw,50px)/1.16 "Cormorant Garamond","Cormorant",serif!important;letter-spacing:-.012em}
 .wman .w.i{font-family:var(--f-i);font-style:italic;background-image:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .wman small{font-family:var(--f-m)!important;font-weight:400!important;letter-spacing:.18em}
-/* Galería: el nombre de cada rollo en serif recta, como Música/Film/Merch */
-html .cban h1{font-family:"Cormorant Garamond","Cormorant",serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:.005em!important;font-size:clamp(40px,5.8vw,96px)!important;line-height:.95!important;font-variant-numeric:lining-nums}
 /* Carrito y encabezados de página en serif recta */
 html #cartpage .dhead h2{font-family:"Cormorant Garamond","Cormorant",serif!important;font-weight:400!important;letter-spacing:-.025em!important;font-size:clamp(44px,5.6vw,84px);line-height:1}
 #cartbody .empty{color:var(--mute);font-size:16px}
@@ -305,3 +303,19 @@ html:not([data-theme="dark"]) #bcfilm .s{background:linear-gradient(transparent,
 .cban .cov::after{content:none!important;display:none!important}
 .strip{isolation:isolate}
 .strip::after,.lb::after{z-index:-1}
+
+/* ══ Membership: la oferta en dos columnas ══
+   Izquierda: duración, precio y cómo se paga. Derecha: el botón y, debajo, el estado de la cuenta.
+   Abajo, tras una línea: el logo como firma y la nota del Sampler. */
+.mvdeal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:end;gap:22px 48px;padding:clamp(24px,3.6vh,34px) 0}
+.mvdl{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.mvdl .mvpr{display:block;font:300 clamp(46px,4.8vw,66px)/.92 var(--f-s)!important;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.mvdl .mvpr small{margin-left:10px;font:400 11px/1 var(--f-m);letter-spacing:.2em;color:var(--mute);vertical-align:.4em}
+.mvdn{margin:0;font-size:13px;line-height:1.4;color:var(--mute)}
+.mvdr{display:flex;flex-direction:column;align-items:stretch;gap:14px;width:100%;justify-self:end}
+html .mbx .mvdr .mvbtn{justify-content:space-between;width:100%}
+.mvdr .mvstat{margin:0;justify-content:flex-start;align-items:flex-start;line-height:1.6;white-space:normal}
+.mvdr .mvstat i{margin-top:.5em}
+.mvfoot{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-top:clamp(16px,2.4vh,22px)}
+.mvfoot .mvlogo{height:clamp(24px,3.2vh,30px);opacity:.75}
+@media (max-width:700px){.mvdeal{grid-template-columns:1fr;align-items:stretch;gap:20px}.mvdr{width:100%}.mvdl .mvpr{font-size:clamp(42px,13vw,56px)!important}}
