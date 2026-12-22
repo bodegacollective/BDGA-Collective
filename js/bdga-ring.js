@@ -113,7 +113,6 @@
       '<button type="button" class="bxpw">' + PW + '</button></div>' +
       '<button type="button" class="bxar bxpv">' + CH(-1) + '</button><button type="button" class="bxar bxnx">' + CH(1) + '</button>' +
       '<div class="bxinfo"><div class="bxtk">' + A.map(function () { return "<i></i>" }).join("") + '</div>' +
-      '<div class="bxti"></div><p class="bxmeta"><span><span class="bxsub"></span><span class="bxtag"></span></span><span class="bxlk"></span><button type="button" class="bxgo"><span></span>' + ARR + '</button></p>' +
       '<p class="bxhint"></p></div>' +
       '<ul class="bxsr"></ul>' +
       '<div class="bxeng"><img class="bxebg" alt="" src="img/r1-29.jpg" decoding="async"><div class="bxesh"></div>' +
@@ -146,18 +145,63 @@
 
     function atlas() {
       if (!st.ready || !st.pa) return;
-      var cols = 2, rows = Math.ceil(N / cols), cw = 1024, chh = Math.round(cw / st.pa);
+      var mx = g.getParameter(g.MAX_TEXTURE_SIZE) || 4096, cols = 2, rows = Math.ceil(N / cols), cw = st.wide ? 1536 : 1024, chh = Math.round(cw / st.pa);
+      if (cw * cols > mx || chh * rows > mx) { cw = 1024; chh = Math.round(cw / st.pa) }
       var c = document.createElement("canvas"); c.width = cw * cols; c.height = chh * rows;
       var x = c.getContext("2d"); x.fillStyle = "#141416"; x.fillRect(0, 0, c.width, c.height);
       imgs.forEach(function (im, i) {
         if (!im.naturalWidth) return;
         var ox = (i % cols) * cw, oy = Math.floor(i / cols) * chh, s = Math.max(cw / im.naturalWidth, chh / im.naturalHeight);
         var w = im.naturalWidth * s, h = im.naturalHeight * s;
-        x.save(); x.beginPath(); x.rect(ox, oy, cw, chh); x.clip(); x.drawImage(im, ox + (cw - w) / 2, oy + (chh - h) / 2, w, h); x.restore();
+        x.save(); x.beginPath(); x.rect(ox, oy, cw, chh); x.clip(); x.drawImage(im, ox + (cw - w) / 2, oy + (chh - h) / 2, w, h);
+        card(x, st.o.apps[i], i, ox, oy, cw, chh); x.restore();
       });
       g.bindTexture(g.TEXTURE_2D, tex); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, c);
       g.uniform2f(U("cells"), cols, rows); kick();
     }
+
+    /* La ficha de la app va dentro de su pantalla: degradado oscuro abajo y el texto encima.
+       Los tamaños se piensan en píxeles de pantalla y se pasan a la textura (k). */
+    function card(x, a, i, ox, oy, cw, chh) {
+      var k = cw / Math.max(200, st.dispW || 800), sm = (st.dispW || 800) < 560;
+      var pd = (sm ? 16 : 28) * k, tsz = (sm ? 22 : 32) * k, msz = (sm ? 9 : 10.5) * k;
+      var gr = x.createLinearGradient(0, oy + chh, 0, oy + chh * .4);
+      gr.addColorStop(0, "rgba(5,5,6,.9)"); gr.addColorStop(.45, "rgba(5,5,6,.55)"); gr.addColorStop(1, "rgba(5,5,6,0)");
+      x.fillStyle = gr; x.fillRect(ox, oy, cw, chh);
+      var gt = x.createLinearGradient(0, oy, 0, oy + chh * .22);
+      gt.addColorStop(0, "rgba(5,5,6,.5)"); gt.addColorStop(1, "rgba(5,5,6,0)");
+      x.fillStyle = gt; x.fillRect(ox, oy, cw, chh * .22);
+      function ls(v) { if ("letterSpacing" in x) x.letterSpacing = v + "px" }
+      function mono() { x.font = "500 " + msz + 'px "Geist Mono",ui-monospace,monospace'; ls(msz * .16) }
+      x.textBaseline = "alphabetic"; x.textAlign = "left";
+      // arriba: número y categoría, y si hace falta, el acceso
+      mono(); x.fillStyle = "rgba(218,220,223,.78)";
+      var top = (pad(i) + " / " + pad(N - 1) + (a.tag ? "  ·  " + a.tag : "")).toUpperCase();
+      x.fillText(top, ox + pd, oy + pd + msz);
+      if (a.lock) {
+        var lk = a.lock.toUpperCase(), lw = x.measureText(lk).width + msz * 1.8, lh = msz * 2.3, lx = ox + cw - pd - lw, ly = oy + pd - msz * .35;
+        x.strokeStyle = "rgba(218,220,223,.45)"; x.lineWidth = Math.max(1, k); x.beginPath();
+        if (x.roundRect) x.roundRect(lx, ly, lw, lh, lh / 2); else x.rect(lx, ly, lw, lh); x.stroke();
+        x.fillStyle = "#DADCDF"; x.fillText(lk, lx + msz * .9, ly + lh / 2 + msz * .36);
+      }
+      // abajo: título, descripción y "Abrir"
+      var go = st.o.t("Launch").toUpperCase(), gw = x.measureText(go).width, aw = msz * 1.3;
+      var by = oy + chh - pd;
+      x.fillStyle = "#f4f5f6"; x.fillText(go, ox + cw - pd - gw - aw - msz * .5, by);
+      x.strokeStyle = "#f4f5f6"; x.lineWidth = Math.max(1, k * 1.1); x.beginPath();
+      var ax = ox + cw - pd - aw, ay = by - msz * .1;
+      x.moveTo(ax, ay); x.lineTo(ax + aw * .8, ay - aw * .8); x.moveTo(ax + aw * .2, ay - aw * .8); x.lineTo(ax + aw * .8, ay - aw * .8); x.lineTo(ax + aw * .8, ay - aw * .2);
+      x.moveTo(ox + cw - pd - gw - aw - msz * .5, by + msz * .55); x.lineTo(ox + cw - pd, by + msz * .55); x.stroke();
+      var sub = a.sub.toUpperCase(), room = cw - pd * 2 - gw - aw - msz * 3;
+      x.fillStyle = "rgba(218,220,223,.72)";
+      while (sub.length > 4 && x.measureText(sub).width > room) sub = sub.slice(0, -2).replace(/\s+$/, "") + "…";
+      x.fillText(sub, ox + pd, by);
+      x.font = "600 " + tsz + 'px "Geist","Helvetica Neue",Arial,sans-serif'; ls(-tsz * .03); x.fillStyle = "#f4f5f6";
+      x.fillText(a.title.toUpperCase(), ox + pd - tsz * .04, by - msz * 1.9);
+      ls(0);
+    }
+    st.atlas = atlas;
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 32px "Geist"'), document.fonts.load('500 11px "Geist Mono"')]).then(atlas, atlas);
 
     /* Tamaño: el escenario llena la pantalla debajo del encabezado */
     function size() {
@@ -167,12 +211,13 @@
       var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       st.cv.width = Math.round(w * dpr); st.cv.height = Math.round(h * dpr);
       g.viewport(0, 0, st.cv.width, st.cv.height);
-      var asp = w / h, wide = asp > 1.05, pa = wide ? 1.5 : 1.25;
+      var asp = w / h, wide = asp > 1.05, pa = wide ? 1.5 : asp < .8 ? 1 : 1.25;
       var Hh = Wd / (2 * pa), half = Math.tan(Wd / 2);
-      var tx = half / (wide ? .5 : .78);
-      var maxY = (h / w) * (wide ? .58 : .5); if (Hh / tx > maxY) tx = Hh / maxY;
-      st.tx = tx; st.H = Hh; st.cy = -(h / w) * (wide ? .15 : .15);
-      if (pa !== st.pa) { st.pa = pa; atlas() }
+      var tx = half / (wide ? .64 : .86);
+      var maxY = (h / w) * (wide ? .76 : .62); if (Hh / tx > maxY) tx = Hh / maxY;
+      st.tx = tx; st.H = Hh; st.cy = -(h / w) * (wide ? .025 : .05);
+      var dw = half / tx * w;
+      if (pa !== st.pa || wide !== st.wide || Math.abs(dw - (st.dispW || 0)) > (st.dispW || 1) * .1) { st.pa = pa; st.wide = wide; st.dispW = dw; clearTimeout(st.at); st.at = setTimeout(atlas, st.atlasOnce ? 120 : 0); st.atlasOnce = 1 }
       g.uniform2f(U("res"), st.cv.width, st.cv.height);
       kick();
     }
@@ -209,8 +254,7 @@
       g.uniform1f(U("dark"), dark); g.uniform1f(U("intro"), 1 - Math.pow(1 - st.intro, 3)); g.uniform1f(U("lens"), RM ? 0 : .1);
       g.uniform1f(U("tm"), (ts % 1000) * .37); g.uniform1i(U("T"), 0);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
-      var i = md(Math.round(st.rot), N); if (i !== st.idx) show(i, st.idx < 0 ? 0 : (Math.round(st.rot) > st.lastK ? 1 : -1));
-      st.lastK = Math.round(st.rot);
+      var i = md(Math.round(st.rot), N); if (i !== st.idx) show(i);
       var moving = st.drag || Math.abs(st.tgt - st.rot) > 1e-4 || Math.abs(st.vs) > 1e-4 || st.intro < 1;
       if (moving) st.raf = requestAnimationFrame(frame);
     }
@@ -218,17 +262,11 @@
     function step(d) { go(Math.round(st.tgt) + d) }
 
     /* Textos de abajo: el título rueda hacia arriba o hacia abajo */
-    function show(i, dir) {
+    function show(i) {
       st.idx = i; var a = st.o.apps[i]; ss("bc-ring", a.id);
-      var ti = q(".bxti"), h = el("h2", "bxt" + (dir ? (dir > 0 ? " in1" : " in0") : ""), esc(a.title));
-      [].forEach.call(ti.children, function (o) { o.className = "bxt " + (dir > 0 ? "out1" : "out0"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o) }, 700) });
-      ti.appendChild(h);
-      q(".bxsub").textContent = pad(i) + " / " + pad(N - 1) + " · " + a.sub; q(".bxtag").textContent = a.tag ? " · " + a.tag : "";
-      q(".bxlk").textContent = a.lock || ""; q(".bxlk").hidden = !a.lock;
       q(".bxnm b").textContent = a.title; q(".bxnm em").textContent = pad(i) + "/" + pad(N - 1);
       q(".bxnm s").style.setProperty("--p", ((i + 1) / N).toFixed(3));
       [].forEach.call(q(".bxtk").children, function (b, j) { b.className = j === i ? "on" : "" });
-      q(".bxgo").setAttribute("aria-label", st.o.t("Launch") + ": " + a.title);
     }
     function open(i) { var a = st.o.apps[md(i, N)]; ss("bc-ring", a.id); st.o.open(a.id) }
 
@@ -271,7 +309,6 @@
     };
     document.addEventListener("keydown", st.key);
     q(".bxpv").onclick = function () { step(-1) }; q(".bxnx").onclick = function () { step(1) };
-    q(".bxgo").onclick = function () { open(Math.round(st.rot)) };
     q(".bxtk").onclick = function (e) { var b = e.target.closest("i"); if (!b) return; var j = [].indexOf.call(this.children, b), c0 = Math.round(st.rot), dd = j - md(c0, N); if (dd > N / 2) dd -= N; if (dd < -N / 2) dd += N; go(c0 + dd) };
     q(".bxsr").onclick = function (e) { var b = e.target.closest("button[data-i]"); if (b) open(+b.dataset.i) };
     q(".bxpw").onclick = function () { power(false) };
@@ -328,7 +365,6 @@
     q(".bxstt").textContent = t("Engine on");
     q(".bxpw").setAttribute("aria-label", t("Turn off")); q(".bxpw").title = t("Turn off");
     q(".bxpv").setAttribute("aria-label", t("Previous")); q(".bxnx").setAttribute("aria-label", t("Next"));
-    q(".bxgo span").textContent = t("Launch");
     q(".bxhint").textContent = t("Drag, scroll or use the arrows");
     q(".bxek").textContent = "Bodega Collective — " + t("App engine");
     q(".bxeh").textContent = t("Start the engine.");
@@ -337,7 +373,7 @@
     q(".bxes span").textContent = t("Loading apps") + " · " + A.length;
     q(".bxsr").innerHTML = A.map(function (a, i) { return '<li><button type="button" data-i="' + i + '">' + esc(t("Launch") + ": " + a.title) + (a.lock ? " (" + esc(a.lock) + ")" : "") + '</button></li>' }).join("");
     var tk = q(".bxtk"); [].forEach.call(tk.children, function (b, i) { b.title = A[i].title });
-    if (st.idx >= 0) { st.idx = -1; q(".bxti").innerHTML = ""; st.kick() }
+    if (st.atlas && st.atlasOnce) st.atlas();
   }
 
   /* Se llama cada vez que se entra a Interactivo (y al cambiar idioma o sesión). */
