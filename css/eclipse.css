@@ -206,3 +206,46 @@ html:not([data-theme="dark"]) body::after{content:"";position:fixed;inset:0;z-in
 @media (prefers-reduced-motion:reduce){html body::after{animation:none!important}.mvh::before,.ab-man::before{display:none}}
 html[data-theme="dark"] .mvh::before,html[data-theme="dark"] .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(218,220,223,.075),transparent 70%)}
 html:not([data-theme="dark"]) .mvh::before,html:not([data-theme="dark"]) .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.85),transparent 70%)}
+
+/* ══ Cada sección con su identidad (sin cambiar la diagramación) ══
+   Membership = carta (acento champaña, marcas de corte); Collective = cuarto oscuro (acento ámbar, número de rollo).
+   Tres tonos de fondo alternados y una sección invertida por página. */
+:root{--chp:#8C7A57;--amb:#9A5F33;--t2:color-mix(in srgb,var(--ink) 2.5%,var(--bg));--t3:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+html[data-theme="dark"]{--chp:#C8B89A;--amb:#C98A5B}
+/* sección invertida: en tema oscuro va clara (papel cálido); en tema claro va oscura */
+.mvinfo,.ab-con{--bg:#E7E5E0;--ink:#15171A;--mute:#5E6168;--line:#CFCCC5;--chp:#7A6845;--amb:#8A5229;background:var(--bg);color:var(--ink);border-top:0}
+html:not([data-theme="dark"]) .mvinfo,html:not([data-theme="dark"]) .ab-con{--bg:#0D0E10;--ink:#DADCDF;--mute:#8B8E94;--line:#25272C;--chp:#C8B89A;--amb:#C98A5B}
+.ab-con::before{display:none}
+.mvinfo a,.ab-con a{color:var(--ink)}
+
+/* tonos alternados */
+.mvstrip{background:var(--t2)}
+.ab-rows{background:var(--t2)}
+#abman2{background:var(--t3)}
+.ab-ints{background:var(--t2);padding-bottom:clamp(40px,5vw,72px)}
+
+/* Membership: acento champaña en lo pequeño */
+.mbinv .mbk,.mvlist i,.mvstrip i{color:var(--chp)}
+.mvh1 em,.mvih em,.mvdear{color:color-mix(in srgb,var(--chp) 78%,var(--ink))}
+.mvh .mvrule{background:color-mix(in srgb,var(--chp) 45%,var(--line))}
+.mvprice i{border-bottom-color:color-mix(in srgb,var(--chp) 55%,transparent)}
+.mvlist{border-top-color:color-mix(in srgb,var(--chp) 40%,var(--line))}
+/* Membership: marcas de corte en las esquinas, como un pliego de imprenta */
+.mvinfo{position:relative}
+.mvh::after,.mvinfo::after{content:"";position:absolute;inset:clamp(14px,2vw,28px);pointer-events:none;--cm:color-mix(in srgb,var(--chp) 70%,transparent);
+  background:linear-gradient(var(--cm),var(--cm)) left top/16px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) left top/1px 16px no-repeat,
+    linear-gradient(var(--cm),var(--cm)) right top/16px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) right top/1px 16px no-repeat,
+    linear-gradient(var(--cm),var(--cm)) left bottom/16px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) left bottom/1px 16px no-repeat,
+    linear-gradient(var(--cm),var(--cm)) right bottom/16px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) right bottom/1px 16px no-repeat}
+
+/* Collective: acento ámbar en lo pequeño */
+.ab-mk span:first-child,.ab-lab,.ab-row i{color:var(--amb)}
+.ab-mk{border-top-color:color-mix(in srgb,var(--amb) 45%,var(--line))}
+.ab-man p .w.i,.ab-ch em{color:color-mix(in srgb,var(--amb) 72%,var(--ink))}
+.ab-cr:hover .mbk{color:var(--amb)}
+/* Collective: el número de la sección como marca de agua, en contorno finísimo */
+.ab-man{overflow:hidden}
+.ab-wm{position:absolute;right:clamp(10px,3vw,48px);bottom:-.24em;z-index:-1;pointer-events:none;user-select:none;
+  font:200 clamp(150px,24vw,380px)/1 var(--f-s);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:transparent;
+  -webkit-text-stroke:1px color-mix(in srgb,var(--amb) 20%,transparent)}
+@media (max-width:760px){.ab-wm{font-size:clamp(120px,42vw,200px);right:6px}.mvh::after,.mvinfo::after{inset:10px}}
