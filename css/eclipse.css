@@ -710,9 +710,9 @@ body.agon #events{padding:0}
    Escritorio: la tarjeta a la izquierda sobre el fondo del evento; la información a la derecha,
    con su propio desplazamiento. Celular: la tarjeta arriba y la información debajo. */
 body.agdon #events{padding:0}
-.agd{--px:clamp(20px,5vw,96px);--cw:min(390px,34vw,calc((100svh - var(--hdh,68px) - 170px)*.72));height:calc(100svh - var(--hdh,68px));min-height:600px}
+.agd{--px:max(clamp(20px,5vw,96px),calc((100% - 1560px)/2));--gap:clamp(40px,5vw,110px);--cw:min(460px,34vw,calc((100svh - var(--hdh,68px) - 170px)*.72));height:calc(100svh - var(--hdh,68px));min-height:600px}
 .agst{position:absolute;inset:0}
-.agst::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent calc(var(--px) + var(--cw) + 10px),rgba(8,9,11,.62) calc(var(--px)*1.6 + var(--cw) + 120px),rgba(8,9,11,.8))}
+.agst::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent calc(var(--px) + var(--cw) + 10px),rgba(8,9,11,.62) calc(var(--px) + var(--cw) + var(--gap) + 120px),rgba(8,9,11,.8))}
 .agd .agslot,.agd .agk{left:calc(var(--px) + var(--cw)/2);top:calc(50% + 26px)}
 .agd .agk{cursor:default}
 .agd .agk-go{border:0;width:100%;cursor:pointer;text-transform:none}
@@ -730,9 +730,9 @@ body.agdon #events{padding:0}
 .agnav button:hover:not(:disabled){background:#ECEDEF;color:#0b0c0e}
 .agnav button:disabled{opacity:.3;cursor:default}
 .agpos{padding:0 8px;font:500 10px/1 var(--f-m);letter-spacing:.16em;color:#b5b8bd}
-.agp{position:absolute;z-index:15;top:0;bottom:0;right:0;left:calc(var(--px)*1.6 + var(--cw));overflow-y:auto;overscroll-behavior:contain;padding:calc(clamp(16px,2.4vh,26px) + 64px) var(--px) 56px 0;
+.agp{position:absolute;z-index:15;top:0;bottom:0;right:0;left:calc(var(--px) + var(--cw) + var(--gap));overflow-y:auto;overscroll-behavior:contain;padding:calc(clamp(16px,2.4vh,26px) + 64px) var(--px) 56px 0;
   scrollbar-width:thin;scrollbar-color:rgba(218,220,223,.25) transparent;-webkit-mask:linear-gradient(180deg,transparent 0,#000 56px,#000 calc(100% - 48px),transparent);mask:linear-gradient(180deg,transparent 0,#000 56px,#000 calc(100% - 48px),transparent)}
-.agp-in{max-width:620px;color:#ECEDEF;text-shadow:0 1px 18px rgba(0,0,0,.5)}
+.agp-in{max-width:none;color:#ECEDEF;text-shadow:0 1px 18px rgba(0,0,0,.5)}
 .agp-k{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:0;font:500 10px/1.4 var(--f-m);letter-spacing:.2em;text-transform:uppercase;color:#a6a9ae}
 .agp-k .evst{color:#ECEDEF}
 .agp-h{margin:16px 0 0;font:500 clamp(36px,4vw,60px)/.98 var(--f-s);letter-spacing:-.035em;text-transform:none;color:#fff;overflow-wrap:anywhere}
