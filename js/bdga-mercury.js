@@ -1,8 +1,9 @@
 /* Bodega · Portada de mercurio (homepage).
-   Fondo blanco puro (tema claro) o negro puro (tema oscuro) y, en el centro, la palabra
+   Fondo con un degradado radial suave (claro: blanco al centro y gris perla en los bordes;
+   oscuro: un halo grafito que se apaga a negro; colores en --mc0/--mc1 del CSS) y, en el centro, la palabra
    BODEGA con las letras exactas del logo (img/bodega-word.svg, trazada del logo) en
    cromo, con la misma paleta del resto del sitio. La superficie es mercurio quieto:
-   plana, refleja el fondo y no se ve; el cursor (o el dedo) deja ondas que solo
+   plana, refleja el degradado y no se ve; el cursor (o el dedo) deja ondas que solo
    aparecen como cromo donde el metal se inclina, y un toque deja caer una gota que
    también mueve las letras.
    Un contexto WebGL propio que solo dibuja con la portada a la vista (más lento con el
@@ -18,7 +19,7 @@
   var VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   var FS = [
     "precision highp float;",
-    "uniform sampler2D TS,TB;uniform vec2 res;uniform vec4 rip[" + N + "],wr;uniform float tm,lt,sc;uniform vec3 bg;",
+    "uniform sampler2D TS,TB;uniform vec2 res;uniform vec4 rip[" + N + "],wr;uniform float tm,lt,sc;uniform vec3 b0,b1;",
     /* paleta del cromo del sitio (--chv): claro = acero, oscuro = plata */
     "float chv(float f){f=clamp(f,0.,1.);",
     " float a=mix(.494,.98,1.-lt),b=mix(.29,.78,1.-lt),c=mix(.078,.40,1.-lt),d=mix(.333,.70,1.-lt),e=mix(.557,.945,1.-lt);",
@@ -41,6 +42,10 @@
     "    g+=dv/max(d,1e-4)*e*k*cos((d-R)*k);}",
     "  float tilt=length(g);",
     /* fondo: plano refleja el fondo puro; inclinado, el estudio (cromo) */
+    /* degradado radial centrado en la palabra; un grano mínimo evita las bandas */
+    "  vec2 qd=(px-wr.xy)/res.y;float rd=length(qd*vec2(.78,1.));",
+    "  vec3 bg=mix(b0,b1,smoothstep(.02,.95,rd));",
+    "  bg+=(fract(sin(dot(px,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;",
     "  vec3 c=mix(bg,studio(g),smoothstep(.05,.3,tilt));",
     /* letras: el metal las desplaza un poco (refracción) y tienen biselado propio */
     "  vec2 o=-g*.0045*vec2(res.y/res.x,1.);",
@@ -60,7 +65,13 @@
     "  gl_FragColor=vec4(c,1.);}"
   ].join("\n");
 
-  function rgb(s) { var m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [m[0] / 255, m[1] / 255, m[2] / 255] }
+  /* color del CSS (#rgb o #rrggbb) a [0..1] */
+  function col(s, d) {
+    var h = String(s || "").trim().replace(/^#/, "");
+    if (h.length === 3) h = h.replace(/./g, "$&$&");
+    if (!/^[0-9a-f]{6}$/i.test(h)) return d;
+    return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
+  }
   function introOpen() {
     if (document.documentElement.classList.contains("nointro")) return false;
     var iv = document.getElementById("intro");
@@ -90,7 +101,7 @@
         gl.useProgram(P); var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         var a = gl.getAttribLocation(P, "p"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-        ["TS", "TB", "res", "rip", "wr", "tm", "lt", "sc", "bg"].forEach(function (k) { U[k] = gl.getUniformLocation(P, k) });
+        ["TS", "TB", "res", "rip", "wr", "tm", "lt", "sc", "b0", "b1"].forEach(function (k) { U[k] = gl.getUniformLocation(P, k) });
         gl.uniform1i(U.TS, 0); gl.uniform1i(U.TB, 1);
         cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lite() });
         hero.classList.add("mc-gl");
@@ -176,14 +187,15 @@
     }
     function draw() {
       for (var i = 0; i < N; i++) if (rip[i * 4 + 3] > 0 && tm - rip[i * 4 + 2] > 4.6) rip[i * 4 + 3] = 0;
-      var cs = getComputedStyle(hero), bg = rgb(cs.backgroundColor), lt = document.documentElement.getAttribute("data-theme") !== "dark";
+      var cs = getComputedStyle(hero), lt = document.documentElement.getAttribute("data-theme") !== "dark";
+      var c0 = col(cs.getPropertyValue("--mc0"), lt ? [1, 1, 1] : [.11, .114, .13]), c1 = col(cs.getPropertyValue("--mc1"), lt ? [.9, .9, .91] : [0, 0, 0]);
       gl.viewport(0, 0, cv.width, cv.height);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TS);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, TB);
       gl.uniform4fv(U.rip, rip); gl.uniform2f(U.res, cv.width, cv.height);
       gl.uniform4f(U.wr, rect[0], rect[1], rect[2], rect[3]);
       gl.uniform1f(U.sc, Math.min(cv.width, cv.height * 1.6));
-      gl.uniform1f(U.tm, tm); gl.uniform1f(U.lt, lt ? 1 : 0); gl.uniform3f(U.bg, bg[0], bg[1], bg[2]);
+      gl.uniform1f(U.tm, tm); gl.uniform1f(U.lt, lt ? 1 : 0); gl.uniform3f(U.b0, c0[0], c0[1], c0[2]); gl.uniform3f(U.b1, c1[0], c1[1], c1[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 

@@ -2278,10 +2278,24 @@ setTimeout(function(){if(!loaded){loaded=true;refresh()}},10000);
   db.collection("sales").onSnapshot(function(sn){salesDocs=sn.docs;salesOk=true;recalcSold()},function(){salesOk=false});
   db.collection("events").onSnapshot(function(sn){var m=sn.docs.map(function(d){return evNorm(d.id,d.data()||{})}),t0=new Date();t0.setHours(0,0,0,0);var k=function(e){return new Date(e.date[0],e.date[1]-1,e.date[2]).getTime()},up=m.filter(function(e){return k(e)>=t0.getTime()}).sort(function(a,b){return k(a)-k(b)}),ps=m.filter(function(e){return k(e)<t0.getTime()}).sort(function(a,b){return k(b)-k(a)});ps.forEach(function(e){e.past=true});EVENTS=up.concat(ps);if(m.length&&m.every(function(e){return typeof e.raw.order==="number"}))EVENTS=m.slice().sort(function(a,b){return b.raw.order-a.raw.order});evLoaded=true;refresh();renderXAdm()},function(){evLoaded=true;refresh()});
   db.collection("orderstatus").onSnapshot(function(sn){var m={};sn.docs.forEach(function(d){m[d.id]=(d.data()||{}).status});ost=m;recalcSold();if(uid)renderMine()},function(){});
-  if(uid)db.doc("orders/"+uid).onSnapshot(function(sn){var l=(sn.exists&&(sn.data()||{}).list)||{};myOrders=Object.keys(l).map(function(k){return Object.assign({id:k},l[k])}).sort(function(a,b){return b.createdAt-a.createdAt});renderMine()},function(){});
-  if(canEdit){loadStaffOrders();setInterval(function(){if(!document.hidden&&!$("inventory").hidden)loadStaffOrders()},20000)}
-  /* Si cambia el estado de la cuenta (p. ej. un admin acaba de conectar su Wompi). */
-  window.addEventListener("bdgaaccess",function(){var x=window.BDGA&&BDGA.access?BDGA.access().a:null;if(x&&x.is_admin){staffReady=!!x.ready;isMaster=!!x.is_master}});
+  var offMine=null;
+  function subMine(){if(offMine){offMine();offMine=null}myOrders=[];if(uid)offMine=db.doc("orders/"+uid).onSnapshot(function(sn){var l=(sn.exists&&(sn.data()||{}).list)||{};myOrders=Object.keys(l).map(function(k){return Object.assign({id:k},l[k])}).sort(function(a,b){return b.createdAt-a.createdAt});renderMine()},function(){})}
+  subMine();
+  if(canEdit)loadStaffOrders();
+  setInterval(function(){if(canEdit&&!document.hidden&&!$("inventory").hidden)loadStaffOrders()},20000);
+  /* Si cambia la cuenta (inicia o cierra sesión, se renueva la sesión, un admin conecta su
+     Wompi o la cuenta maestra le cambia el rol), la tienda vuelve a saber quién es y qué
+     puede hacer, sin recargar la página: inventario, eventos, pedidos y botones. */
+  window.addEventListener("bdgaaccess",async function(){
+    var st=window.BDGA&&BDGA.access?BDGA.access():null,x=st&&st.a,u0=uid,before=[uid,canEdit,isMaster,staffReady].join("|");
+    try{me=st&&st.signed&&user?await user.me():null}catch(e){me=null}
+    uid=me&&me.id||null;
+    if(!uid){canEdit=isMaster=staffReady=false}else if(x){canEdit=!!x.is_admin;isMaster=!!x.is_master;staffReady=!!x.ready}
+    if(before===[uid,canEdit,isMaster,staffReady].join("|"))return;
+    if(u0!==uid)subMine();
+    orders=[];if(canEdit)loadStaffOrders();
+    refresh();
+  });
 })();
 </script>
 <script>

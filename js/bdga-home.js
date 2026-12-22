@@ -22,6 +22,8 @@
     "Records pressed, released and sold by the artists themselves.": "Discos prensados, lanzados y vendidos por los propios artistas.",
     "Prints, stills and screenings from our directors and photographers.": "Copias, fotogramas y proyecciones de nuestros directores y fotógrafos.",
     "Garments and objects, made in small runs by independent designers.": "Prendas y objetos, hechos en tirajes cortos por diseñadores independientes.",
+    "Records · Film · Merch · Apps": "Discos · Film · Merch · Apps", "Made by independent creators": "Hecho por creadores independientes",
+    "Play with the mercury": "Juega con el mercurio", "Scroll": "Desliza", "Bogotá, Colombia": "Bogotá, Colombia",
     "Sound": "Sonido", "Apparel": "Prendas", "Photo": "Foto", "Art": "Arte"
   };
   function T(k) { try { if (window.Z && Z.es && !Z.es.__hm2) { Object.keys(ES).forEach(function (x) { if (!Z.es.hasOwnProperty(x)) Z.es[x] = ES[x] }); Z.es.__hm2 = 1 } } catch (e) {} return typeof t === "function" ? t(k) : k }
@@ -32,7 +34,10 @@
   var ROW2 = ["r2-60.jpg", "r1-21.jpg", "r2-10.jpg", "r3-25.jpg", "r1-33.jpg", "r2-51.jpg", "r1-28.jpg", "r2-47.jpg", "r1-11.jpg", "r2-34.jpg", "r1-20.jpg", "r1-29.jpg"];
   var ROLL = { r1: "cinestill-800", r2: "fujifilm-200", r3: "kodak-vision-500t" };
   var EDGE = { r1: "CINESTILL 800T", r2: "FUJIFILM 200", r3: "KODAK VISION 500T" };
-  var merc = null;
+  var merc = null, clk = 0;
+  var DN = '<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>';
+  /* hora de Bogotá para la esquina de la portada */
+  function now() { try { return new Intl.DateTimeFormat("en-GB", { timeZone: "America/Bogota", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()) } catch (e) { return "" } }
 
   function chapter(n, id, label, title, lead, link, go, body) {
     return '<section class="hm-ch" id="hm-' + id + '"><div class="hm-chh hmr">' +
@@ -48,12 +53,18 @@
 
   function build(C) {
     if (merc) { merc.destroy(); merc = null }
+    clearInterval(clk);
     C.innerHTML =
       '<div class="hm">' +
-      /* Portada: mercurio con BODEGA en cromo, sin texto */
-      '<section class="hm-hero" role="img" aria-label="Bodega Collective"></section>' +
+      /* Portada: mercurio con BODEGA en cromo y, en las esquinas, datos cortos */
+      '<section class="hm-hero" aria-label="Bodega Collective">' +
+      '<div class="hm-cn tl"><b>Bodega Collective</b><span>' + E(T("Est. 2026 · Independent")) + '</span></div>' +
+      '<div class="hm-cn tr"><b>' + E(T("Bogotá, Colombia")) + '</b><span><i class="hm-geo">4°42′N 74°04′W ·</i><time class="hm-clk">' + now() + '</time> COT</span></div>' +
+      '<div class="hm-cn bl"><b>' + E(T("Records · Film · Merch · Apps")) + '</b><span>' + E(T("Made by independent creators")) + '</span></div>' +
+      '<button type="button" class="hm-cn br" data-go="#hm-man"><b>' + E(T("Play with the mercury")) + '</b><span>' + E(T("Scroll")) + ' ' + DN + '</span></button>' +
+      '</section>' +
       /* Manifiesto */
-      '<section class="hm-man"><h1 class="hm-big hmr"><b>Bodega Collective</b> ' + E(T("is a store, an archive, a set of tools and a calendar.")) + '</h1>' +
+      '<section class="hm-man" id="hm-man"><h1 class="hm-big hmr"><b>Bodega Collective</b> ' + E(T("is a store, an archive, a set of tools and a calendar.")) + '</h1>' +
       '<div class="hm-mr hmr"><p class="hm-p">' + E(T("Everything here was made by someone who also sells it: no middlemen, no algorithm, no warehouse. Just people who make things and a place to show them.")) + '</p><dl class="hm-st"></dl></div></section>' +
       chapter(1, "gallery", "Gallery", "We shoot on film, and we show the whole roll.", "Rolls of CineStill, Fujifilm and Kodak shot by the collective. No retouching and no best-of: every frame, in order, the way it came out of the lab.", "Open the archive", "collections",
         '<div class="hm-film">' + strip(ROW1, 1) + strip(ROW2, -1) + '</div>') +
@@ -66,11 +77,14 @@
     var hero = C.querySelector(".hm-hero"), hd = document.querySelector("header.hd");
     if (hd) hero.style.setProperty("--hdh", hd.offsetHeight + "px");
     if (window.BDGAMercury) merc = BDGAMercury.mount(hero);
+    var ck = C.querySelector(".hm-clk");
+    clk = setInterval(function () { if (!ck.isConnected) { clearInterval(clk); return } ck.textContent = now() }, 20000);
   }
 
   function bind(C) {
     C.onclick = function (e) {
       var b = e.target.closest("[data-go],[data-cat]"); if (!b || !C.contains(b)) return;
+      if ((b.dataset.go || "").charAt(0) === "#") { var to = C.querySelector(b.dataset.go); if (to) to.scrollIntoView({ behavior: "smooth", block: "start" }); return }
       if (b.dataset.cat) { var c = b.dataset.cat; if (typeof goCat === "function") goCat(c === "music" ? "Music" : c === "film" ? "Film" : "Merchandise"); return }
       bcGo(b.dataset.go);
     };
