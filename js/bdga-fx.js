@@ -123,7 +123,7 @@
     c.width = W; c.height = W; c.setAttribute("aria-hidden", "true"); D.body.appendChild(c);
     var st = { x: -200, y: -200, px: -200, py: -200, vx: 0, vy: 0, hov: 0, dn: 0, R: 22, on: false, el: null, mx: 0, my: 0, rel: [] };
     var SEL = "a,button,[role=button],summary,label[for],select,.tile,.rcard,.ab-row,.agk,.bxtk i";
-    function magnetOk(e) { if (!e || e.closest(".bx,#intro,.lb")) return false; var r = e.getBoundingClientRect(); return r.width <= 340 && r.height <= 130 }
+    function magnetOk(e) { if (!e || e.closest(".bx,#intro,.lb,.hm-hero")) return false; var r = e.getBoundingClientRect(); return r.width <= 340 && r.height <= 130 }
     D.addEventListener("pointermove", function (e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
       st.px = e.clientX; st.py = e.clientY;
@@ -146,7 +146,7 @@
         var a2 = 1 - Math.exp(-dt * 20), ox = st.x, oy = st.y; st.x += (tgtx - st.x) * a2; st.y += (tgty - st.y) * a2;
         st.vx += ((st.x - ox) / Math.max(dt, .001) * .045 - st.vx) * .3; st.vy += ((st.y - oy) / Math.max(dt, .001) * .045 - st.vy) * .3;
         var vl = Math.hypot(st.vx, st.vy); if (vl > 26) { st.vx *= 26 / vl; st.vy *= 26 / vl }
-        var hv = st.el ? 1 : 0, hide = !st.on || D.body.classList.contains("hascur") || D.body.classList.contains("lock") && !D.querySelector(".lb:not([hidden])");
+        var hv = st.el ? 1 : 0, hide = !st.on || D.body.classList.contains("hmlens") || D.body.classList.contains("hascur") || D.body.classList.contains("lock") && !D.querySelector(".lb:not([hidden])");
         st.hov += (hv - st.hov) * (1 - Math.exp(-dt * 12)); st.dn += ((st.down ? 1 : 0) - st.dn) * (1 - Math.exp(-dt * 18));
         st.R += ((m ? Math.min(28, Math.max(18, Math.min(r.width, r.height) * .45)) : 22) - st.R) * (1 - Math.exp(-dt * 10));
         c.style.opacity = hide ? 0 : 1; H.classList.toggle("fxnc", !hide || D.body.classList.contains("hascur"));
