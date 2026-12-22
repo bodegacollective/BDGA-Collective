@@ -588,7 +588,7 @@ html[data-theme="dark"] .evcat{background:#fff;color:#000;border-color:#fff}
 .evmeta svg{flex:none;opacity:.7}
 .evtop{display:flex;align-items:center;gap:12px;margin-bottom:clamp(16px,2vw,28px);font:400 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 /* Piezas que comparten Membresía y el detalle del evento: etiqueta mono, botón, líneas finas y la
-   entrada de cada línea. La hoja de Membresía vive en css/eclipse.css (.mk-*). */
+   entrada de cada línea. Los planes de Membresía viven en css/eclipse.css (.pl-*). */
 #membership{width:100%;padding:0;overflow:hidden}
 .mbk{margin:0;font:400 10px/1.4 var(--f-m,monospace);letter-spacing:.22em;text-transform:uppercase;color:var(--mute,var(--ink))}
 .mvrule{height:1px;background:var(--line);transform-origin:left}
@@ -1065,6 +1065,7 @@ button{text-transform:capitalize}
 <script src="js/bdga-ring.js"></script>
 <script src="js/bdga-faq.js"></script>
 <script src="js/bdga-agenda.js"></script>
+<script src="js/bdga-plans.js"></script>
 <script src="js/bdga-fx.js"></script>
 <script src="js/bdga-mercury.js"></script>
 <script src="js/bdga-home.js"></script>
@@ -2010,62 +2011,133 @@ function mbCop(n){return "$"+Math.round(n).toLocaleString("es-CO")}
 function mbDate(d){return d.toLocaleDateString(lang==="es"?"es-CO":"en-US",{day:"numeric",month:"short",year:"numeric"})}
 /* El logo (el mismo del encabezado) firma la carta de la membresía y la ficha del evento. */
 function mvLogo(){var im=document.querySelector("#hlogo img");return im?'<img class="mvlogo" alt="Bodega Collective" src="'+im.getAttribute("src")+'">':""}
-/* Membresía (/membership): una hoja de papel sobre una foto del archivo. Arriba, los datos como créditos;
-   al centro, el título corre en letras gigantes detrás de un mazo de fotos (clic = la siguiente);
-   abajo, el texto, el botón y el estado de la cuenta. Debajo, otra hoja con las apps y las seis preguntas. */
-var MKPH=[["img/r1-38.jpg","CineStill 800T · 38A"],["img/r3-19.jpg","Kodak Vision 500T · 19A"],["img/r1-13.jpg","CineStill 800T · 13A"],["img/r2-60.jpg","Fujifilm 200 · 60A"]];
-function renderMembership(){
-  try{Object.assign(Z.es,{"Membership:":"Membresía:","One month, seven apps":"Un mes, siete apps","Price:":"Precio:","one payment":"un solo pago","Renewal:":"Renovación:","Never automatic":"Nunca automática","What it opens":"Lo que abre","Bodega archive":"Archivo Bodega","Next photo":"Siguiente foto"})}catch(e){}
-  var M=$("membership"),tools=COLL.filter(function(c){return c.tool}),
-    run=esc(t("One membership opens")+" "+t("every tool we make,")+" "+t("for a month at a time.")),
-    nm=function(c){return esc(tcase(c.title).replace(/^BDGA /,""))},
-    AR='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-  M.innerHTML='<div class="mk">'+
-  '<section class="mk-hero"><img class="mk-bg" alt="" src="img/hm/r1-20.jpg" decoding="async">'+
-   '<div class="mk-p"><div class="mk-top"><img class="mk-logo" alt="Bodega Collective" src="img/logo.png">'+
-    '<dl><dt>'+t("Membership:")+'</dt><dd>'+t("One month, seven apps")+'</dd></dl>'+
-    '<dl><dt>'+t("Price:")+'</dt><dd><span class="mk-pr"></span> COP · '+t("one payment")+'</dd></dl>'+
-    '<dl><dt>'+t("Renewal:")+'</dt><dd>'+t("Never automatic")+'</dd></dl>'+
-    '<span class="mk-no">'+t("Members only")+' — Nº 002</span></div>'+
-   '<div class="mk-mid"><h1 class="mk-h1">'+run+'</h1>'+
-    '<div class="mk-run" aria-hidden="true"><div class="mk-tr"><span>'+run+' — </span><span>'+run+' — </span></div></div>'+
-    '<button type="button" class="mk-st" aria-label="'+t("Next photo")+'">'+MKPH.map(function(p,i){return '<img data-s="'+i+'" alt="" src="'+p[0]+'" decoding="async" draggable="false">'}).join("")+'</button>'+
-    '<p class="mk-cap"></p></div>'+
-   '<div class="mk-bot"><p class="mk-k">'+t("Dear creator,")+'</p>'+
-    '<p class="mk-lead">'+t("Seven private apps for sound, image and drawing. No subscription and no auto-renewal: when you want another month, you simply pay it.")+'</p>'+
-    '<div class="mk-act"><button type="button" class="mk-btn mbgo"><span class="mvcta"></span>'+AR+'</button><button type="button" class="mk-free mbfree">'+t("Not ready?")+' '+t("The Sampler is free")+'</button></div>'+
-    '<p class="mk-stat mvstat"></p></div></div></section>'+
-  '<section class="mk-s2"><div class="mk-p mk-p2">'+
-   '<div class="mk-row"><p class="mk-n">'+t("What it opens")+'</p><nav class="mk-apps" aria-label="'+t("Apps")+'">'+tools.map(function(c,i){
-     return '<button type="button" data-id="'+c.id+'"><span class="mk-th"><img alt="" loading="lazy" decoding="async" src="'+c.cover.replace("img/","img/thumb/")+'"></span><b>0'+(i+1)+' · '+nm(c)+'</b><small>'+esc(c.id==="sampler"?t("Free with an account"):t(c.sub))+'</small></button>'}).join("")+'</nav></div>'+
-   '<div class="mk-row"><div class="mk-rh"><p class="mk-n">'+t("Good to know")+'</p><h2 class="mk-h2">'+t("Everything about the membership,")+' <em>'+t("in six lines.")+'</em></h2></div><ol class="mk-fq">'+
-   [["What’s included",t("Seven apps:")+' '+tools.map(nm).join(", ")+'. '+t("The Sampler is free with any account; the other six open with the membership.")],
-    ["How you pay",t("On Wompi, never on this site: card, Nequi, PSE or Bancolombia. We never see your card details.")],
-    ["No auto-renewal",t("Each payment opens one month. Nothing is charged again: when it ends, the apps lock until you pay another month.")],
-    ["Paying early",t("If you pay before it ends, the new month is added on top of the days you have left.")],
-    ["The shop is separate",t("The membership covers the apps. Records, films and clothing in the shop are paid on their own.")],
-    ["Help with a payment",t("Invoices or a problem with a charge:")+' <a href="mailto:accounts@bodegacollective.net">accounts@bodegacollective.net</a>']
-   ].map(function(x){return '<li><b>'+t(x[0])+'</b><p>'+x[1]+'</p></li>'}).join("")+'</ol></div>'+
-  '</div></section></div>';
-  /* el mazo: clic o Enter pasa la foto de arriba al fondo */
-  var st=M.querySelector(".mk-st"),cap=M.querySelector(".mk-cap"),ims=[].slice.call(st.children),top=ims.length-1;
-  function capt(){cap.textContent=t("Bodega archive")+" · "+MKPH[top][1]}
-  st.onclick=function(){var n=ims.length;ims.forEach(function(im){im.dataset.s=(+im.dataset.s+1)%n});top=(top+n-1)%n;capt()};
-  capt();
-  M.querySelectorAll(".mk-apps button").forEach(function(b){b.onclick=function(){bcGo("c-"+b.dataset.id)}});
-  M.querySelector(".mbfree").onclick=function(){bcGo("c-sampler")};
-  M.querySelector(".mbgo").onclick=function(){var S=mbState();if(S.admin&&!S.active){bcGo("interactive");return}if(!window.BDGA)return;if(S.signed&&!S.payOn){BDGA.account("account");return}BDGA.joinMember()};
-  mbSync();
+/* Membresía (/membership). Arriba, los planes como cartas con un líquido de cromo de su color
+   (js/bdga-plans.js) y, a la derecha del título, cuántas apps tiene abiertas tu cuenta.
+   Cada carta dice su precio, tu estado en ese plan y tiene su botón. Debajo: cómo funciona,
+   la comparación de los planes, tu acceso app por app y las seis preguntas. */
+var PL=null,PLI=null;
+var PLANS=[
+  {id:"free",name:"Free account",of:"COP · always free",n:1,ch:["No payment","BDGA Sampler only"],tint:"0.8,0.81,0.84",
+   ic:'<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.8-3.8 3.6-5.6 7.2-5.6s6.4 1.8 7.2 5.6"/>'},
+  {id:"member",name:"Membership",of:"COP · one month, one payment",n:7,ch:["No auto-renewal","Paid on Wompi"],tint:"1,0.79,0.45",
+   ic:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>'},
+  {id:"team",name:"Team",of:"COP · for the Bodega team",n:7,ch:["By invitation","Shop and events"],tint:"0.97,0.56,0.49",
+   ic:'<circle cx="9" cy="8.5" r="3.1"/><circle cx="16.6" cy="9.6" r="2.5"/><path d="M3.4 19.6c.7-3.4 2.9-5 5.6-5s4.9 1.6 5.6 5M15.2 14.9c2.6-.2 4.6 1.1 5.4 4.2"/>'}
+];
+function plGo(id){
+  var S=mbState();
+  if(id==="free"){if(!S.signed){if(window.BDGA)BDGA.account("signup");return}bcGo("c-sampler");return}
+  if(id==="team"){if(S.admin){bcGo("interactive");return}location.href="mailto:hola@bodegacollective.net?subject="+encodeURIComponent(t("Bodega team"));return}
+  if(S.admin&&!S.active){bcGo("interactive");return}
+  if(!window.BDGA)return;if(S.signed&&!S.payOn){BDGA.account("account");return}BDGA.joinMember();
 }
-/* Lo que cambia con la sesión (precio, botón, estado, apps abiertas) se actualiza en su sitio. */
+function renderMembership(){
+  try{Object.assign(Z.es,{"Apps open on your account":"Apps abiertas en tu cuenta","Plans":"Planes","Free account":"Cuenta gratis","Team":"Equipo",
+    "COP · always free":"COP · gratis siempre","COP · one month, one payment":"COP · un mes, un solo pago","COP · for the Bodega team":"COP · para el equipo de Bodega",
+    "No payment":"Sin pago","BDGA Sampler only":"Solo BDGA Sampler","Paid on Wompi":"Pago en Wompi","By invitation":"Por invitación","Shop and events":"Tienda y eventos",
+    "Create account":"Crear cuenta","Open the Sampler":"Abrir Sampler","Write to us":"Escríbenos","Bodega team":"Equipo Bodega",
+    "Not signed in":"Sin sesión","Your current plan":"Tu plan actual","Included in your plan":"Incluido en tu plan","Active until":"Activa hasta el",
+    "Included for the team":"Incluida para el equipo","Not active":"No activa","Create your account first":"Primero creas tu cuenta","Team · every app":"Equipo · todas las apps",
+    "of":"de","Previous plan":"Plan anterior","Next plan":"Plan siguiente",
+    "How it works":"Cómo funciona","Four steps, no subscription.":"Cuatro pasos, sin suscripción.",
+    "Create your account":"Crea tu cuenta","It’s free. With it, the BDGA Sampler opens.":"Es gratis. Con ella se abre el BDGA Sampler.",
+    "Pay one month":"Paga un mes","On Wompi: card, Nequi, PSE or Bancolombia. We never see your card details.":"En Wompi: tarjeta, Nequi, PSE o Bancolombia. Nunca vemos los datos de tu tarjeta.",
+    "All seven apps open":"Se abren las siete apps","As soon as Wompi confirms the payment, your account is active for one month.":"Apenas Wompi confirma el pago, tu cuenta queda activa por un mes.",
+    "Nothing renews":"Nada se renueva","When the month ends the apps lock until you pay another. Paying early adds the month on top of the days you have left.":"Cuando termina el mes, las apps se cierran hasta que pagues otro. Si pagas antes, el mes se suma a los días que te quedan.",
+    "Compare the plans":"Compara los planes","What each one opens and how you get it.":"Qué abre cada uno y cómo se consigue.",
+    "Price":"Precio","Duration":"Duración","Always":"Siempre","One month per payment":"Un mes por pago","While you’re on the team":"Mientras seas del equipo",
+    "The other six apps":"Las otras seis apps","Auto-renewal":"Renovación automática","Never":"Nunca","Sell in the shop and post events":"Vender en la tienda y publicar eventos",
+    "How you get it":"Cómo se consigue","Pay on Wompi":"Pagar en Wompi","Your access":"Tu acceso","Each app and whether it’s open for you.":"Cada app y si está abierta para ti.",
+    "Open for you":"Abierta","With an account":"Con cuenta","With the membership":"Con la membresía","Six answers before you pay.":"Seis respuestas antes de pagar.","Plan":"Plan"})}catch(e){}
+  var M=$("membership"),tools=COLL.filter(function(c){return c.tool}),S=mbState(),
+    nm=function(c){return esc(tcase(c.title).replace(/^BDGA /,""))},
+    AR='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+    OK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    NO='<span class="pl-no" aria-label="—">—</span>',
+    row=function(k,v,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th scope="row">'+t(k)+'</th>'+v.map(function(x){return '<td>'+x+'</td>'}).join("")+'</tr>'},
+    sec=function(n,k,lead,body){return '<section class="pl-row"><div class="pl-rh"><p class="pl-k">'+n+' — '+t(k)+'</p><h2 class="pl-h2">'+t(lead)+'</h2></div><div class="pl-rb">'+body+'</div></section>'};
+  if(PLI==null)PLI=S.admin?2:1;
+  M.innerHTML='<div class="pl">'+
+  '<section class="pl-hero">'+
+   '<div class="pl-top"><div class="pl-tl"><p class="pl-k">Bodega Collective · '+t("Apps")+'</p><h1 class="pl-h1">'+t("Membership")+'</h1></div>'+
+    '<div class="pl-tr"><p class="pl-k">'+t("Apps open on your account")+'</p><div class="pl-sum"><span class="pl-pill"></span><b class="pl-num"></b></div></div></div>'+
+   '<div class="pl-stage" role="region" aria-roledescription="carousel" aria-label="'+t("Plans")+'">'+PLANS.map(function(p,i){
+    return '<article class="pl-card" data-i="'+i+'" data-id="'+p.id+'" data-tint="'+p.tint+'" data-lv="'+(p.n/7).toFixed(4)+'" aria-roledescription="slide" aria-label="'+t(p.name)+' · '+(i+1)+' '+t("of")+' '+PLANS.length+'">'+
+     '<div class="pl-fb" aria-hidden="true"></div><canvas class="pl-liq" aria-hidden="true"></canvas>'+
+     '<div class="pl-in">'+
+      '<div class="pl-hd"><span class="pl-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'+p.ic+'</svg></span>'+
+       '<h2 class="pl-nm">'+t(p.name)+'</h2><button type="button" class="pl-cta"><span></span>'+AR+'</button></div>'+
+      '<p class="pl-pr"></p><p class="pl-of">'+t(p.of)+'</p><p class="pl-st"><i></i><span></span></p>'+
+      '<div class="pl-ft"><p class="pl-big"><b>'+p.n+'/7</b><small>'+t("Apps").toLowerCase()+'</small></p>'+
+       '<div class="pl-ch">'+p.ch.map(function(c){return '<span>'+t(c)+'</span>'}).join("")+'</div></div>'+
+     '</div></article>'}).join("")+'</div>'+
+   '<div class="pl-nav"><button type="button" class="pl-ar" data-d="-1" aria-label="'+t("Previous plan")+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+
+    '<div class="pl-dots">'+PLANS.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-label="'+t(p.name)+'"></button>'}).join("")+'</div>'+
+    '<button type="button" class="pl-ar" data-d="1" aria-label="'+t("Next plan")+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'+
+   '<p class="pl-cap" aria-live="polite"></p>'+
+  '</section>'+
+  '<div class="pl-info">'+
+   sec("01","How it works","Four steps, no subscription.",'<ol class="pl-steps">'+[
+     ["Create your account","It’s free. With it, the BDGA Sampler opens."],
+     ["Pay one month","On Wompi: card, Nequi, PSE or Bancolombia. We never see your card details."],
+     ["All seven apps open","As soon as Wompi confirms the payment, your account is active for one month."],
+     ["Nothing renews","When the month ends the apps lock until you pay another. Paying early adds the month on top of the days you have left."]
+    ].map(function(x,i){return '<li><span class="pl-sn">0'+(i+1)+'</span><b>'+t(x[0])+'</b><p>'+t(x[1])+'</p></li>'}).join("")+'</ol>')+
+   sec("02","Compare the plans","What each one opens and how you get it.",'<div class="pl-tw"><table class="pl-tb"><thead><tr><th scope="col"><span class="pl-vh">'+t("Plan")+'</span></th>'+PLANS.map(function(p){return '<th scope="col" data-id="'+p.id+'"><i></i>'+t(p.name)+'</th>'}).join("")+'</tr></thead><tbody>'+
+     row("Price",['$0','<span class="pl-tpr"></span>','$0'])+
+     row("Duration",[t("Always"),t("One month per payment"),t("While you’re on the team")])+
+     row("BDGA Sampler",[OK,OK,OK])+
+     row("The other six apps",[NO,OK,OK])+
+     row("Auto-renewal",[NO,t("Never"),NO])+
+     row("Sell in the shop and post events",[NO,NO,OK])+
+     row("How you get it",[t("Create your account"),t("Pay on Wompi"),t("By invitation")])+
+    '</tbody></table></div>')+
+   sec("03","Your access","Each app and whether it’s open for you.",'<nav class="pl-apps" aria-label="'+t("Apps")+'">'+tools.map(function(c,i){
+     return '<button type="button" data-id="'+c.id+'"><span class="pl-th"><img alt="" loading="lazy" decoding="async" src="'+c.cover.replace("img/","img/thumb/")+'"></span><b>0'+(i+1)+' · '+nm(c)+'</b><small><i></i><span></span></small></button>'}).join("")+'</nav>')+
+   sec("04","Good to know","Six answers before you pay.",'<ol class="pl-fq">'+
+    [["What’s included",t("Seven apps:")+' '+tools.map(nm).join(", ")+'. '+t("The Sampler is free with any account; the other six open with the membership.")],
+     ["How you pay",t("On Wompi, never on this site: card, Nequi, PSE or Bancolombia. We never see your card details.")],
+     ["No auto-renewal",t("Each payment opens one month. Nothing is charged again: when it ends, the apps lock until you pay another month.")],
+     ["Paying early",t("If you pay before it ends, the new month is added on top of the days you have left.")],
+     ["The shop is separate",t("The membership covers the apps. Records, films and clothing in the shop are paid on their own.")],
+     ["Help with a payment",t("Invoices or a problem with a charge:")+' <a href="mailto:accounts@bodegacollective.net">accounts@bodegacollective.net</a>']
+    ].map(function(x){return '<li><b>'+t(x[0])+'</b><p>'+x[1]+'</p></li>'}).join("")+'</ol>')+
+  '</div></div>';
+  M.querySelectorAll(".pl-cta").forEach(function(b){b.onclick=function(){plGo(b.closest(".pl-card").dataset.id)}});
+  M.querySelectorAll(".pl-apps button").forEach(function(b){b.onclick=function(){bcGo("c-"+b.dataset.id)}});
+  var dots=[].slice.call(M.querySelectorAll(".pl-dots button")),cap=M.querySelector(".pl-cap");
+  function onChange(i){PLI=i;dots.forEach(function(d,k){d.classList.toggle("on",k===i);d.setAttribute("aria-current",k===i?"true":"false")});
+    cap.textContent=t(PLANS[i].name)+" · "+(i+1)+" "+t("of")+" "+PLANS.length;
+    M.querySelectorAll(".pl-ar").forEach(function(a){a.disabled=(+a.dataset.d<0&&i===0)||(+a.dataset.d>0&&i===PLANS.length-1)})}
+  mbSync();
+  PL=window.BDGAPlans?BDGAPlans.mount(M.querySelector(".pl-stage"),{start:PLI,onChange:onChange}):null;
+  if(!PL){M.querySelector(".pl-stage").classList.add("pl-flat");onChange(PLI)}
+  dots.forEach(function(d){d.onclick=function(){if(PL)PL.go(+d.dataset.i)}});
+  M.querySelectorAll(".pl-ar").forEach(function(a){a.onclick=function(){if(PL)PL.go(PL.index()+ +a.dataset.d)}});
+}
+/* Lo que cambia con la sesión (precio, botones, estados y apps abiertas) se actualiza en su sitio. */
 function mbSync(){
-  var M=$("membership");if(!M||!M.querySelector(".mk"))return;
-  var S=mbState(),all=S.active||S.admin;
-  M.querySelector(".mk-pr").textContent=mbCop(S.price);
-  M.querySelector(".mvcta").textContent=S.active?t("Add a month"):S.admin?t("Open the apps"):t("Become a member");
-  M.querySelector(".mvstat").innerHTML=(!S.signed?'<i></i>'+t("Not signed in · you’ll create your account first"):S.active?'<i class="on"></i>'+t("Member until")+' '+esc(mbDate(S.end)):S.admin?'<i class="on"></i>'+t("Admin: every app"):'<i></i>'+t("Free account · BDGA Sampler"))+(S.test?' · '+t("Test mode"):'');
-  M.querySelector(".mbfree").hidden=all;if(typeof scan==="function")scan();
-  M.querySelectorAll(".mk-apps button").forEach(function(b){b.classList.toggle("lk",!(all||b.dataset.id==="sampler"))});
+  var M=$("membership");if(!M||!M.querySelector(".pl"))return;
+  var S=mbState(),all=S.active||S.admin,open=all?7:S.signed?1:0,price=mbCop(S.price);
+  M.querySelector(".pl-num").textContent=open+"/7";
+  M.querySelector(".pl-pill").textContent=!S.signed?t("Not signed in"):S.active?t("Member until")+" "+mbDate(S.end):S.admin?t("Team · every app"):t("Free account");
+  var st=function(on,txt){return '<i'+(on?' class="on"':'')+'></i><span>'+esc(txt)+'</span>'};
+  M.querySelectorAll(".pl-card").forEach(function(c){
+    var id=c.dataset.id,cta,s;
+    if(id==="free"){c.querySelector(".pl-pr").textContent="$0";cta=S.signed?t("Open the Sampler"):t("Create account");
+      s=!S.signed?st(0,t("Not signed in")):all?st(1,t("Included in your plan")):st(1,t("Your current plan"))}
+    else if(id==="member"){c.querySelector(".pl-pr").textContent=price;cta=S.active?t("Add a month"):S.admin?t("Open the apps"):t("Become a member");
+      s=(S.active?st(1,t("Active until")+" "+mbDate(S.end)):S.admin?st(1,t("Included for the team")):S.signed?st(0,t("Not active")):st(0,t("Create your account first")));
+      if(S.test)s=s.replace("</span>"," · "+esc(t("Test mode"))+"</span>")}
+    else{c.querySelector(".pl-pr").textContent="$0";cta=S.admin?t("Open the apps"):t("Write to us");s=S.admin?st(1,t("Your current plan")):st(0,t("By invitation"))}
+    c.querySelector(".pl-cta span").textContent=cta;c.querySelector(".pl-st").innerHTML=s;
+    c.classList.toggle("mine",id==="team"?S.admin:id==="member"?S.active:S.signed&&!all);
+  });
+  var tp=M.querySelector(".pl-tpr");if(tp)tp.textContent=price+" COP";
+  M.querySelectorAll(".pl-apps button").forEach(function(b){
+    var ok=all||(S.signed&&b.dataset.id==="sampler");b.classList.toggle("lk",!ok);
+    b.querySelector("small").innerHTML='<i'+(ok?' class="on"':'')+'></i><span>'+esc(ok?t("Open for you"):b.dataset.id==="sampler"?t("With an account"):t("With the membership"))+'</span>'});
+  if(PL)PL.levels();
 }
 /* Luz tenue que sigue el cursor: en los manifiestos de Collective, y detrás del contenido en el resto de la web (solo con mouse). */
 (function(){if(!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
