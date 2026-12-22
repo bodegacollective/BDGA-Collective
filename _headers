@@ -9,10 +9,14 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# js/ y css/ siempre se piden con ?v=<commit> (lo pone build.sh): cada versión es otro
-# archivo, así que el navegador los guarda sin volver a preguntar.
-/js/*
+# La página pide js/ y css/ desde /v/<commit>/ (lo arma build.sh): cada publicación es
+# otra carpeta, así que se guardan sin volver a preguntar. Las copias sueltas en /js y
+# /css no se guardan de forma permanente.
+/v/*
   Cache-Control: public, max-age=31536000, immutable
 
+/js/*
+  Cache-Control: public, max-age=300, must-revalidate
+
 /css/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate

@@ -7,7 +7,14 @@ rm -rf dist
 mkdir -p dist
 cp index.html 404.html _headers _redirects dist/
 cp -R img js css fonts dist/
-# Versión en los enlaces a js/ y css/: cada publicación obliga al navegador a bajar los archivos nuevos.
+# js/ y css/ de cada publicación viven en su propia carpeta, /v/<commit>/, y la página
+# los pide de ahí. Así un servidor de Cloudflare que todavía tenga la publicación
+# anterior responde 404 (que no se guarda) en vez de guardar por un año el archivo
+# viejo con la dirección nueva, como pasaba con ?v=. En el CSS, ../fonts e ../img
+# pasan a /fonts e /img.
 V=$(printf %s "${CF_PAGES_COMMIT_SHA:-$(date +%s)}" | cut -c1-8)
-sed -i "s#\\(src\\|href\\)=\"\\(js\\|css\\)/\\([^\"?]*\\)\"#\\1=\"\\2/\\3?v=$V\"#g" dist/index.html dist/404.html
+mkdir -p "dist/v/$V"
+cp -R js css "dist/v/$V/"
+sed -i "s#url(\\.\\./#url(/#g" "dist/v/$V"/css/*.css
+sed -i "s#\\(src\\|href\\)=\"\\(js\\|css\\)/\\([^\"?]*\\)\"#\\1=\"/v/$V/\\2/\\3\"#g" dist/index.html dist/404.html
 echo "dist/ listo: $(find dist -type f | wc -l) archivos"
