@@ -123,7 +123,7 @@
     c.width = W; c.height = W; c.setAttribute("aria-hidden", "true"); D.body.appendChild(c);
     var st = { x: -200, y: -200, px: -200, py: -200, vx: 0, vy: 0, hov: 0, dn: 0, R: 22, on: false, el: null, mx: 0, my: 0, rel: [] };
     var SEL = "a,button,[role=button],summary,label[for],select,.tile,.rcard,.ab-row,.agk,.bxtk i";
-    function magnetOk(e) { if (!e || e.closest(".bx,#intro,.lb,.hm-hero")) return false; var r = e.getBoundingClientRect(); return r.width <= 340 && r.height <= 130 }
+    function magnetOk(e) { if (!e || e.closest(".bx,#intro,.lb")) return false; var r = e.getBoundingClientRect(); return r.width <= 340 && r.height <= 130 }
     D.addEventListener("pointermove", function (e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
       st.px = e.clientX; st.py = e.clientY;
