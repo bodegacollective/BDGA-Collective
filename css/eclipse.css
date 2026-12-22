@@ -1,7 +1,7 @@
 /* =====================================================================
    Estilo «Eclipse» · Bodega Collective
-   Grafito y plata, halo difuso, Geist + Geist Mono, y una cursiva
-   Cormorant solo como acento (página Collective y pie). Sin azul.
+   Grafito y plata, halo difuso, Geist + Geist Mono.
+   Títulos: un solo sistema en Geist (ver «Tipografía única» al final); Cormorant solo en el logo. Sin azul.
 
    Es una capa encima del estilo anterior, que sigue intacto dentro de
    index.html. Para volver al estilo anterior: quitar la línea
@@ -1124,3 +1124,38 @@ html:not([data-theme="dark"]) .pl-tb thead th i{background:var(--td)}
 }
 @media (max-width:520px){.pl-steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pl-cta,.pl-th img,.pl-dots button::before{transition:none}}
+
+/* =====================================================================
+   Tipografía única (opción A: la de Eventos en toda la web).
+   Un solo sistema para todas las páginas, sin serifas fuera del logo:
+   - etiqueta (--tk): Geist Mono 10 px, mayúsculas, .24em, gris
+   - título de página o de sección (--tt): Geist 400, 18 → 24 px (igual a .agtt)
+   - frase grande (--td): Geist 300, 22 → 36 px (manifiestos de la home y Colectivo)
+   - nombre en una ficha de detalle (--tn): Geist 400, 26 → 40 px (producto, evento, rollo, app)
+   El logo (encabezado, intro, portada de mercurio y la palabra grande del pie) sigue igual.
+   ===================================================================== */
+:root{--tk:500 10px/1.4 var(--f-m);--tt:400 clamp(18px,1.6vw,24px)/1.22 var(--f-s);--td:300 clamp(22px,2.5vw,36px)/1.28 var(--f-s);--tn:400 clamp(26px,2.8vw,40px)/1.08 var(--f-s)}
+/* etiquetas */
+html .pl-k,html .rlab,html .ab-mk,html .hm-n{font:var(--tk)!important;letter-spacing:.24em!important;text-transform:uppercase}
+html .rlab{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--mute)}
+html .hm-n{color:var(--mute)}html .hm-n i{color:var(--mute);opacity:.7}
+/* títulos de página y de sección */
+html body .pl-h1,html body .pl .pl-h2,html body .rhl p,html body .dhead h2,html body #cartpage .dhead h2,
+html body #account .dhead h2,html body #inventory .dhead h2,html body #evup .dhead h2,html body .lg h1,
+html body .hm-h,html body .ab-ch,html body .bm-p h2{font:var(--tt)!important;letter-spacing:-.01em!important;text-transform:none!important;font-style:normal!important}
+html body .pl .pl-h2{max-width:24ch}
+html body .rhl p{color:var(--ink)}
+/* frases grandes */
+html body .hm-big,html body .ab-man p,html body .wman{font:var(--td)!important;letter-spacing:-.015em!important;text-transform:none;font-style:normal}
+html body .hm-big b{font-weight:300}
+/* palabras resaltadas dentro de una frase: misma letra, solo el brillo cromado */
+html body .ab-man p .w,html body .ab-man p .w.i,html body .ab-ch em,html body .wman .w.i{font-family:var(--f-s)!important;font-style:normal!important;font-weight:inherit}
+/* nombres en fichas de detalle */
+html body #detail .dhead h2,html body #gallery .dhead h1,html body .agp-h,html body .e2h,html body .smphead h1,
+html body .evfi h2,html body .evrm h2,html body .evcb h2{font:var(--tn)!important;letter-spacing:-.02em!important;text-transform:none!important;font-style:normal!important}
+/* listas de palabras grandes (Música · Film · Merch) y el pie */
+html body .ab-rt,html body .hm-tw b{font:300 clamp(30px,4vw,60px)/1 var(--f-s)!important;letter-spacing:-.03em!important;font-style:normal!important}
+html body .ft-nav span{font-family:var(--f-s)!important;font-style:normal!important;font-weight:300!important;letter-spacing:-.02em}
+html body .evnone{font:400 15px/1.55 var(--f-s);color:var(--mute)}
+html body .evposter.evph b,html body .wc .cb b{font-family:var(--f-s)!important;font-style:normal!important;font-weight:500!important;letter-spacing:-.02em}
+html body .e2{--sr:var(--f-s)}
