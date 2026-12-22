@@ -1773,7 +1773,7 @@ function evCardHtml(e,cls){
     '<div class="evcb"><h2>'+esc(e.title)+'</h2><p>'+(e.nodate?'':esc(evP(e,{weekday:"short",month:"short",day:"numeric"}).replace(/\./g,"")))+(e.venue?(e.nodate?'':' · ')+esc(e.venue):'')+(e.past?' · '+t("Past"):'')+'</p></div></article>'}
 /* Agenda: encabezado con filtros, el próximo evento destacado y filas tipo programa de sala
    (el flyer aparece al pasar el cursor). Escala a muchos eventos. evCardHtml queda para la vista previa del panel. */
-try{Object.assign(Z.es,{"Agenda":"Agenda","Where Bodega happens in person.":"Donde Bodega pasa en persona.","Next up":"Lo próximo","Past events":"Pasados","upcoming":"próximos","past":"pasados","Nothing on the calendar right now. Here's what already happened.":"Por ahora no hay nada en el calendario. Esto es lo que ya pasó.","More events":"Más eventos","Back to events":"Volver a eventos","Background image":"Imagen de fondo","Add a background":"Agregar un fondo","Horizontal, 1920 × 1080 px. It fills the screen behind your card on the Events page. Without it, the flyer is used.":"Horizontal, 1920 × 1080 px. Llena la pantalla detrás de tu tarjeta en la página de Eventos. Si no la subes, se usa el flyer.","Move over the card to clear the glass · scroll or use the arrows":"Pasa el cursor por la tarjeta para aclarar el vidrio · desliza o usa las flechas","Upcoming":"Próximos","Next":"Siguiente","Previous":"Anterior"})}catch(e){}
+try{Object.assign(Z.es,{"Agenda":"Agenda","Where Bodega happens in person.":"Donde Bodega pasa en persona.","Next up":"Lo próximo","Past events":"Pasados","upcoming":"próximos","past":"pasados","Nothing on the calendar right now. Here's what already happened.":"Por ahora no hay nada en el calendario. Esto es lo que ya pasó.","More events":"Más eventos","Back to events":"Volver a eventos","Loading events…":"Cargando eventos…","Background image":"Imagen de fondo","Add a background":"Agregar un fondo","Horizontal, 1920 × 1080 px. It fills the screen behind your card on the Events page. Without it, the flyer is used.":"Horizontal, 1920 × 1080 px. Llena la pantalla detrás de tu tarjeta en la página de Eventos. Si no la subes, se usa el flyer.","Move over the card to clear the glass · scroll or use the arrows":"Pasa el cursor por la tarjeta para aclarar el vidrio · desliza o usa las flechas","Upcoming":"Próximos","Next":"Siguiente","Previous":"Anterior"})}catch(e){}
 function evPad(n){return(n<10?"0":"")+n}
 function evPh(e){return '<span class="evphb" aria-hidden="true"></span><span class="evpht"><span class="evcat">'+esc(t(e.cat||"Event"))+'</span><span>Nº '+evPad(Math.max(1,EVENTS.indexOf(e)+1))+'</span></span><b>'+esc(e.title)+'</b>'+
   '<span class="evphd">'+(e.nodate?'':'<strong>'+evP(e,{day:"numeric"})+'</strong><span>'+esc(evP(e,{month:"long"}))+'<br>'+e.date[0]+'</span>')+'<em>'+esc(e.venue||"")+(e.city?'<br>'+esc(evL(e.city)):'')+'</em></span>'}
@@ -1792,9 +1792,14 @@ function evAgenda(){
   if(!window.BDGAAgenda||!BDGAAgenda.ok()||!EVENTS.length)return false;
   return BDGAAgenda.mount(C,{events:EVENTS.map(evVM),t:t,open:function(id){bcGo("e-"+id)}});
 }
+/* Mientras llegan los eventos se muestra el escenario oscuro (y no el diseño de lista viejo). */
+function evWait(cls){if(evLoaded||!window.BDGAAgenda||!BDGAAgenda.ok())return false;
+  var C=$("events");if(!C.querySelector(".agwait"))C.innerHTML='<div class="ag agwait" role="status"><i></i><span>'+t("Loading events…")+'</span></div>';
+  document.body.classList.add(cls);return true}
 function renderEvents(){
   document.body.classList.toggle("agon",false);
   if(evAgenda()){document.body.classList.add("agon");window.scrollTo(0,0);return}
+  if(evWait("agon"))return;
   var C=$("events"),U=EVENTS.filter(function(e){return !e.past}),P=EVENTS.filter(function(e){return e.past}),nx=U[0];
   var feat=nx?'<article class="evfeat mbx" data-cur="View" tabindex="0" data-id="'+esc(nx.id)+'">'+
     '<div class="evfp">'+(nx.flyer?'<img alt="'+esc(nx.title)+'" src="'+esc(nx.flyer)+'">':'<div class="evposter evph">'+evPh(nx)+'</div>')+'</div>'+
@@ -1864,6 +1869,7 @@ function renderEvent(id){
   clearInterval(evTick);
   var e=EVENTS.filter(function(x){return x.id===id})[0],D=$("events");
   document.body.classList.remove("agon");
+  if(!e&&evWait("agdon"))return;
   if(!e){D.innerHTML='<div class="dhead">'+backBtn()+'</div><p class="empty">'+t("Event not found.")+'</p>';$("back").onclick=function(){bcGo("events")};return}
   document.body.classList.remove("agdon");
   if(evDetail(e)){document.body.classList.add("agdon");window.scrollTo(0,0);return}
