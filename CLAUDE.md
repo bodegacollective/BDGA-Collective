@@ -31,7 +31,9 @@ Respuestas en español. Claude mantiene la web y las apps.
 - Vendedores = admins (`0007_equipo.sql`, reemplaza la tabla `sellers` de 0006). Cada admin cobra sus productos con su propio Wompi (cuenta → Mi Wompi y datos; sin Wompi no sube productos); Bodega factura la comisión mensual (cuenta maestra → Comisiones).
 - Correos de la cuenta: Supabase → SMTP de Resend (`smtp.resend.com`, remitente `accounts@bodegacollective.net`, dominio verificado con DNS en Cloudflare). Las respuestas a `accounts@` y `hola@` se reenvían al Gmail con Cloudflare Email Routing. La llave de Resend la pone el proxy (`api.resend.com`).
 - Estilo: «Eclipse» (`css/eclipse.css` + `fonts/`), capa encima del CSS de `index.html`. Sin azul y sin cursiva en
-  los subtítulos de las tarjetas; la cursiva Cormorant es solo acento (Collective y pie). Copia del estilo anterior en `docs/estilos-v1/`.
+  los subtítulos de las tarjetas. Tipografía única (bloque «Tipografía única» al final de `eclipse.css`): etiqueta Geist Mono
+  10 px, título de página Geist 400 18→24 px (el de Eventos) igual en todas las páginas, frases grandes Geist 300.
+  Sin serifas: Cormorant solo en el logo y la palabra grande del pie. Copia del estilo anterior en `docs/estilos-v1/`.
 - Antes de publicar un cambio de la web: `python3 tools/revisar.py` (debe decir «Todo limpio»).
 - Agregar una app nueva: tile en `COLL` de `index.html` (id, title, sub, cover), portada en `img/`,
   repo propio y, si no es gratis, nada más: `can_open_app` ya exige membresía.
