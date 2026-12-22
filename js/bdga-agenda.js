@@ -6,14 +6,15 @@
    Todo el fondo y el vidrio se dibujan con WebGL; el texto va encima, nítido. */
 (function () {
   "use strict";
-  var A = {}, S = null;
+  var A = {}, SS = { list: null, detail: null };
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function ctx(cv) { try { return cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false }) || cv.getContext("experimental-webgl") } catch (e) { return null } }
-  A.ok = function () { if (A._ok == null) A._ok = !!ctx(document.createElement("canvas")); return A._ok };
+  function free(g) { try { var x = g && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext() } catch (e) {} }
+  A.ok = function () { if (A._ok == null) { var g = ctx(document.createElement("canvas")); A._ok = !!g; free(g) } return A._ok };
 
   var FS = [
     "precision highp float;varying vec2 v;",
-    "uniform sampler2D tA,tB,tM;uniform vec2 res,aA,aB;uniform vec4 card;uniform float mixT,tm,ag,rad,hasM;",
+    "uniform sampler2D tA,tB,tM;uniform vec2 res,aA,aB,vc;uniform vec4 card;uniform float mixT,tm,ag,rad,hasM;",
     "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
     "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}",
     "float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+1.7;a*=.5;}return s;}",
@@ -26,7 +27,7 @@
     " vec2 px=v*res;vec2 u=v;",
     " vec3 col=bgc(u);",
     // degradado negro dramático: radial + abajo
-    " vec2 q=(u-vec2(.5,.48))*vec2(res.x/res.y,1.);float r=length(q);",
+    " vec2 q=(u-vc)*vec2(res.x/res.y,1.);float r=length(q);",
     " float dim=mix(.62,.12,smoothstep(.15,1.05,r));dim*=mix(.55,1.,smoothstep(0.,.35,u.y));",
     " vec3 outc=col*dim;",
     // la tarjeta (en píxeles, origen abajo a la izquierda)
@@ -95,20 +96,25 @@
     im.src = src;
   }
 
-  function cardHtml(e, i, N, t) {
+  function cardHtml(e, i, N, t, go) {
     return '<article class="agk" data-i="' + i + '" tabindex="-1" aria-label="' + esc(e.title) + '">' +
       '<div class="agk-top"><span class="agk-st' + (e.past ? '' : ' up') + '"><i></i>' + esc(e.past ? t("Past") : t("Upcoming")) + '</span><span class="agk-n">' + pad(i) + ' / ' + pad(N - 1) + '</span></div>' +
       '<div class="agk-dt">' + (e.day ? '<b>' + esc(e.day) + '</b><span>' + esc(e.mon) + '<br>' + esc(e.wd) + '</span>' : '<b>—</b>') + '</div>' +
       (e.cat ? '<span class="agk-cat">' + esc(e.cat) + '</span>' : '') +
       '<div class="agk-bot"><h2>' + esc(e.title) + '</h2>' + (e.sub ? '<span class="agk-sub">' + esc(e.sub) + '</span>' : '') +
       '<ul class="agk-meta">' + (e.time ? '<li><span>' + esc(t("Time")) + '</span>' + esc(e.time) + '</li>' : '') + (e.venue ? '<li><span>' + esc(t("Venue")) + '</span>' + esc(e.venue) + '</li>' : '') + (e.price ? '<li><span>' + esc(t("Entry")) + '</span>' + esc(e.price) + '</li>' : '') + '</ul>' +
-      '<span class="agk-go">' + esc(t("View event")) + ' <b aria-hidden="true">→</b></span></div></article>';
+      (go ? '<button type="button" class="agk-go">' + esc(go) + ' <b aria-hidden="true">→</b></button>' : '<span class="agk-go">' + esc(t("View event")) + ' <b aria-hidden="true">→</b></span>') + '</div></article>';
   }
 
-  function build(C, o) {
-    var st = { C: C, o: o, list: [], cur: 0, raf: 0, mixT: 1, ag: 0, last: 0, wheel: 0, lock: 0, filter: "" };
-    var X = document.createElement("div"); X.className = "ag";
-    X.innerHTML = '<canvas class="agc" aria-hidden="true"></canvas>' +
+  function build(C, o, mode) {
+    var DET = mode === "detail";
+    var st = { C: C, o: o, mode: mode, list: [], cur: 0, raf: 0, mixT: 1, ag: 0, last: 0, wheel: 0, lock: 0, filter: "" };
+    var X = document.createElement("div"); X.className = DET ? "ag agd" : "ag";
+    var CH = function (d) { return '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + (d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' };
+    if (DET) X.innerHTML = '<div class="agst"><canvas class="agc" aria-hidden="true"></canvas>' +
+      '<div class="agbar"><button type="button" class="agback"><b aria-hidden="true">←</b> <span></span></button><div class="agnav"><button type="button" class="agpv">' + CH(-1) + '</button><span class="agpos"></span><button type="button" class="agnx">' + CH(1) + '</button></div></div>' +
+      '<div class="agdeck"><div class="agslot" aria-hidden="true"></div></div></div><div class="agp"></div>';
+    else X.innerHTML = '<canvas class="agc" aria-hidden="true"></canvas>' +
       '<div class="aghd"><div><span class="aglab"></span><span class="agtt"></span></div><div class="agr"><span class="agct"></span><div class="agflt" role="group"></div></div></div>' +
       '<div class="agdeck"><div class="agslot" aria-hidden="true"></div></div>' +
       '<div class="agft"><div class="agtk"></div><span class="aghint"></span></div>' +
@@ -117,6 +123,9 @@
     var q = function (s) { return X.querySelector(s) };
     st.X = X; var cv = q(".agc"), deck = q(".agdeck"), slot = q(".agslot");
     var g = ctx(cv); if (!g) throw new Error("no webgl");
+    st.g = g;
+    cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (st.dead) return; st.lost = true; cancelAnimationFrame(st.raf); st.raf = 0 });
+    cv.addEventListener("webglcontextrestored", function () { if (!st.dead && SS[mode] === st && X.isConnected) remount(st) });
     var U = program(g);
     var TA = tex(g, 0), TB = tex(g, 1), TM = tex(g, 2);
     g.uniform1i(U("tA"), 0); g.uniform1i(U("tB"), 1); g.uniform1i(U("tM"), 2);
@@ -148,7 +157,9 @@
     function kick() { if (!st.raf && X.isConnected) { st.last = 0; st.raf = requestAnimationFrame(frame) } }
     st.kick = kick;
     function frame(ts) {
-      st.raf = 0; if (!X.isConnected || C.hidden || !slotR) return;
+      st.raf = 0; if (!X.isConnected || C.hidden || !slotR || st.lost || document.hidden) return;
+      var busy = st.mixT < 1 || st.melt || st.ag > .02 || ts < (st.until || 0);
+      if (!busy && !RM && st.last && ts - st.last < 48) { st.raf = requestAnimationFrame(frame); return }
       var dt = st.last ? Math.min((ts - st.last) / 1000, .05) : 1 / 60; st.last = ts;
       if (st.mixT < 1) st.mixT = Math.min(1, st.mixT + dt * 1.1);
       st.ag += ((st.agT || 0) - st.ag) * Math.min(1, dt * 3); st.agT = Math.max(0, (st.agT || 0) - dt * .8);
@@ -157,6 +168,7 @@
       g.uniform2f(U("res"), cv.width, cv.height);
       g.uniform4f(U("card"), slotR.x * dpr, (Hh - slotR.y - slotR.h) * dpr, slotR.w * dpr, slotR.h * dpr);
       g.uniform1f(U("rad"), 22 * dpr); g.uniform1f(U("hasM"), 1);
+      g.uniform2f(U("vc"), (slotR.x + slotR.w / 2) / W, 1 - (slotR.y + slotR.h * .5) / Hh + .02);
       g.uniform2f(U("aA"), aA[0] / (W / Hh), 1); g.uniform2f(U("aB"), aB[0] / (W / Hh), 1);
       g.uniform1f(U("mixT"), st.mixT); g.uniform1f(U("tm"), RM ? 7 : ts / 1000); g.uniform1f(U("ag"), RM ? 0 : st.ag);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
@@ -183,6 +195,7 @@
     /* Las tarjetas: la del centro va sobre el vidrio del lienzo; las vecinas son vidrio esmerilado */
     function layout(now) {
       if (!slotR) return;
+      if (DET) { var k0 = deck.querySelector(".agk"); if (k0) { k0.classList.add("on"); k0.style.transform = "translate(-50%,-50%)" } return }
       var cw = slotR.w, step = cw * (W < 760 ? 1.1 : 1.04);
       [].forEach.call(deck.querySelectorAll(".agk"), function (k) {
         var i = +k.dataset.i, d = i - st.cur, a = Math.abs(d);
@@ -198,6 +211,7 @@
     }
     function go(i, quiet) {
       var N = st.list.length; if (!N) return;
+      if (DET) { if (i >= 0 && i < N && i !== st.cur) st.o.go(st.list[i].id); return }
       i = Math.max(0, Math.min(N - 1, i)); if (i === st.cur && !quiet) return;
       st.cur = i; layout(); setBg(st.list[i]); st.agT = 1.2; refreeze(1); st.melt = 0;
       [].forEach.call(q(".agtk").children, function (b, j) { b.className = j === i ? "on" : "" });
@@ -205,8 +219,27 @@
       kick();
     }
     st.go = go;
+    st.size = size;
 
+    function fillDetail() {
+      var t = st.o.t, L = st.o.events, N = L.length, i = Math.max(0, st.o.cur), e = L[i], prev = st.cur, same = st.curId === e.id;
+      st.list = L; st.cur = i;
+      q(".agback span").textContent = t("Events"); q(".agback").setAttribute("aria-label", t("Back to events"));
+      q(".agpv").setAttribute("aria-label", t("Previous")); q(".agnx").setAttribute("aria-label", t("Next"));
+      q(".agpv").disabled = i <= 0; q(".agnx").disabled = i >= N - 1;
+      q(".agpos").textContent = pad(i) + " / " + pad(N - 1);
+      [].forEach.call(deck.querySelectorAll(".agk"), function (k) { k.remove() });
+      deck.insertAdjacentHTML("beforeend", cardHtml(e, i, N, t, st.o.rsvpLabel || t("RSVP")));
+      var k = deck.querySelector(".agk"); k.removeAttribute("data-cur");
+      try { sessionStorage.setItem("bc-ag", e.id) } catch (x) {}
+      if (!same && st.curId) { k.classList.add(i > prev ? "inR" : "inL"); setTimeout(function () { k.classList.remove("inR", "inL") }, 900) }
+      layout(true);
+      var P = q(".agp"); P.innerHTML = st.o.panel || ""; if (!same) P.scrollTop = 0;
+      if (!same) { st.curId = e.id; setBg(e); st.agT = 1.2; refreeze(1); st.melt = 0 }
+      if (st.o.ready) st.o.ready(P, k);
+    }
     function fill() {
+      if (DET) { fillDetail(); return }
       var t = st.o.t, all = st.o.events, U2 = all.filter(function (e) { return !e.past }), P2 = all.filter(function (e) { return e.past });
       st.list = st.filter === "" ? all : all.filter(function (e) { return (st.filter === "1") === !!e.past });
       var N = st.list.length;
@@ -234,20 +267,22 @@
       if (p.x > 0 && p.x < 1 && p.y > 0 && p.y < 1 && (e.pointerType === "mouse" || drag)) {
         var sp = st.lp ? Math.min(1, Math.hypot(e.clientX - st.lp[0], e.clientY - st.lp[1]) / 40) : 0;
         meltAt(p.x * M.width, p.y * M.height, sp); st.meltT = 0;
+        st.until = performance.now() + 1500;
       }
       st.lp = [e.clientX, e.clientY];
       if (drag) { drag.dx = e.clientX - drag.x; if (Math.abs(drag.dx) > 8) drag.mv = true }
     }, { passive: true });
-    X.addEventListener("pointerdown", function (e) { if (e.button || e.target.closest(".agflt,.agtk")) return; drag = { x: e.clientX, dx: 0, mv: false } });
+    X.addEventListener("pointerdown", function (e) { if (e.button || e.target.closest(".agflt,.agtk,.agp,.agbar")) return; drag = { x: e.clientX, dx: 0, mv: false } });
     function up(e) {
       var d = drag; drag = null; if (!d) return;
       if (d.mv && Math.abs(d.dx) > 50) { go(st.cur + (d.dx < 0 ? 1 : -1)); return }
       if (d.mv) return;
       var k = e.target.closest && e.target.closest(".agk"); if (!k) return;
+      if (DET) { if (e.target.closest(".agk-go") && st.o.rsvp) st.o.rsvp(); return }
       var i = +k.dataset.i; if (i === st.cur) st.o.open(st.list[i].id); else go(i);
     }
     X.addEventListener("pointerup", up); X.addEventListener("pointercancel", function () { drag = null });
-    X.addEventListener("wheel", function (e) {
+    if (!DET) X.addEventListener("wheel", function (e) {
       e.preventDefault(); var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (e.deltaMode === 1) d *= 30;
       var now = performance.now(); if (now < st.lock) return;
       st.wheel += d; if (Math.abs(st.wheel) > 70) { go(st.cur + (st.wheel > 0 ? 1 : -1)); st.wheel = 0; st.lock = now + 520 }
@@ -256,21 +291,36 @@
     st.key = function (e) {
       if (C.hidden || !X.isConnected || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "")) return;
       if (e.key === "ArrowRight") { go(st.cur + 1); e.preventDefault() } else if (e.key === "ArrowLeft") { go(st.cur - 1); e.preventDefault() }
+      else if (DET) { if (e.key === "Escape" && st.o.back) st.o.back() }
       else if (e.key === "Enter" && (e.target === document.body || e.target.closest && e.target.closest(".ag"))) { if (st.list[st.cur]) st.o.open(st.list[st.cur].id) }
     };
     document.addEventListener("keydown", st.key);
+    if (DET) {
+      q(".agback").onclick = function () { if (st.o.back) st.o.back() };
+      q(".agpv").onclick = function () { go(st.cur - 1) }; q(".agnx").onclick = function () { go(st.cur + 1) };
+    } else {
     q(".agflt").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; st.filter = b.dataset.k; try { sessionStorage.removeItem("bc-ag") } catch (x) {} fill(); kick() };
     q(".agtk").onclick = function (e) { var b = e.target.closest("i"); if (b) go([].indexOf.call(this.children, b)) };
+    }
     if (window.ResizeObserver) { st.ro = new ResizeObserver(size); st.ro.observe(X) } else window.addEventListener("resize", size);
     fill(); size(); kick();
     return st;
   }
 
-  /* Se llama al entrar a Eventos y cada vez que cambian los eventos o el idioma. */
-  A.mount = function (C, o) {
-    if (S && S.C === C) { if (!S.X.isConnected) { C.innerHTML = ""; C.appendChild(S.X) } S.o = o; S.fill(); S.kick(); return true }
-    if (S) { if (S.ro) S.ro.disconnect(); document.removeEventListener("keydown", S.key); S = null }
-    try { S = build(C, o); return true } catch (e) { try { console.warn("BDGA agenda", e) } catch (_) {} S = null; return false }
-  };
+  /* Se llama al entrar a Eventos (lista) o a un evento (detalle), y cada vez que cambian
+     los eventos o el idioma. Cada modo guarda su lienzo y lo reutiliza. */
+  function dispose(s) { s.dead = true; if (s.ro) s.ro.disconnect(); document.removeEventListener("keydown", s.key); cancelAnimationFrame(s.raf); free(s.g) }
+  function remount(s) { open(s.C, s.o, s.mode, true) }
+  function wake() { ["list", "detail"].forEach(function (m) { var s = SS[m]; if (!s || !s.X.isConnected) return; if (s.lost || s.g.isContextLost()) { remount(s); return } s.size(); s.kick() }) }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) wake() });
+  window.addEventListener("pageshow", wake);
+  function open(C, o, mode, fresh) {
+    var s = SS[mode];
+    if (s && !fresh && s.C === C && !s.lost && !s.g.isContextLost()) { if (!s.X.isConnected) { C.innerHTML = ""; C.appendChild(s.X) } s.o = o; s.fill(); s.size(); s.kick(); return true }
+    if (s) { dispose(s); SS[mode] = null }
+    try { SS[mode] = build(C, o, mode); return true } catch (e) { try { console.warn("BDGA agenda", e) } catch (_) {} SS[mode] = null; return false }
+  }
+  A.mount = function (C, o) { return open(C, o, "list") };
+  A.detail = function (C, o) { return open(C, o, "detail") };
   window.BDGAAgenda = A;
 })();

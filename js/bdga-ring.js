@@ -9,7 +9,8 @@
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function ctx(cv, o) { try { return cv.getContext("webgl", o) || cv.getContext("experimental-webgl", o) } catch (e) { return null } }
-  R.ok = function () { if (R._ok == null) R._ok = !!ctx(document.createElement("canvas")); return R._ok };
+  R.ok = function () { if (R._ok == null) { var g = ctx(document.createElement("canvas")); R._ok = !!g; free(g) } return R._ok };
+  function free(g) { try { var x = g && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext() } catch (e) {} }
 
   function program(g, fs) {
     function sh(type, src) { var o = g.createShader(type); g.shaderSource(o, src); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); return o }
@@ -132,6 +133,8 @@
     [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T].forEach(function (k) { g.texParameteri(g.TEXTURE_2D, k, g.CLAMP_TO_EDGE) });
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
     st.g = g; st.U = U;
+    st.cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (st.dead) return; st.lost = true; cancelAnimationFrame(st.raf); st.raf = 0 });
+    st.cv.addEventListener("webglcontextrestored", function () { if (!st.dead && S === st && X.isConnected) R.mount(C, st.o) });
     var P = Math.PI * 2 / 10, Wd = P * .9; st.P = P; st.W = Wd;
 
     /* Portadas: se cargan una vez y se arman en una sola textura */
@@ -222,7 +225,7 @@
       kick();
     }
     st.size = size;
-    if (window.MutationObserver) { st.mo = new MutationObserver(kick); st.mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }) }
+    if (window.MutationObserver) { st.mo = new MutationObserver(function () { st.until = performance.now() + 900; kick() }); st.mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }) }
     if (window.ResizeObserver) { st.ro = new ResizeObserver(size); st.ro.observe(X) } else window.addEventListener("resize", size);
 
     /* Qué pantalla hay debajo del puntero (la misma cuenta del shader) */
@@ -255,7 +258,7 @@
       g.uniform1f(U("tm"), (ts % 1000) * .37); g.uniform1i(U("T"), 0);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
       var i = md(Math.round(st.rot), N); if (i !== st.idx) show(i);
-      var moving = st.drag || Math.abs(st.tgt - st.rot) > 1e-4 || Math.abs(st.vs) > 1e-4 || st.intro < 1;
+      var moving = st.drag || Math.abs(st.tgt - st.rot) > 1e-4 || Math.abs(st.vs) > 1e-4 || st.intro < 1 || ts < (st.until || 0);
       if (moving) st.raf = requestAnimationFrame(frame);
     }
     function go(k) { st.tgt = k; kick() }
@@ -330,6 +333,8 @@
       if (!RM || st.kd) st.kraf = requestAnimationFrame(kframe);
     }
     function kkick() { if (!st.kraf) st.kraf = requestAnimationFrame(kframe) }
+    st.kkick = kkick; st.kg = kg;
+    if (kg) kc.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (!st.dead) st.lost = true });
     kn.addEventListener("pointerdown", function (e) { if (st.on) return; kn.setPointerCapture && kn.setPointerCapture(e.pointerId); st.kd = { x: e.clientX - st.kx }; sw.classList.add("hold"); kset(st.kx); kkick() });
     kn.addEventListener("pointermove", function (e) { if (st.kd) kset(e.clientX - st.kd.x) });
     function kup() { if (!st.kd) return; st.kd = null; sw.classList.remove("hold"); if (st.kx > kmax() * .82) power(true); else kset(0, true) }
@@ -376,12 +381,16 @@
   }
 
   /* Se llama cada vez que se entra a Interactivo (y al cambiar idioma o sesión). */
+  function dispose(s) { s.dead = true; if (s.ro) s.ro.disconnect(); if (s.mo) s.mo.disconnect(); document.removeEventListener("keydown", s.key); cancelAnimationFrame(s.raf); cancelAnimationFrame(s.kraf); free(s.g); free(s.kg) }
+  function wake() { if (!S || !S.X.isConnected) return; if (S.lost || S.g.isContextLost()) { R.mount(S.C, S.o); return } S.until = performance.now() + 600; S.size(); S.kick() }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) wake() });
+  window.addEventListener("pageshow", wake);
   R.mount = function (C, o) {
-    if (S && S.C === C && S.X.isConnected && S.o.apps.length === o.apps.length && S.o.apps.every(function (a, i) { return a.id === o.apps[i].id })) {
-      S.o = o; labels(S); S.size(); S.kick(); if (!S.on) S.X.classList.add("eng");
+    if (S && S.C === C && S.X.isConnected && !S.lost && !S.g.isContextLost() && S.o.apps.length === o.apps.length && S.o.apps.every(function (a, i) { return a.id === o.apps[i].id })) {
+      S.o = o; labels(S); S.until = performance.now() + 800; S.size(); S.kick(); if (!S.on) { S.X.classList.add("eng"); S.kkick() }
       return true;
     }
-    if (S) { if (S.ro) S.ro.disconnect(); if (S.mo) S.mo.disconnect(); document.removeEventListener("keydown", S.key); S = null }
+    if (S) { dispose(S); S = null }
     try { S = build(C, o); return true } catch (e) { try { console.warn("BDGA ring", e) } catch (_) {} S = null; return false }
   };
   window.BDGARing = R;
