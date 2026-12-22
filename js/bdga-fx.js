@@ -2,8 +2,8 @@
    Un solo motor WebGL (un solo contexto) dibuja todos los efectos y copia cada
    resultado a su propio lienzo 2D. Solo trabaja lo que está a la vista.
    Efectos: cursor (gota de cromo con imán), títulos (brillo y lente al pasar el
-   cursor), pie (BODEGA se derrite bajo el cursor), galería (look de película) y la
-   llave de la membresía. Sin WebGL, o con «reducir movimiento», la página queda como antes. */
+   cursor), pie (BODEGA se derrite bajo el cursor) y galería (look de película).
+   Sin WebGL, o con «reducir movimiento», la página queda como antes. */
 (function () {
   "use strict";
   var FX = window.BDGAFx = { ok: false };
@@ -373,62 +373,6 @@
     function tick(ts) { r = 0; v *= Math.pow(.86, (ts - t) / 16.7 || 1); t = ts; H.style.setProperty("--fxsk", (clamp(v, -1, 1) * 2.2).toFixed(3) + "deg"); H.style.setProperty("--fxss", (1 + Math.abs(clamp(v, -1, 1)) * .03).toFixed(4)); if (Math.abs(v) > .003) r = requestAnimationFrame(tick); else { H.style.setProperty("--fxsk", "0deg"); H.style.setProperty("--fxss", "1") } }
     window.addEventListener("scroll", function () { if (!D.querySelector("#collections:not([hidden]),#gallery:not([hidden])")) return; var n = performance.now(), dy = scrollY - y; y = scrollY; var iv = dy / Math.max(8, n - t) / 3; v += (iv - v) * .5; t = n; if (!r) r = requestAnimationFrame(tick) }, { passive: true });
   })();
-
-  /* =====================================================================
-     5) Membresía: una llave de cromo en 3D que gira y refleja según el cursor
-     ===================================================================== */
-  var KEY_FS = [
-    "uniform vec2 m;uniform float ang;",
-    "mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}",
-    "float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}",
-    "float sdTor(vec3 p,vec2 t){vec2 q=vec2(length(p.xy)-t.x,p.z);return length(q)-t.y;}",
-    "float sdCap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}",
-    "float sdBox(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.012;}",
-    "float key(vec3 p){",
-    " float bow=sdTor(p-vec3(-.62,0.,0.),vec2(.25,.072));",
-    " float sh=sdCap(p,vec3(-.38,0.,0.),vec3(.66,0.,0.),.056);",
-    " vec3 pc=p-vec3(-.31,0.,0.);float col=length(vec2(length(pc.yz)-.075,pc.x))-.03;",
-    " vec3 pc2=p-vec3(-.25,0.,0.);float col2=length(vec2(length(pc2.yz)-.068,pc2.x))-.022;",
-    " float b1=sdBox(p-vec3(.5,-.12,0.),vec3(.14,.075,.034));",
-    " b1=max(b1,-sdBox(p-vec3(.45,-.18,0.),vec3(.028,.05,.06)));b1=max(b1,-sdBox(p-vec3(.58,-.185,0.),vec3(.022,.03,.06)));",
-    " float b2=sdBox(p-vec3(.3,-.09,0.),vec3(.034,.045,.034));",
-    " float d=smin(bow,sh,.04);d=smin(d,min(col,col2),.015);return smin(d,min(b1,b2),.012);}",
-    "float map(vec3 p){p.yz=rot(.28*m.y+.12*sin(tm*.5))*p.yz;p.xz=rot(ang)*p.xz;p.xy=rot(-.62+.05*sin(tm*.37))*p.xy;return key(p);}",
-    "vec3 nrm(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}",
-    "void main(){vec2 uv=(v-.5)*vec2(res.x/res.y,1.);",
-    " vec3 ro=vec3(0.,0.,3.2),rd=normalize(vec3(uv*.5,-1.));",
-    " float t=1.6,dm=9.,hit=0.;for(int i=0;i<72;i++){float d=map(ro+rd*t);dm=min(dm,d);if(d<.0008){hit=1.;break;}t+=d;if(t>4.8)break;}",
-    " float px=1.4/res.y;float a=hit>0.?1.:1.-smoothstep(0.,px*2.,dm);",
-    " vec3 p=ro+rd*t,n=nrm(p);vec3 r=reflect(rd,n);",
-    " vec3 c=env(r);float fr=pow(1.-max(dot(-rd,n),0.),3.);c=mix(c,vec3(1.)*(1.-lt*.35),fr*.35);",
-    " gl_FragColor=vec4(c,a);}"
-  ].join("\n");
-  var KEY_SVG = '<svg viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="fxkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#c6c9ce"/><stop offset=".52" stop-color="#5e6167"/><stop offset=".64" stop-color="#b2b5ba"/><stop offset="1" stop-color="#eef0f2"/></linearGradient></defs>' +
-    '<g transform="rotate(-36 150 150)" fill="none" stroke="url(#fxkg)" stroke-linecap="round"><circle cx="70" cy="150" r="34" stroke-width="14"/><path d="M104 150h150" stroke-width="12"/></g>' +
-    '<g transform="rotate(-36 150 150)" fill="url(#fxkg)"><rect x="200" y="156" width="40" height="22" rx="2"/><rect x="175" y="156" width="11" height="14" rx="2"/></g></svg>';
-  FX.key = function (box) {
-    if (!box) return;
-    if (!FX.ok) { box.innerHTML = KEY_SVG; box.classList.add("fxk-lite"); return }
-    var c = el("canvas"), x = c.getContext("2d"), W = 0, Hh = 0, vis = false, ang = 0, m = [0, 0], tm = [0, 0], last = 0;
-    box.innerHTML = ""; box.appendChild(c);
-    function size() { var r = box.getBoundingClientRect(), k = dpr(1.25); W = Math.round(r.width * k); Hh = Math.round(r.height * k); c.width = W; c.height = Hh }
-    function mv(e) { tm = [e.clientX / innerWidth - .5, e.clientY / innerHeight - .5]; if (vis) { fx.on = true; kick() } }
-    D.addEventListener("pointermove", mv, { passive: true });
-    visible(box, function (v) { vis = v; if (v) { size(); fx.on = true; kick() } });
-    var fx = add({ on: false,
-      frame: function (ts, dt) {
-        if (!box.isConnected) { D.removeEventListener("pointermove", mv); list.splice(list.indexOf(fx), 1); return false }
-        if (!vis) return false;
-        if (ts - last < 30) return true; var d2 = last ? Math.min(.06, (ts - last) / 1000) : dt; last = ts;
-        if (!W) size();
-        var a = 1 - Math.exp(-d2 * 4); m[0] += (tm[0] - m[0]) * a; m[1] += (tm[1] - m[1]) * a;
-        ang += d2; var P = prog("key", KEY_FS);
-        draw(x, W, Hh, P, function (u) { g.uniform2f(u("m"), m[0], m[1]); g.uniform1f(u("ang"), Math.sin(ang * .5) * .55 + m[0] * 1.1) });
-        return true;
-      },
-      fail: function () { box.innerHTML = KEY_SVG; box.classList.add("fxk-lite") }
-    });
-  };
 
   /* Revisa la página cuando cambia: marca los títulos grandes y las fotos de la galería */
   var sT = 0;
