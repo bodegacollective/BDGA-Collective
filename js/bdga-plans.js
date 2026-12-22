@@ -3,7 +3,7 @@
    atrás, más chicas y difuminadas. Se cambian arrastrando, con la rueda (de lado), las flechas
    del teclado, los puntos o con un clic en una vecina.
    Dentro de cada carta hay un líquido de cromo (el mismo metal del interruptor de Interactivo),
-   de un color por plan. Su nivel es la parte de las apps que abre el plan: sube al entrar,
+   en un gris distinto por plan (plata clara, acero y grafito). Su nivel es la parte de las apps que abre el plan: sube al entrar,
    se mece al pasar de una carta a otra y se levanta un poco bajo el cursor.
    Un solo contexto WebGL dibuja los líquidos y copia cada uno al lienzo de su carta.
    Sin WebGL el líquido es un degradado con CSS. Con «reducir movimiento» queda quieto.
