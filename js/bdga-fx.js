@@ -177,7 +177,7 @@
     " vec3 c=chrome(n);c+=exp(-r*r*40.)*.25*k;",
     " gl_FragColor=vec4(mix(ink,c,clamp(k*1.15,0.,1.)),a);}"
   ].join("\n");
-  var TSEL = ".hm-h,.rhl p,.dhead h1,.dhead h2,.ab-rt,.agp-h,.e2h,.mvdear,.mvh1 .mva,.mvih";
+  var TSEL = ".hm-h,.rhl p,.dhead h1,.dhead h2,.ab-rt,.agp-h,.e2h";
   var TEX = "header,footer,#intro,.bx,.agk,.lb";
   function scanTitles() {
     if (RM) return;
