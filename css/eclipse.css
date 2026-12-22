@@ -901,11 +901,6 @@ html:not([data-theme="dark"]) .fxsh{--fxs:#9a9da3}
 .rimg>.fxfc{transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
 .rcard:hover .rimg>.fxfc{transform:scale(1.045)}
 .fxsk:not(.rv){transform:skewY(var(--fxsk,0deg)) scale(var(--fxss,1));transform-origin:50% 50%}
-/* Membresía: la llave de cromo */
-.mvkey{position:absolute;right:clamp(56px,4.5vw,120px);top:50%;width:clamp(210px,17vw,400px);aspect-ratio:4/5;transform:translateY(-50%);pointer-events:none;z-index:0}
-.mvkey canvas,.mvkey svg{width:100%;height:100%;display:block}
-.mvkey.fxk-lite svg{width:78%;height:78%;margin:11%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-@media (max-width:1279px){.mvh{flex-wrap:wrap;align-content:center}.mvkey{position:relative;right:auto;top:auto;transform:none;flex:0 0 100%;width:100%;height:clamp(150px,24vw,230px);aspect-ratio:auto;margin:0 0 6px;order:-1}}
 @media (prefers-reduced-motion:reduce){.fxsh{animation:none;background:none;-webkit-text-fill-color:currentColor}.fxsh *{-webkit-text-fill-color:currentColor}}
 
 /* =====================================================================
