@@ -190,12 +190,8 @@ header.hd{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max
 .evzoom{padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
 .bm-ov{padding-top:env(safe-area-inset-top,0px)}
 
-/* ── Fondo 1: grano de película que se mueve (como una proyección) ── */
-html[data-theme="dark"] body::after{inset:0;background-size:180px 180px;animation:bcGrain 1s steps(6) infinite}
-html:not([data-theme="dark"]) body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size:180px 180px;animation:bcGrain 1s steps(6) infinite}
-@keyframes bcGrain{0%{background-position:0 0}17%{background-position:-37px 21px}33%{background-position:52px -44px}50%{background-position:-18px 63px}67%{background-position:71px 9px}83%{background-position:-60px -30px}100%{background-position:0 0}}
+/* ── Fondo 1: película. El grano, el parpadeo y la raya viven en #bcfilm (abajo); el grano viejo del body se apaga ── */
+html body::after{content:none!important;display:none!important}
 
 /* ── Fondo 2: luz tenue que sigue el cursor (hero de la membresía y manifiestos; no en celular) ── */
 .mvh,.ab-man,.mvinfo{position:relative;isolation:isolate}
@@ -203,7 +199,7 @@ html:not([data-theme="dark"]) body::after{content:"";position:fixed;inset:0;z-in
   background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--ink) 7%,transparent),transparent 70%)}
 .bc-glow::before{opacity:1}
 @media (hover:none),(pointer:coarse){.mvh::before,.ab-man::before,.mvinfo::before{display:none}}
-@media (prefers-reduced-motion:reduce){html body::after{animation:none!important}.mvh::before,.ab-man::before,.mvinfo::before{display:none}}
+@media (prefers-reduced-motion:reduce){.mvh::before,.ab-man::before,.mvinfo::before{display:none}}
 html[data-theme="dark"] .mvh::before,html[data-theme="dark"] .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(218,220,223,.075),transparent 70%)}
 html:not([data-theme="dark"]) .mvh::before,html:not([data-theme="dark"]) .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.85),transparent 70%)}
 
@@ -281,3 +277,21 @@ html:not([data-theme="dark"]) #bcglow{background:radial-gradient(closest-side,rg
 
 /* Luz del cursor también en las secciones invertidas (grafito en tema oscuro, oscuras en tema claro) */
 html .mvinfo::before,html[data-theme="dark"] .ab-man.ab-con::before,html:not([data-theme="dark"]) .ab-man.ab-con::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.07),transparent 70%)}
+
+/* ══ Animación de película en toda la web ══
+   Liviana: solo se animan transform y opacity (los mueve la tarjeta gráfica, sin repintar la página).
+   Grano que salta 8 veces por segundo, parpadeo tenue de proyector y una raya de rollo cada tanto.
+   El contenedor recorta todo, así que nada genera scroll lateral. */
+#bcfilm{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;contain:strict}
+#bcfilm i{position:absolute;display:block;pointer-events:none}
+#bcfilm .g{inset:-120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;opacity:.1;mix-blend-mode:screen;will-change:transform;animation:bcFilmG .9s steps(1) infinite}
+html:not([data-theme="dark"]) #bcfilm .g{opacity:.08;mix-blend-mode:multiply}
+#bcfilm .f{inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.32));opacity:.5;will-change:opacity;animation:bcFilmF 4.2s steps(1) infinite}
+html:not([data-theme="dark"]) #bcfilm .f{background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(0,0,0,.08))}
+#bcfilm .s{top:-5%;bottom:-5%;left:0;width:1px;background:linear-gradient(transparent,rgba(255,255,255,.22) 18%,rgba(255,255,255,.08) 60%,transparent);opacity:0;will-change:transform,opacity;animation:bcFilmS 11s linear infinite}
+html:not([data-theme="dark"]) #bcfilm .s{background:linear-gradient(transparent,rgba(0,0,0,.14) 18%,rgba(0,0,0,.05) 60%,transparent)}
+@keyframes bcFilmG{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-37px,21px,0)}25%{transform:translate3d(52px,-44px,0)}37.5%{transform:translate3d(-18px,63px,0)}50%{transform:translate3d(71px,9px,0)}62.5%{transform:translate3d(-60px,-30px,0)}75%{transform:translate3d(24px,48px,0)}87.5%{transform:translate3d(-49px,-61px,0)}}
+@keyframes bcFilmF{0%{opacity:.5}9%{opacity:.62}11%{opacity:.46}38%{opacity:.56}41%{opacity:.5}66%{opacity:.6}69%{opacity:.48}}
+@keyframes bcFilmS{0%,62%{opacity:0;transform:translate3d(18vw,0,0)}64%{opacity:1;transform:translate3d(18vw,0,0)}70%{opacity:.7;transform:translate3d(19vw,0,0)}72%,100%{opacity:0;transform:translate3d(19.5vw,0,0)}}
+@media (prefers-reduced-motion:reduce){#bcfilm .g,#bcfilm .f{animation:none}#bcfilm .s{display:none}}
+@media (max-width:760px){#bcfilm .s{display:none}}
