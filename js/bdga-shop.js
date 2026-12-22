@@ -41,9 +41,39 @@
   }
 
   /* "Tiempo real" por consulta periódica: 15 s con la pestaña visible, 60 s oculta,
-     y enseguida después de cada cambio hecho desde esta página. */
+     y enseguida después de cada cambio hecho desde esta página.
+     Las colecciones vigiladas se piden juntas en una sola consulta por vuelta, y
+     a cada una solo se le avisa si sus datos cambiaron. */
   var watchers = {};
-  function bump(coll) { (watchers[coll] || []).slice().forEach(function (f) { f(); }); }
+  function bump(coll) { (watchers[coll] || []).slice().forEach(function (f) { f(); }); if (colls.some(function (w) { return w.coll === coll; })) pollSoon(); }
+  var colls = [], pollT = null, polling = false, again = false;
+  function pollSoon() { clearTimeout(pollT); pollT = setTimeout(poll, 0); }
+  async function poll() {
+    if (polling) { again = true; return; }
+    if (!colls.length) return;
+    polling = true; clearTimeout(pollT);
+    var names = colls.map(function (w) { return w.coll; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    try {
+      var c = await sb();
+      var r = check(await c.from("shop_docs").select("coll,id,data").in("coll", names).limit(5000 * names.length));
+      var by = {};
+      names.forEach(function (n) { by[n] = []; });
+      r.data.forEach(function (x) { if (by[x.coll]) by[x.coll].push(snap(x.id, x.data)); });
+      colls.slice().forEach(function (w) {
+        if (colls.indexOf(w) < 0) return;
+        var docs = by[w.coll] || [], k = JSON.stringify(docs.map(function (d) { return [d.id, d.data()]; }));
+        if (k !== w.last) { w.last = k; try { w.cb({ docs: docs, size: docs.length, empty: !docs.length }); } catch (e) { console.error(e); } }
+      });
+    } catch (e) { /* se reintenta en la próxima vuelta */ }
+    polling = false;
+    if (again) { again = false; pollSoon(); return; }
+    if (colls.length) pollT = setTimeout(poll, document.hidden ? 60000 : 15000);
+  }
+  function watchColl(coll, cb) {
+    var w = { coll: coll, cb: cb, last: null };
+    colls.push(w); pollSoon();
+    return function () { colls = colls.filter(function (x) { return x !== w; }); };
+  }
   function watch(coll, fetch, cb) {
     var on = true, last = null, t = null, busy = false;
     async function run() {
@@ -90,7 +120,7 @@
     collection: function (coll) {
       return {
         get: function () { return getColl(coll); },
-        onSnapshot: function (cb) { return watch(coll, function () { return getColl(coll); }, cb); },
+        onSnapshot: function (cb) { return watchColl(coll, cb); },
         doc: function (id) { return docRef(coll, id); }
       };
     },

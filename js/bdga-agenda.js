@@ -136,15 +136,15 @@
 
     /* Máscara del derretido: un lienzo pequeño que se pinta donde pasa el cursor y se vuelve a congelar */
     var M = document.createElement("canvas"); M.width = 160; M.height = 220; var mx = M.getContext("2d");
-    mx.fillStyle = "#000"; mx.fillRect(0, 0, M.width, M.height); st.melt = 0;
+    mx.fillStyle = "#000"; mx.fillRect(0, 0, M.width, M.height); st.melt = 0; st.mDirty = true;
     function meltAt(x, y, s) {
       if (LITE) { var k = deck.querySelector(".agk.on"); if (k) { k.style.setProperty("--mx", (x / M.width * 100).toFixed(1) + "%"); k.style.setProperty("--my", (y / M.height * 100).toFixed(1) + "%") } st.hr = 1; kick(); return }
       var r = M.width * (.2 + .06 * s), gr = mx.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, "rgba(255,255,255,.55)"); gr.addColorStop(.55, "rgba(255,255,255,.22)"); gr.addColorStop(1, "rgba(255,255,255,0)");
       mx.globalCompositeOperation = "lighter"; mx.fillStyle = gr; mx.beginPath(); mx.arc(x, y, r, 0, 6.2832); mx.fill(); mx.globalCompositeOperation = "source-over";
-      st.melt = 1; kick();
+      st.melt = 1; st.mDirty = true; kick();
     }
-    function refreeze(k) { mx.fillStyle = "rgba(0,0,0," + k + ")"; mx.fillRect(0, 0, M.width, M.height) }
+    function refreeze(k) { mx.fillStyle = "rgba(0,0,0," + k + ")"; mx.fillRect(0, 0, M.width, M.height); st.mDirty = true }
 
     var dpr = 1, W = 0, Hh = 0, slotR = null;
     function size() {
@@ -155,14 +155,16 @@
       if (g) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); g.viewport(0, 0, cv.width, cv.height) }
       var r = slot.getBoundingClientRect(), c = host.getBoundingClientRect();
       slotR = { x: r.left - c.left, y: r.top - c.top, w: r.width, h: r.height };
-      M.height = Math.round(M.width * r.height / Math.max(1, r.width)); mx.fillStyle = "#000"; mx.fillRect(0, 0, M.width, M.height);
+      M.height = Math.round(M.width * r.height / Math.max(1, r.width)); mx.fillStyle = "#000"; mx.fillRect(0, 0, M.width, M.height); st.mDirty = true;
       layout(true); kick();
     }
 
     function kick() { if (!st.raf && X.isConnected) { st.last = 0; st.raf = requestAnimationFrame(frame) } }
     st.kick = kick;
+    /* fuera de la pantalla no se dibuja */
+    if (g && window.IntersectionObserver) { var vio = new IntersectionObserver(function (es) { st.off = !es[es.length - 1].isIntersecting; if (!st.off) kick() }); vio.observe(cv); st.vio = vio }
     function frame(ts) {
-      st.raf = 0; if (!X.isConnected || C.hidden || !slotR || st.lost || document.hidden) return;
+      st.raf = 0; if (!X.isConnected || C.hidden || !slotR || st.lost || document.hidden || st.off) return;
       var busy = LITE || st.mixT < 1 || st.melt || st.ag > .02 || ts < (st.until || 0);
       if (!busy && !RM && st.last && ts - st.last < 48) { st.raf = requestAnimationFrame(frame); return }
       var dt = st.last ? Math.min((ts - st.last) / 1000, .05) : 1 / 60; st.last = ts;
@@ -175,7 +177,8 @@
       if (st.mixT < 1) st.mixT = Math.min(1, st.mixT + dt * 1.1);
       st.ag += ((st.agT || 0) - st.ag) * Math.min(1, dt * 3); st.agT = Math.max(0, (st.agT || 0) - dt * .8);
       if (st.melt) { refreeze(Math.min(.2, dt * (RM ? 3 : .9))); st.meltT = (st.meltT || 0) + dt; if (st.meltT > 5) { st.melt = 0; st.meltT = 0 } }
-      g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, TM); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, M);
+      /* la máscara solo se vuelve a subir si cambió */
+      if (st.mDirty) { g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, TM); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, M); st.mDirty = false }
       g.uniform2f(U("res"), cv.width, cv.height);
       g.uniform4f(U("card"), slotR.x * dpr, (Hh - slotR.y - slotR.h) * dpr, slotR.w * dpr, slotR.h * dpr);
       g.uniform1f(U("rad"), 22 * dpr); g.uniform1f(U("hasM"), 1);
@@ -324,7 +327,7 @@
 
   /* Se llama al entrar a Eventos (lista) o a un evento (detalle), y cada vez que cambian
      los eventos o el idioma. Cada modo guarda su lienzo y lo reutiliza. */
-  function dispose(s) { s.dead = true; if (s.ro) s.ro.disconnect(); document.removeEventListener("keydown", s.key); cancelAnimationFrame(s.raf); free(s.g) }
+  function dispose(s) { s.dead = true; if (s.ro) s.ro.disconnect(); if (s.vio) s.vio.disconnect(); document.removeEventListener("keydown", s.key); cancelAnimationFrame(s.raf); free(s.g) }
   function remount(s) { open(s.C, s.o, s.mode, true) }
   function gone(s) { return s.lost || !!(s.g && s.g.isContextLost()) }
   function wake() { ["list", "detail"].forEach(function (m) { var s = SS[m]; if (!s || !s.X.isConnected) return; if (gone(s)) { remount(s); return } s.size(); s.kick() }) }
