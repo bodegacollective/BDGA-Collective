@@ -1,6 +1,6 @@
 /* Bodega · Homepage (/).
-   Portada con lente de vidrio (js/bdga-lens.js) donde pasan productos, apps, fotos
-   del archivo y eventos; debajo, los productos de la tienda, el manifiesto, la
+   Portada de mercurio (js/bdga-mercury.js): cromo líquido que refleja las fotos del
+   archivo, con BODEGA en relieve; debajo, los productos de la tienda, el manifiesto, la
    galería (dos tiras de película) y el colectivo. Usa los datos vivos de la página.
    El esqueleto se arma una vez por idioma; los datos se vuelven a llenar cada vez
    que cambian, sin rehacer la página. */
@@ -9,10 +9,7 @@
   var H = window.BDGAHome = {};
   var ES = {
     "Records, films, clothing and the tools we build, made and sold by independent creators.": "Discos, películas, ropa y las herramientas que construimos, hechos y vendidos por creadores independientes.",
-    "Previous": "Anterior", "Next": "Siguiente",
-    "Shop": "Tienda", "Gallery": "Galería", "Interactive": "Interactivo", "Events": "Eventos", "Archive": "Archivo", "Collective": "Colectivo",
-    "View product": "Ver producto", "Open the app": "Abrir la app", "See the roll": "Ver el rollo", "View event": "Ver evento",
-    "Frame": "Cuadro", "Free with an account": "Gratis con cuenta", "Members only": "Solo miembros", "Open": "Abierta",
+    "Shop": "Tienda", "Gallery": "Galería", "Collective": "Colectivo",
     "Made and sold by the people who made it.": "Hecho y vendido por quien lo hizo.",
     "See the whole shop": "Ver toda la tienda", "Loading the shelf…": "Cargando el estante…", "The shelf is being restocked.": "El estante se está surtiendo.",
     "is a store, an archive, a set of tools and a calendar.": "es una tienda, un archivo, un taller de herramientas y una agenda.",
@@ -38,10 +35,9 @@
   var ROW2 = ["r2-60.jpg", "r1-21.jpg", "r2-10.jpg", "r3-25.jpg", "r1-33.jpg", "r2-51.jpg", "r1-28.jpg", "r2-47.jpg", "r1-11.jpg", "r2-34.jpg", "r1-20.jpg", "r1-29.jpg"];
   var ROLL = { r1: "cinestill-800", r2: "fujifilm-200", r3: "kodak-vision-500t" };
   var EDGE = { r1: "CINESTILL 800T", r2: "FUJIFILM 200", r3: "KODAK VISION 500T" };
-  /* Fotos del archivo que pasan por la lente */
-  var ARCH = ["r1-29", "r3-19", "r2-60", "r1-38", "r1-13"];
-  var APPK = { sampler: "Sound", tee: "Apparel", studio: "Photo", master: "Sound", drawbook: "Art", blackbook: "Art", beatvault: "Sound" };
-  var lens = null;
+  /* Fotos del archivo que refleja el mercurio */
+  var ARCH = ["img/r1-29.jpg", "img/r3-19.jpg", "img/r2-60.jpg", "img/r1-38.jpg", "img/r1-13.jpg"];
+  var merc = null;
 
   function chapter(n, id, label, title, lead, link, go, body) {
     return '<section class="hm-ch" id="hm-' + id + '"><div class="hm-chh hmr">' +
@@ -55,44 +51,12 @@
     return '<div class="hm-row' + (dir < 0 ? ' rev' : '') + '"><div class="hm-track">' + one + one.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ') + '</div></div>';
   }
 
-  /* Lo que pasa por la lente: productos, apps, fotos del archivo y eventos, intercalados */
-  function slides() {
-    var prods = ((typeof P !== "undefined" && P) || []).filter(function (p) { return p.images && p.images[0] });
-    var C = typeof COLL !== "undefined" ? COLL : [], apps = C.filter(function (c) { return c.tool && !c.off }), rolls = C.filter(function (c) { return !c.tool });
-    var evs = (typeof EVENTS !== "undefined" ? EVENTS : []).filter(function (e) { return !e.past && typeof evFly === "function" && evFly(e.flyer || e.bg) });
-    var S = typeof mbState === "function" ? mbState() : { signed: false };
-    var tc = typeof tcase === "function" ? tcase : function (x) { return x };
-    var A = prods.map(function (p) {
-      return { id: "p" + p.id, kind: "shop", kindLabel: T("Shop"), label: T("Shop") + " · " + T(p.cat), title: p.name, meta: p.artist, detail: (typeof fmt === "function" ? fmt(p.price) : p.price) + (p.stock > 0 ? "" : " · " + T("Sold out")),
-        cta: T("View product"), src: typeof img === "function" ? img(p.images[0]) : p.images[0], go: "p-" + p.id } });
-    var B = apps.map(function (a) {
-      var lock = a.id === "sampler" ? (S.signed ? T("Open") : T("Free with an account")) : (S.active || S.admin ? T("Open") : T("Members only"));
-      return { id: "a" + a.id, kind: "apps", kindLabel: T("Interactive"), label: T("Interactive") + " · " + T(APPK[a.id] || a.tag || "Sound"), title: tc(a.title), meta: T(a.sub), detail: lock,
-        cta: T("Open the app"), src: a.cover, go: "c-" + a.id, app: true } });
-    var Cc = ARCH.map(function (n) {
-      var r = rolls.filter(function (c) { return c.id === ROLL[n.slice(0, 2)] })[0] || {};
-      return { id: "f" + n, kind: "archive", kindLabel: T("Archive"), label: T("Archive") + " · " + (r.film || EDGE[n.slice(0, 2)]), title: T("Frame") + " " + n.slice(3) + "A", meta: [r.camera && r.camera !== "—" ? r.camera : "", r.place].filter(Boolean).join(" · ") || (r.film || ""),
-        detail: (r.photos ? r.photos.length : r.n || "") + " " + T("photos"), cta: T("See the roll"), src: "img/" + n + ".jpg", go: "c-" + ROLL[n.slice(0, 2)] } });
-    var D = evs.map(function (e) {
-      var v = typeof evVM === "function" ? evVM(e) : { cat: e.cat, day: "", mon: "", venue: e.venue, price: "" };
-      return { id: "e" + e.id, kind: "events", kindLabel: T("Events"), label: T("Events") + " · " + v.cat, title: e.title, meta: [v.day && v.day + " " + v.mon, v.venue].filter(Boolean).join(" · "), detail: v.price || v.time || "",
-        cta: T("View event"), src: evFly(e.flyer || e.bg), go: "e-" + e.id } });
-    var out = [], L = [A, B, Cc, D], i = 0, more = true;
-    while (more) { more = false; L.forEach(function (x) { if (x[i]) { out.push(x[i]); more = true } }); i++ }
-    return out.slice(0, 16);
-  }
-  function open(s) {
-    if (!s) return;
-    if (s.app) { try { fsNext = true } catch (x) {} }
-    bcGo(s.go);
-  }
-
   function build(C) {
-    if (lens) { lens.destroy(); lens = null }
+    if (merc) { merc.destroy(); merc = null }
     C.innerHTML =
       '<div class="hm">' +
-      /* Portada: lente de vidrio al centro; debajo, el título y un texto corto */
-      '<section class="hm-hero hl" tabindex="-1">' +
+      /* Portada: mercurio con BODEGA en relieve; debajo, el título y un texto corto */
+      '<section class="hm-hero">' +
       '<div class="hm-hc"><h1 class="hm-h1">tools 2 create</h1>' +
       '<p class="hm-lead">' + E(T("Records, films, clothing and the tools we build, made and sold by independent creators.")) + '</p></div>' +
       '</section>' +
@@ -112,7 +76,7 @@
     bind(C);
     var hero = C.querySelector(".hm-hero"), hd = document.querySelector("header.hd");
     if (hd) hero.style.setProperty("--hdh", hd.offsetHeight + "px");
-    if (window.BDGALens) lens = BDGALens.mount(hero, { slides: slides(), onOpen: open, prev: T("Previous"), next: T("Next") });
+    if (window.BDGAMercury) merc = BDGAMercury.mount(hero, { photos: ARCH, word: "Bodega" });
   }
 
   function bind(C) {
@@ -147,8 +111,6 @@
         G.appendChild(d);
       });
     }
-    /* lente */
-    if (lens) lens.set(slides());
   }
 
   H.render = function (C) {

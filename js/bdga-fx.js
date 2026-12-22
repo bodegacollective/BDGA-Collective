@@ -146,7 +146,7 @@
         var a2 = 1 - Math.exp(-dt * 20), ox = st.x, oy = st.y; st.x += (tgtx - st.x) * a2; st.y += (tgty - st.y) * a2;
         st.vx += ((st.x - ox) / Math.max(dt, .001) * .045 - st.vx) * .3; st.vy += ((st.y - oy) / Math.max(dt, .001) * .045 - st.vy) * .3;
         var vl = Math.hypot(st.vx, st.vy); if (vl > 26) { st.vx *= 26 / vl; st.vy *= 26 / vl }
-        var hv = st.el ? 1 : 0, hide = !st.on || D.body.classList.contains("hmlens") || D.body.classList.contains("hascur") || D.body.classList.contains("lock") && !D.querySelector(".lb:not([hidden])");
+        var hv = st.el ? 1 : 0, hide = !st.on || D.body.classList.contains("hascur") || D.body.classList.contains("lock") && !D.querySelector(".lb:not([hidden])");
         st.hov += (hv - st.hov) * (1 - Math.exp(-dt * 12)); st.dn += ((st.down ? 1 : 0) - st.dn) * (1 - Math.exp(-dt * 18));
         st.R += ((m ? Math.min(28, Math.max(18, Math.min(r.width, r.height) * .45)) : 22) - st.R) * (1 - Math.exp(-dt * 10));
         c.style.opacity = hide ? 0 : 1; H.classList.toggle("fxnc", !hide || D.body.classList.contains("hascur"));
