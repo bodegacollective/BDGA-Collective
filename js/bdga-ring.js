@@ -116,7 +116,7 @@
       '<p class="bxhint"></p></div>' +
       '<ul class="bxsr"></ul>' +
       '<div class="bxeng"><img class="bxebg" alt="" src="img/r1-29.jpg" decoding="async"><div class="bxesh"></div>' +
-      '<div class="bxein"><p class="bxek"></p><h2 class="bxeh"></h2>' +
+      '<div class="bxein"><p class="bxek"></p>' +
       '<div class="bxsw"><span class="bxsf"></span><span class="bxsl"></span>' +
       '<button type="button" class="bxkn"><canvas></canvas><i class="bxb"><i></i></i></button></div>' +
       '<p class="bxes"><i></i><span></span><b></b></p></div></div>';
@@ -367,7 +367,6 @@
     q(".bxpv").setAttribute("aria-label", t("Previous")); q(".bxnx").setAttribute("aria-label", t("Next"));
     q(".bxhint").textContent = t("Drag, scroll or use the arrows");
     q(".bxek").textContent = "Bodega Collective — " + t("App engine");
-    q(".bxeh").textContent = t("Start the engine.");
     q(".bxsl").textContent = t("Slide to start");
     q(".bxkn").setAttribute("aria-label", t("Slide to start"));
     q(".bxes span").textContent = t("Loading apps") + " · " + A.length;
