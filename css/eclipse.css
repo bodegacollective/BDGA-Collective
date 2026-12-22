@@ -797,7 +797,7 @@ a.agp-row:hover i{opacity:1;transform:translate(3px,-3px)}
 .bxlt{display:none}
 .bx.lite .bxlt{display:block;position:absolute;inset:0;z-index:1;perspective:1400px;pointer-events:none;overflow:hidden}
 .bx.lite .bxc{position:absolute;z-index:1;background:transparent}
-.bxlc{position:absolute;left:50%;top:calc(50% - 28px);width:var(--lw,60vw);height:var(--lh,40vw);border-radius:22px;overflow:hidden;background:#141416;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);transform:translate(-50%,-50%);will-change:transform,opacity}
+.bxlc{position:absolute;left:50%;top:calc(50% - 28px);width:var(--lw,60vw);height:var(--lh,40vw);border-radius:22px;overflow:hidden;background:#141416;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 40px 80px -36px rgba(0,0,0,.85);transform:translate(-50%,-50%);will-change:transform,opacity}
 .bxlc img{width:100%;height:100%;object-fit:cover;display:block}
 .bxlf{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2.2vw,28px);color:#f4f5f6;background:linear-gradient(180deg,rgba(5,5,6,.5),rgba(5,5,6,0) 22%,rgba(5,5,6,0) 45%,rgba(5,5,6,.55) 72%,rgba(5,5,6,.9))}
 .bxlh{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 10.5px/1 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:rgba(218,220,223,.8)}
@@ -881,7 +881,7 @@ a.agp-row:hover i{opacity:1;transform:translate(3px,-3px)}
 body.pgo>main,body.pgo>section,body.pgo>footer,body.pgo>.banner,body.pgo>.sub,body.pgo>.srow{animation:pgOut .18s ease forwards}
 body.pgi>main,body.pgi>section,body.pgi>footer,body.pgi>.banner,body.pgi>.sub,body.pgi>.srow{animation:pgIn .45s ease both}
 /* Cursor de cromo */
-canvas.fxcur{position:fixed;left:0;top:0;width:120px;height:120px;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .25s ease;will-change:transform}
+canvas.fxcur{position:fixed;left:0;top:0;width:120px;height:120px;z-index:2147483647;pointer-events:none;opacity:0;transition:opacity .25s ease;will-change:transform}
 html.fxnc,html.fxnc *{cursor:none!important}
 html.fxnc input,html.fxnc textarea,html.fxnc select,html.fxnc [contenteditable],html.fxnc iframe{cursor:auto!important}
 /* Títulos: brillo que los recorre y lente al pasar el cursor */

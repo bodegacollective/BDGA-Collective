@@ -30,30 +30,33 @@
   var RING_FS = [
     "precision highp float;varying vec2 v;",
     "uniform sampler2D T;uniform vec2 res,cells;uniform vec3 bg;",
-    "uniform float rot,vel,N,P,W,H,tx,cy,dark,intro,lens,tm,ov;uniform int taps;",
+    "uniform float rot,vel,N,P,W,H,tx,cy,dark,intro,lens,tm,ov,pxu;uniform int taps;",
+    // qué app va en la pantalla k: (k mod N) sin depender de una división exacta
+    // (en algunas tarjetas mod(7.,7.) da 7 y la pantalla de la app 0 salía vacía)
+    "float app(float k){return clamp(k-N*floor((k+.5)/N),0.,N-1.);}",
+    // sombra como la de las tarjetas de Eventos: 0 40px 80px -36px rgba(0,0,0,.85)
+    "float shadow(vec2 q){vec2 d=abs(q-vec2(0.,-40.*pxu))-(vec2(W*.5,H)-36.*pxu)+.03;float s=length(max(d,0.))+min(max(d.x,d.y),0.)-.03;",
+    " return (1.-smoothstep(-40.*pxu,40.*pxu,s))*.85;}",
     // cuánto cubre la pantalla en este punto (el resto deja ver el fondo de la app)
     "float mk(vec2 s,float r){float dx=s.x*tx,y=(s.y+cy)*tx/sqrt(1.+dx*dx);float a=atan(dx)/P+r,f=a-floor(a+.5);",
-    " vec2 d=abs(vec2(f*P,y))-vec2(W*.5,H)+.03;float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-.03;return 1.-smoothstep(-2.2*tx/res.x,2.2*tx/res.x,sd);}",
+    " vec2 d=abs(vec2(f*P,y))-vec2(W*.5,H)+.03;float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-.03;return max(1.-smoothstep(-2.2*tx/res.x,2.2*tx/res.x,sd),shadow(vec2(f*P,y)));}",
     "vec3 scene(vec2 s,float r){",
     " float dx=s.x*tx,y=(s.y+cy)*tx/sqrt(1.+dx*dx);",
     " float a=atan(dx)/P+r,k=floor(a+.5),f=a-k;",
     " vec2 q=vec2(f*P,y),hs=vec2(W*.5,H);float rd=.03;",
     " vec2 d=abs(q)-hs+rd;float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-rd;",
     " float px=2.2*tx/res.x;float m=1.-smoothstep(-px,px,sd);",
-    // sombra muy suave debajo de cada pantalla (se nota en claro)
-    " vec2 d2=abs(q-vec2(0.,-.035))-hs+rd;float s2=length(max(d2,0.))+min(max(d2.x,d2.y),0.)-rd;",
-    " float shd=(1.-smoothstep(0.,.16,s2))*mix(.16,.0,dark);",
-    " vec3 b=bg*(1.-shd);",
+    " vec3 b=bg*(1.-shadow(q));",
     " if(m<=0.)return b;",
-    " float id=mod(k,N);",
-    " vec2 cl=vec2(mod(id,cells.x),floor(id/cells.x));",
+    " float id=app(k);",
+    " float row=floor((id+.5)/cells.x);vec2 cl=vec2(id-row*cells.x,row);",
     " vec2 uv=vec2(clamp(f*P/W+.5,.002,.998),clamp(.5-y/(2.*H),.002,.998));",
     " vec3 c=texture2D(T,(cl+uv)/cells).rgb;",
     // las pantallas de los lados se apagan un poco: el foco queda en la del centro
     " float fo=smoothstep(.15,1.2,abs(k-r));",
     " c=mix(c,mix(mix(c,bg,.32),c*.6,dark),fo);",
     // borde de vidrio
-    " c+=(1.-smoothstep(0.,px*3.,abs(sd)))*.10;",
+    " c+=(1.-smoothstep(0.,px*3.,abs(sd)))*(.10+.2*smoothstep(H*.6,H,q.y));",
     " return mix(b,c,m);}",
     "float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}",
     "void main(){",
@@ -160,7 +163,12 @@
       var b = q(".bxes b"); if (b) b.textContent = Math.round(done / N * 100) + "%";
       if (done === N && !st.ready) { st.ready = true; X.classList.add("ld"); atlas(); kick(); if (st.wantOn) power(true) }
     }
-    imgs.forEach(function (im) { if (im.complete) return; im.onload = im.onerror = prog }); setTimeout(prog, 0);
+    imgs.forEach(function (im, i) {
+      if (im.complete && im.naturalWidth) return;
+      im.onload = prog;
+      // si una portada falla (red), se reintenta una vez; si no, su pantalla quedaría vacía
+      im.onerror = function () { if (im.dataset.retry) { prog(); return } im.dataset.retry = "1"; setTimeout(function () { im.src = A[i].cover + (A[i].cover.indexOf("?") < 0 ? "?r=1" : "&r=1") }, 600) };
+    }); setTimeout(prog, 0);
 
     function atlas() {
       if (!st.ready || !st.pa || LITE) return;
@@ -235,7 +243,7 @@
       var Hh = Wd / (2 * pa), half = Math.tan(Wd / 2);
       var tx = half / (wide ? .64 : .86);
       var maxY = (h / w) * (wide ? .76 : .62); if (Hh / tx > maxY) tx = Hh / maxY;
-      st.tx = tx; st.H = Hh; st.cy = -(h / w) * (wide ? .025 : .05);
+      st.tx = tx; st.H = Hh; st.cy = -(h / w) * (wide ? .025 : .05); st.pxu = 2 * tx / w;
       var Y = Hh / tx - st.cy, sy = Y; for (var it = 0; it < 6; it++) sy = Y / (1 + (RM ? 0 : .1) * sy * sy);
       X.style.setProperty("--tky", Math.max(14, (1 - (sy * w / h + 1) / 2) * h / 2) + "px");
       var dw = half / tx * w;
@@ -287,7 +295,7 @@
       var vel = RM ? 0 : Math.max(-1, Math.min(1, st.vs * 4.5)), taps = Math.abs(vel) < .02 ? 1 : Math.abs(vel) < .25 ? 4 : 7;
       g.uniform1f(U("rot"), st.rot); g.uniform1f(U("vel"), vel); g.uniform1i(U("taps"), taps);
       g.uniform1f(U("N"), N); g.uniform1f(U("P"), P); g.uniform1f(U("W"), Wd); g.uniform1f(U("H"), st.H || .25);
-      g.uniform1f(U("tx"), st.tx || .7); g.uniform1f(U("cy"), st.cy || 0); g.uniform3f(U("bg"), bg[0], bg[1], bg[2]);
+      g.uniform1f(U("tx"), st.tx || .7); g.uniform1f(U("cy"), st.cy || 0); g.uniform1f(U("pxu"), st.pxu || .002); g.uniform3f(U("bg"), bg[0], bg[1], bg[2]);
       g.uniform1f(U("dark"), dark); g.uniform1f(U("intro"), 1 - Math.pow(1 - st.intro, 3)); g.uniform1f(U("lens"), RM ? 0 : .1); g.uniform1f(U("ov"), dark > .5 ? .46 : .6);
       g.uniform1f(U("tm"), (ts % 1000) * .37); g.uniform1i(U("T"), 0);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
