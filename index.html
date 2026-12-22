@@ -1942,7 +1942,7 @@ function renderMembership(){
    '<div class="mvfoot mvf"'+D(1.6)+'>'+mvLogo()+'<p class="mvnote">'+t("Not ready?")+' <button class="mbfree">'+t("The Sampler is free")+'</button></p></div>'+
   '</div></section>'+
   '<nav class="mvstrip" aria-label="'+t("Apps")+'">'+tools.map(function(c,i){return '<button data-id="'+c.id+'"><i>0'+(i+1)+'</i><b>'+esc(tcase(c.title).replace(/^BDGA /,""))+'</b><small>'+esc(c.id==="sampler"?t("Free with an account"):t(c.sub))+'</small></button>'}).join("")+'</nav>'+
-  '<section class="mvinfo"><div class="mvihd"><p class="mbk">'+t("Good to know")+'</p><h2 class="mvih">'+t("Everything about the membership,")+' <em>'+t("in six lines.")+'</em></h2></div><ol class="mvlist">'+
+  '<section class="mvinfo"><span class="bcsheen" aria-hidden="true"></span><div class="mvihd"><p class="mbk">'+t("Good to know")+'</p><h2 class="mvih">'+t("Everything about the membership,")+' <em>'+t("in six lines.")+'</em></h2></div><ol class="mvlist">'+
    [["What’s included",t("Seven apps:")+' '+tools.map(function(c){return esc(tcase(c.title).replace(/^BDGA /,""))}).join(", ")+'. '+t("The Sampler is free with any account; the other six open with the membership.")],
     ["How you pay",t("On Wompi, never on this site: card, Nequi, PSE or Bancolombia. We never see your card details.")],
     ["No auto-renewal",t("Each payment opens one month. Nothing is charged again: when it ends, the apps lock until you pay another month.")],
@@ -2001,7 +2001,7 @@ function renderAbout(){
     [["Music","music","Records pressed, released and sold by the artists themselves."],["Film","film","Prints, stills and screenings from our directors and photographers."],["Merchandise","merch","Garments and objects, made in small runs by independent designers."]].map(function(r,i){return '<button class="ab-row abr" data-go="'+r[1]+'"><i>0'+(i+1)+'</i><span class="ab-rt">'+t(r[0])+'</span><span class="ab-rd">'+t(r[2])+'</span><b>'+arr+'</b></button>'}).join("")+'</div>'+
   '<div class="ab-man ab-man2" id="abman2"><span class="ab-wm" aria-hidden="true">002</span><div class="ab-mk"><span>Nº 002</span><span>'+t("The workshop")+'</span></div><p translate="no">'+words2+'</p></div>'+
   '<div class="ab-ints"><div class="ab-lab abr">'+t("Interactive")+'</div>'+intTiles()+'</div>'+
-  '<div class="ab-man ab-con"><span class="ab-wm" aria-hidden="true">003</span><div class="ab-mk"><span>Nº 003</span><span>'+t("Contact")+'</span></div><div class="ab-cb"><p class="ab-ch abr">'+t("Write to us.")+' <em>'+t("We read everything.")+'</em></p><div class="ab-cl">'+
+  '<div class="ab-man ab-con"><span class="bcsheen" aria-hidden="true"></span><span class="ab-wm" aria-hidden="true">003</span><div class="ab-mk"><span>Nº 003</span><span>'+t("Contact")+'</span></div><div class="ab-cb"><p class="ab-ch abr">'+t("Write to us.")+' <em>'+t("We read everything.")+'</em></p><div class="ab-cl">'+
     [["General","hola@bodegacollective.net",""],["Sell with Bodega","hola@bodegacollective.net","?subject="+encodeURIComponent(t("Sell with Bodega"))],["Accounts & payments","accounts@bodegacollective.net",""]].map(function(r){return '<a class="ab-cr abr" href="mailto:'+r[1]+r[2]+'"><span class="mbk">'+t(r[0])+'</span><i></i><b>'+r[1]+'</b>'+arr+'</a>'}).join("")+'</div></div></div>';
   A.querySelector(".ab-rows").onclick=function(e){var b=e.target.closest(".ab-row");if(!b)return;var g=b.dataset.go;if(g==="music")goCat("Music");else if(g==="film")goCat("Film");else goCat("Merchandise")};
   intBind(A.querySelector(".ab-ints"));

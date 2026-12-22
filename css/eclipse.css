@@ -319,3 +319,16 @@ html .mbx .mvdr .mvbtn{justify-content:space-between;width:100%}
 .mvfoot{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-top:clamp(16px,2.4vh,22px)}
 .mvfoot .mvlogo{height:clamp(24px,3.2vh,30px);opacity:.75}
 @media (max-width:700px){.mvdeal{grid-template-columns:1fr;align-items:stretch;gap:20px}.mvdr{width:100%}.mvdl .mvpr{font-size:clamp(42px,13vw,56px)!important}}
+
+/* ══ Secciones invertidas como metal satinado ══
+   Grafito profundo con luz de estudio arriba, un filo cromado en el borde superior
+   y un reflejo diagonal que cruza despacio cada 11 s (solo transform: no repinta). Igual en los dos temas. */
+html .mvinfo,html .ab-man.ab-con{--bg:#15161A;--ink:#E8E9EC;--mute:#9A9DA4;--line:#2C2E34;
+  background:linear-gradient(90deg,transparent 4%,rgba(255,255,255,.16) 28%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.16) 72%,transparent 96%) top/100% 1px no-repeat,
+    radial-gradient(90% 70% at 50% -10%,rgba(255,255,255,.065),transparent 60%),linear-gradient(180deg,#1A1B1F 0%,#141518 55%,#111215 100%);
+  box-shadow:inset 0 -1px rgba(255,255,255,.035)}
+.mvinfo>.bcsheen,.ab-con>.bcsheen{position:absolute;top:-10%;bottom:-10%;left:0;width:min(46vw,640px);z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.025) 30%,rgba(255,255,255,.075) 48%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.075) 52%,rgba(255,255,255,.025) 70%,transparent 100%);
+  transform:translate3d(-100%,0,0) skewX(-14deg);will-change:transform;animation:bcSheen 11s cubic-bezier(.65,0,.35,1) 1.2s infinite}
+@keyframes bcSheen{0%{transform:translate3d(-110%,0,0) skewX(-14deg)}60%,100%{transform:translate3d(calc(100vw + 20%),0,0) skewX(-14deg)}}
+@media (prefers-reduced-motion:reduce){.mvinfo>.bcsheen,.ab-con>.bcsheen{display:none}}
