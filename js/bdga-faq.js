@@ -282,9 +282,9 @@
     function renderList() {
       var R = qv ? search(qv).filter(function (r) { return r.s >= 1 }).map(function (r) { return r.e }) : KB;
       if (cat !== "all") R = R.filter(function (e) { return e.c === cat });
+      list.scrollTop = 0;
       list.innerHTML = R.map(function (e) {
-        var cn = CATS.filter(function (c) { return c[0] === e.c })[0];
-        return '<details class="hlp-it" data-id="' + e.id + '"><summary><span class="hlp-c">' + esc(cn[L + 1]) + '</span><span class="hlp-qq">' + esc(e.q[L]) + '</span><i aria-hidden="true"></i></summary>' +
+        return '<details class="hlp-it" data-id="' + e.id + '"><summary><span class="hlp-qq">' + esc(e.q[L]) + '</span><i aria-hidden="true"></i></summary>' +
           '<div class="hlp-a"><div>' + linkify(esc(fill(e.a[L]))) + (e.go != null ? ' <button type="button" class="hlp-go" data-go="' + e.go + '">' + T("Ir", "Go") + ' →</button>' : '') + '</div></div></details>';
       }).join("");
       none.hidden = !!R.length;
@@ -302,7 +302,15 @@
       if (e.target.closest(".hlp-ask")) { inp.value = q(".hlp-sr input").value; inp.focus(); return }
       var s = e.target.closest(".hlp-sug button"); if (s) { ask(s.dataset.q || s.textContent); return }
     });
-    list.addEventListener("toggle", function (e) { var d = e.target; if (d.open) [].forEach.call(list.querySelectorAll("details[open]"), function (x) { if (x !== d) x.open = false }) }, true);
+    list.addEventListener("toggle", function (e) {
+      var d = e.target; if (!d.open) return;
+      [].forEach.call(list.querySelectorAll("details[open]"), function (x) { if (x !== d) x.open = false });
+      // que la respuesta abierta quede completa a la vista dentro de la lista
+      setTimeout(function () {
+        var r = d.getBoundingClientRect(), b = list.getBoundingClientRect(), over = r.bottom - (b.bottom - 36);
+        if (r.top < b.top) list.scrollTop -= b.top - r.top + 8; else if (over > 0) list.scrollTop += Math.min(over, r.top - b.top);
+      }, 30);
+    }, true);
 
     /* Chat */
     function bubble(who, html) {
