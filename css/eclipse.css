@@ -176,3 +176,8 @@ html .bm-p .bm-ac.on{border-radius:10px}
 .ab-man p{font-family:"Cormorant Garamond","Cormorant",serif!important;font-style:normal;font-weight:400}
 .ab-man p .w.i{font-family:var(--f-i);font-style:italic;font-weight:300}
 .ab-rd{text-transform:none}
+/* Collective: el manifiesto, más sobrio (tamaño contenido, interlínea amplia, palabras apagadas más visibles) */
+.ab-man p{font-size:clamp(28px,3.3vw,54px)!important;line-height:1.2;letter-spacing:-.012em;max-width:20em;text-wrap:pretty}
+.ab-man2 p{font-size:clamp(22px,2.4vw,38px)!important;line-height:1.3;max-width:24em}
+.ab-man .w{opacity:.18}
+.ab-rt{font-family:"Cormorant Garamond","Cormorant",serif!important;font-style:normal;font-weight:400;font-size:clamp(40px,6.4vw,96px);letter-spacing:-.015em}

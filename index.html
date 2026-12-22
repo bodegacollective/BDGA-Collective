@@ -267,7 +267,7 @@ html #inventory .istats{gap:1px;margin:24px 0 22px;background:var(--line);border
 html #inventory .itabs:not([hidden])+.istats{margin-top:24px}
 html #inventory .ist{gap:10px;padding:16px 18px 14px;border:0;border-radius:0;background:var(--bg)}
 html #inventory .ist span{font:400 10px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.16em}
-html #inventory .ist b{font:300 clamp(28px,2.8vw,38px)/1 "Cormorant Garamond","Cormorant",serif;font-variant-numeric:lining-nums tabular-nums}
+html #inventory .ist b{font:300 clamp(26px,2.4vw,34px)/1 var(--f-s,sans-serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 html #inventory .ist.warn{border:0}html #inventory .ist.warn b{color:#e0533f}html #inventory .ist.warn span:after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:#e0533f;vertical-align:1px}
 @media (max-width:520px){html #inventory .itabs{gap:22px}html #inventory .itabs button{flex:none}html #inventory .dhead{gap:0 14px}html #inventory .dhead .back{width:38px;height:38px}}
 .rv.rv.rv{opacity:0;transform:translateY(70px) scale(.96);filter:blur(8px);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1),filter 1.1s ease;transition-delay:var(--d,0s)}
@@ -469,7 +469,10 @@ html[data-theme="dark"] body::after{position:fixed;opacity:.055;z-index:90}
 /* ===== About ===== */
 #about{overflow:hidden}
 .ab-cta{position:relative}
-.ab-man{padding:clamp(70px,13vw,190px) clamp(16px,4vw,60px)}
+.ab-man{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3.2fr);gap:clamp(20px,4vw,72px);align-items:start;padding:clamp(70px,10vw,150px) clamp(16px,4vw,60px)}
+.ab-mk{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line);font:400 10px/1.3 var(--f-m,monospace);letter-spacing:.2em;text-transform:uppercase;color:var(--mute,var(--ink))}
+.ab-mk span:first-child{color:var(--ink)}
+@media (max-width:760px){.ab-man{grid-template-columns:1fr;gap:22px}.ab-mk{flex-direction:row;justify-content:space-between}}
 .ab-man p{font:italic 400 clamp(28px,5.2vw,76px)/1.1 "Times New Roman",Times,serif;max-width:19em;margin:0}
 .ab-man p .w.i{font-style:italic;font-weight:300}
 .ab-man2{padding-top:clamp(50px,9vw,120px);padding-bottom:clamp(40px,6vw,80px)}.ab-man2 p{font-size:clamp(22px,3.6vw,52px);max-width:22em}.ab-ints{padding-top:clamp(10px,2vw,20px)}.ab-ints>.ab-lab{padding-bottom:18px}.ab-ints .igrid{border-top:1px solid var(--ink)}.ab-man .w{opacity:.13;transition:opacity .4s ease}
@@ -616,7 +619,7 @@ html[data-theme="dark"] .evcat{background:#fff;color:#000;border-color:#fff}
 .mvrule:first-of-type{margin-top:clamp(22px,4.4vh,44px)}
 .mvprice{display:flex;align-items:baseline;gap:14px;padding:clamp(14px,2.4vh,22px) 0}
 .mvprice i{flex:1;min-width:16px;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
-.mvprice b{font:400 clamp(34px,3vw,40px)/1 var(--sr);letter-spacing:-.01em;white-space:nowrap}
+.mvprice b{font:300 clamp(30px,2.6vw,36px)/1 var(--f-s,sans-serif);letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mvprice b small{margin-left:6px;font:400 10px/1 var(--f-m,monospace);letter-spacing:.2em;color:var(--mute,var(--ink))}
 .mvgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 24px;margin-top:clamp(20px,3.6vh,36px)}
 html .mbx .mvbtn{display:inline-flex;align-items:center;gap:18px;margin:0;padding:19px 32px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg);font:500 12px/1 var(--f-s,sans-serif);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:gap .6s var(--ez),background .4s,color .4s}
@@ -701,23 +704,23 @@ html .mbx .mvbtn:hover{gap:30px;background:transparent;color:var(--ink)}
 .evst::before{content:"";width:16px;height:1px;background:var(--line)}
 .evst.live::before{width:7px;height:7px;border-radius:50%;background:#E5484D;animation:evlive 1.4s ease-in-out infinite}
 .e2h{margin:clamp(14px,2.2vh,24px) 0 0;font:400 clamp(40px,min(5vw,8vh),76px)/1.02 var(--sr);letter-spacing:-.015em;text-transform:none;text-wrap:balance}
-.e2sub{margin:clamp(6px,1vh,10px) 0 0;font:italic 300 clamp(22px,min(2.4vw,3.6vh),32px)/1.15 var(--f-i,serif);color:var(--mute,var(--ink));text-transform:none}
+.e2sub{margin:clamp(8px,1.2vh,12px) 0 0;font:400 clamp(17px,min(1.5vw,2.4vh),20px)/1.35 var(--f-s,sans-serif);letter-spacing:-.005em;color:var(--mute,var(--ink));text-transform:none}
 .evcnt{display:flex;margin-top:clamp(20px,3.4vh,34px)}
 .evcnt:empty{display:none}
 .evcnt div{padding:0 clamp(16px,2vw,26px)}.evcnt div:first-child{padding-left:0}
 .evcnt div+div{border-left:1px solid var(--line)}
-.evcnt b{display:block;font:300 clamp(34px,min(3.4vw,5.4vh),48px)/1 var(--sr);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.evcnt b{display:block;font:300 clamp(30px,min(3vw,4.8vh),42px)/1 var(--f-s,sans-serif);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .evcnt small{display:block;margin-top:8px;color:var(--mute,var(--ink));font:400 10px/1 var(--f-m,monospace);letter-spacing:.2em;text-transform:uppercase}
-.evcnt p{margin:0;font:italic 300 clamp(22px,2.2vw,28px)/1.2 var(--f-i,serif);text-transform:none}
+.evcnt p{margin:0;font:400 15px/1.5 var(--f-s,sans-serif);color:var(--mute,var(--ink));text-transform:none}
 .e2 .mvrule{margin:0}
 .e2 .mvrule.e2top{margin-top:clamp(22px,4vh,40px)}
 .e2rows{padding:6px 0}
 .e2row{display:flex;align-items:baseline;gap:14px;padding:clamp(9px,1.5vh,13px) 0;color:inherit;text-decoration:none}
 .e2row>span{flex:none}
 .e2row i{flex:1;min-width:16px;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
-.e2row b{max-width:68%;font:400 clamp(19px,min(1.7vw,2.8vh),23px)/1.25 var(--sr);text-align:right;text-transform:none}
+.e2row b{max-width:68%;font:400 clamp(15px,min(1.2vw,2vh),17px)/1.35 var(--f-s,sans-serif);letter-spacing:-.005em;font-variant-numeric:tabular-nums;text-align:right;text-transform:none}
 .e2row b small{display:block;margin-top:2px;font:300 13px/1.3 var(--f-s,sans-serif);color:var(--mute,var(--ink))}
-.e2row.e2pr b{font-size:clamp(28px,min(2.6vw,4.2vh),38px)}
+.e2row.e2pr b{font-size:clamp(19px,min(1.6vw,2.6vh),23px);font-weight:500;letter-spacing:-.015em}
 a.e2row b{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .3s}
 a.e2row:hover b{text-decoration-color:var(--ink)}
 .e2acts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:clamp(18px,2.8vh,26px) 0 0}
@@ -752,7 +755,7 @@ a.e2row:hover b{text-decoration-color:var(--ink)}
  #events:has(.evbar){padding-bottom:110px}
  .evbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
  .evbar small{display:block;color:var(--mute,var(--ink));font:400 10px/1.4 var(--f-m,monospace);letter-spacing:.16em;text-transform:uppercase}
- .evbar b{font:400 22px/1.1 var(--sr)}
+ .evbar b{font:500 17px/1.1 var(--f-s,sans-serif);letter-spacing:-.01em}
  html .mbx .evbar .mvbtn{padding:16px 22px}
 }
 @media (prefers-reduced-motion:reduce){.evpw,.evst.live::before,.evzoom{animation:none}.evposter,.evlu span,.e2acts a,.e2acts button{transition:none}}
@@ -1184,7 +1187,7 @@ function scan(){
 }
 function tr(){
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];
-  while(n=w.nextNode()){var pn=n.parentNode.nodeName;if(pn!=="SCRIPT"&&pn!=="STYLE")L.push(n)}
+  while(n=w.nextNode()){var pn=n.parentNode.nodeName;if(pn!=="SCRIPT"&&pn!=="STYLE"&&!(n.parentNode.closest&&n.parentNode.closest('[translate="no"]')))L.push(n)}
   L.forEach(function(n){var o=n.__o!==undefined?n.__o:n.nodeValue,k=o.trim();if(!Z.es.hasOwnProperty(k))return;if(n.__o===undefined)n.__o=o;n.nodeValue=lang==="es"?o.replace(k,Z.es[k]):o});
   $("q").placeholder=t("Search by title or artist");
   document.querySelectorAll("[aria-label]").forEach(function(e){var o=e.getAttribute("data-ol");if(o===null){o=e.getAttribute("aria-label");e.setAttribute("data-ol",o)}e.setAttribute("aria-label",lang==="es"&&Z.es.hasOwnProperty(o)?Z.es[o]:o)});
@@ -1959,7 +1962,7 @@ window.addEventListener("bdgaaccess",function(){if(bcH()==="#membership")mbSync(
 
 function renderAbout(){
   var A=$("about");
-  try{Object.assign(Z.es,{"Upload your work":"Sube tu trabajo","Learn how to showcase your work through Bodega":"Aprende cómo exponer tu trabajo a través de Bodega","Learn how":"Cómo hacerlo","Nº 001 — About Bodega":"Nº 001 — Sobre Bodega","the people who sell it.":"las personas que la venden.","for those who create,":"para quienes crean,","Collective":"Colectivo","Independent music, film and fashion. Made by the people who sell it.":"Música, Film y moda independientes. Hechos por quienes los venden.","Bodega Collective is a platform that brings together the work of independent musicians, filmmakers and designers.":"Bodega Collective es una plataforma que reúne el trabajo de músicos, cineastas y diseñadores independientes.","Every record, film and piece of clothing here is made by the people who sell it.":"Cada disco, película y prenda de aquí está hecha por las personas que la venden.","Three ways in":"Tres formas de entrar","Records pressed, released and sold by the artists themselves.":"Discos prensados, lanzados y vendidos por los propios artistas.","Prints, stills and screenings from our directors and photographers.":"Copias, fotogramas y proyecciones de nuestros directores y fotógrafos.","Garments and objects, made in small runs by independent designers.":"Prendas y objetos hechos en tiradas pequeñas por diseñadores independientes.","Products":"Productos","Gallery":"Galería","Photographs":"Fotografías","From the rolls":"De los rollos","Small by design":"Pequeña por diseño","We keep the shop small.":"Mantenemos la tienda pequeña.","Curated, not crowded":"Curada, no saturada","The catalog is curated, piece by piece.":"El catálogo se cura pieza por pieza.","Artists in charge":"Artistas al mando","The people who make the work run the show.":"Quienes hacen el trabajo dirigen el show.","Questions, collaborations or want to join the collective? Write to us.":"¿Preguntas, colaboraciones o quieres unirte al colectivo? Escríbenos.","Join the collective":"Únete al colectivo","Explore collections":"Explorar colecciones","Visit the shop":"Visitar la tienda","Music":"Música","Film":"Film","Merchandise":"Merch","Scroll":"Desliza"})}catch(e){}
+  try{Object.assign(Z.es,{"Upload your work":"Sube tu trabajo","Learn how to showcase your work through Bodega":"Aprende cómo exponer tu trabajo a través de Bodega","Learn how":"Cómo hacerlo","Nº 001 — About Bodega":"Nº 001 — Sobre Bodega","About Bodega":"Sobre Bodega","The workshop":"El taller","the people who sell it.":"las personas que la venden.","for those who create,":"para quienes crean,","Collective":"Colectivo","Independent music, film and fashion. Made by the people who sell it.":"Música, Film y moda independientes. Hechos por quienes los venden.","Bodega Collective is a platform that brings together the work of independent musicians, filmmakers and designers.":"Bodega Collective es una plataforma que reúne el trabajo de músicos, cineastas y diseñadores independientes.","Every record, film and piece of clothing here is made by the people who sell it.":"Cada disco, película y prenda de aquí está hecha por las personas que la venden.","Three ways in":"Tres formas de entrar","Records pressed, released and sold by the artists themselves.":"Discos prensados, lanzados y vendidos por los propios artistas.","Prints, stills and screenings from our directors and photographers.":"Copias, fotogramas y proyecciones de nuestros directores y fotógrafos.","Garments and objects, made in small runs by independent designers.":"Prendas y objetos hechos en tiradas pequeñas por diseñadores independientes.","Products":"Productos","Gallery":"Galería","Photographs":"Fotografías","From the rolls":"De los rollos","Small by design":"Pequeña por diseño","We keep the shop small.":"Mantenemos la tienda pequeña.","Curated, not crowded":"Curada, no saturada","The catalog is curated, piece by piece.":"El catálogo se cura pieza por pieza.","Artists in charge":"Artistas al mando","The people who make the work run the show.":"Quienes hacen el trabajo dirigen el show.","Questions, collaborations or want to join the collective? Write to us.":"¿Preguntas, colaboraciones o quieres unirte al colectivo? Escríbenos.","Join the collective":"Únete al colectivo","Explore collections":"Explorar colecciones","Visit the shop":"Visitar la tienda","Music":"Música","Film":"Film","Merchandise":"Merch","Scroll":"Desliza"})}catch(e){}
   var arr='<svg class="ar" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
   var man=t("Bodega Collective is a platform that brings together the work of independent musicians, filmmakers and designers.")+" "+t("Every record, film and piece of clothing here is made by the people who sell it.");
   /* recta; la frase que se resalta va en cursiva (como «for a month at a time.» en la membresía) */
@@ -1970,10 +1973,10 @@ function renderAbout(){
   var words2=wrd(t("The shop is only the doorway. Behind it, Bodega is a workshop where we forge tools for those who create, in our own streets and in every corner of the world."),t("for those who create,"));
   var seal='MADE BY THE PEOPLE WHO SELL IT • INDEPENDENT • MADE BY THE PEOPLE WHO SELL IT • INDEPENDENT • ';
   A.innerHTML=
-  '<div class="ab-man" id="abman"><p>'+words+'</p></div>'+
+  '<div class="ab-man" id="abman"><div class="ab-mk"><span>Nº 001</span><span>'+t("About Bodega")+'</span></div><p translate="no">'+words+'</p></div>'+
   '<div class="ab-rows"><div class="ab-lab abr">'+t("Three ways in")+'</div>'+
     [["Music","music","Records pressed, released and sold by the artists themselves."],["Film","film","Prints, stills and screenings from our directors and photographers."],["Merchandise","merch","Garments and objects, made in small runs by independent designers."]].map(function(r,i){return '<button class="ab-row abr" data-go="'+r[1]+'"><i>0'+(i+1)+'</i><span class="ab-rt">'+t(r[0])+'</span><span class="ab-rd">'+t(r[2])+'</span><b>'+arr+'</b></button>'}).join("")+'</div>'+
-  '<div class="ab-man ab-man2" id="abman2"><p>'+words2+'</p></div>'+
+  '<div class="ab-man ab-man2" id="abman2"><div class="ab-mk"><span>Nº 002</span><span>'+t("The workshop")+'</span></div><p translate="no">'+words2+'</p></div>'+
   '<div class="ab-ints"><div class="ab-lab abr">'+t("Interactive")+'</div>'+intTiles()+'</div>'+
   '<div class="ab-cta"><p class="abr">'+t("Upload your work")+'</p><h3 class="abr">'+t("Learn how to showcase your work through Bodega")+'</h3><div class="ab-btns abr"><button class="add" id="abx">'+t("Learn how")+'</button></div></div>';
   A.querySelector(".ab-rows").onclick=function(e){var b=e.target.closest(".ab-row");if(!b)return;var g=b.dataset.go;if(g==="music")goCat("Music");else if(g==="film")goCat("Film");else goCat("Merchandise")};
