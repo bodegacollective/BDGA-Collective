@@ -211,8 +211,8 @@ html:not([data-theme="dark"]) .mvh::before,html:not([data-theme="dark"]) .ab-man
    Acento cromado en las dos páginas; Collective lleva además el número de cada sección como marca de agua.
    Tres tonos de fondo alternados y una sección invertida por página. */
 :root{--t2:color-mix(in srgb,var(--ink) 2.5%,var(--bg));--t3:color-mix(in srgb,var(--ink) 5%,var(--bg))}
-/* sección invertida: en tema oscuro va clara (papel cálido); en tema claro va oscura */
-.mvinfo,.ab-con{--bg:#E7E5E0;--ink:#15171A;--mute:#5E6168;--line:#CFCCC5;background:var(--bg);color:var(--ink);border-top:0}
+/* sección invertida: en tema oscuro, un gris grafito más claro que el fondo; en tema claro, oscura */
+.mvinfo,.ab-con{--bg:#202226;--ink:#E6E7EA;--mute:#9C9FA5;--line:#33363C;background:var(--bg);color:var(--ink);border-top:0;box-shadow:inset 0 1px rgba(255,255,255,.05),inset 0 -1px rgba(255,255,255,.04)}
 html:not([data-theme="dark"]) .mvinfo,html:not([data-theme="dark"]) .ab-con{--bg:#0D0E10;--ink:#DADCDF;--mute:#8B8E94;--line:#25272C}
 .ab-con::before{display:none}
 .mvinfo a,.ab-con a{color:var(--ink)}
@@ -227,8 +227,7 @@ html:not([data-theme="dark"]) .mvinfo,html:not([data-theme="dark"]) .ab-con{--bg
    y un destello diagonal que pasa muy despacio. Las líneas finas usan un plateado horizontal. */
 :root{--chs:rgba(255,255,255,.75);--chv:linear-gradient(180deg,#7E8187 0%,#4A4D52 40%,#141518 52%,#55585E 64%,#8E9197 100%);--chl:linear-gradient(90deg,#9A9DA3,#4A4D53 30%,#B4B7BC 55%,#5A5D63 80%,#9A9DA3)}
 html[data-theme="dark"]{--chs:rgba(255,255,255,.95);--chv:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%);--chl:linear-gradient(90deg,#6C6F75,#F1F2F4 30%,#8B8E94 55%,#E4E6E9 80%,#6C6F75)}
-.mvinfo,.ab-con{--chs:rgba(255,255,255,.75);--chv:linear-gradient(180deg,#7E8187 0%,#4A4D52 40%,#141518 52%,#55585E 64%,#8E9197 100%);--chl:linear-gradient(90deg,#9A9DA3,#4A4D53 30%,#B4B7BC 55%,#5A5D63 80%,#9A9DA3)}
-html:not([data-theme="dark"]) .mvinfo,html:not([data-theme="dark"]) .ab-con{--chs:rgba(255,255,255,.95);--chv:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%);--chl:linear-gradient(90deg,#6C6F75,#F1F2F4 30%,#8B8E94 55%,#E4E6E9 80%,#6C6F75)}
+.mvinfo,.ab-con{--chs:rgba(255,255,255,.95);--chv:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%);--chl:linear-gradient(90deg,#6C6F75,#F1F2F4 30%,#8B8E94 55%,#E4E6E9 80%,#6C6F75)}
 .mbinv .mbk,.mvlist i,.mvstrip i,.mvh1 em,.mvih em,.mvdear,
 .ab-mk span:first-child,.ab-lab,.ab-row i,.ab-man p .w.i,.ab-ch em{
   background-image:linear-gradient(110deg,transparent 38%,var(--chs) 50%,transparent 62%),var(--chv);background-size:260% 100%,100% 100%;background-repeat:no-repeat;
