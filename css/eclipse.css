@@ -198,12 +198,12 @@ html:not([data-theme="dark"]) body::after{content:"";position:fixed;inset:0;z-in
 @keyframes bcGrain{0%{background-position:0 0}17%{background-position:-37px 21px}33%{background-position:52px -44px}50%{background-position:-18px 63px}67%{background-position:71px 9px}83%{background-position:-60px -30px}100%{background-position:0 0}}
 
 /* ── Fondo 2: luz tenue que sigue el cursor (hero de la membresía y manifiestos; no en celular) ── */
-.mvh,.ab-man{position:relative;isolation:isolate}
-.mvh::before,.ab-man::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s ease;
+.mvh,.ab-man,.mvinfo{position:relative;isolation:isolate}
+.mvh::before,.ab-man::before,.mvinfo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s ease;
   background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--ink) 7%,transparent),transparent 70%)}
 .bc-glow::before{opacity:1}
-@media (hover:none),(pointer:coarse){.mvh::before,.ab-man::before{display:none}}
-@media (prefers-reduced-motion:reduce){html body::after{animation:none!important}.mvh::before,.ab-man::before{display:none}}
+@media (hover:none),(pointer:coarse){.mvh::before,.ab-man::before,.mvinfo::before{display:none}}
+@media (prefers-reduced-motion:reduce){html body::after{animation:none!important}.mvh::before,.ab-man::before,.mvinfo::before{display:none}}
 html[data-theme="dark"] .mvh::before,html[data-theme="dark"] .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(218,220,223,.075),transparent 70%)}
 html:not([data-theme="dark"]) .mvh::before,html:not([data-theme="dark"]) .ab-man::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.85),transparent 70%)}
 
@@ -214,7 +214,6 @@ html:not([data-theme="dark"]) .mvh::before,html:not([data-theme="dark"]) .ab-man
 /* sección invertida: en tema oscuro, un gris grafito más claro que el fondo; en tema claro, oscura */
 .mvinfo,.ab-con{--bg:#202226;--ink:#E6E7EA;--mute:#9C9FA5;--line:#33363C;background:var(--bg);color:var(--ink);border-top:0;box-shadow:inset 0 1px rgba(255,255,255,.05),inset 0 -1px rgba(255,255,255,.04)}
 html:not([data-theme="dark"]) .mvinfo,html:not([data-theme="dark"]) .ab-con{--bg:#0D0E10;--ink:#DADCDF;--mute:#8B8E94;--line:#25272C}
-.ab-con::before{display:none}
 .mvinfo a,.ab-con a{color:var(--ink)}
 
 /* tonos alternados */
@@ -279,3 +278,6 @@ html:not([data-theme="dark"]) #bcglow{background:radial-gradient(closest-side,rg
 .itile .itop span{--chs:rgba(255,255,255,.95);--chv:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%)}
 .ft-nav button:hover span,.ft-nav button:focus-visible span{background:none;-webkit-text-fill-color:currentColor;color:inherit;animation:none}
 @media (prefers-reduced-motion:reduce){.ft-nav span,.elh span:first-child,.evtop,.evsec h3,.lgs h3,.lgn,.itile .itop span{animation:none}}
+
+/* Luz del cursor también en las secciones invertidas (grafito en tema oscuro, oscuras en tema claro) */
+html .mvinfo::before,html[data-theme="dark"] .ab-man.ab-con::before,html:not([data-theme="dark"]) .ab-man.ab-con::before{background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.07),transparent 70%)}
