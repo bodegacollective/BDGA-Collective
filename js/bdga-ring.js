@@ -30,7 +30,10 @@
   var RING_FS = [
     "precision highp float;varying vec2 v;",
     "uniform sampler2D T;uniform vec2 res,cells;uniform vec3 bg;",
-    "uniform float rot,vel,N,P,W,H,tx,cy,dark,intro,lens,tm;uniform int taps;",
+    "uniform float rot,vel,N,P,W,H,tx,cy,dark,intro,lens,tm,ov;uniform int taps;",
+    // cuánto cubre la pantalla en este punto (el resto deja ver el fondo de la app)
+    "float mk(vec2 s,float r){float dx=s.x*tx,y=(s.y+cy)*tx/sqrt(1.+dx*dx);float a=atan(dx)/P+r,f=a-floor(a+.5);",
+    " vec2 d=abs(vec2(f*P,y))-vec2(W*.5,H)+.03;float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-.03;return 1.-smoothstep(-2.2*tx/res.x,2.2*tx/res.x,sd);}",
     "vec3 scene(vec2 s,float r){",
     " float dx=s.x*tx,y=(s.y+cy)*tx/sqrt(1.+dx*dx);",
     " float a=atan(dx)/P+r,k=floor(a+.5),f=a-k;",
@@ -58,14 +61,14 @@
     " float av=min(abs(vel),1.),r2=dot(s,s);",
     " vec2 sb=s*(1.+(lens+av*.32)*r2);",
     " float ca=(.003+av*.05)*(.35+r2);",
-    " vec3 col=vec3(0.);float n=0.;float j=hs(v*res)-.5;",
+    " vec3 col=vec3(0.);float n=0.,al=0.;float j=hs(v*res)-.5;",
     " for(int i=0;i<7;i++){if(i>=taps)break;",
     "  float o=taps>1?((float(i)+j)/float(taps-1)-.5)*vel*.3:0.;",
-    "  col.r+=scene(sb*(1.+ca),rot+o).r;col.g+=scene(sb,rot+o).g;col.b+=scene(sb*(1.-ca),rot+o).b;n+=1.;}",
-    " col/=n;",
+    "  col.r+=scene(sb*(1.+ca),rot+o).r;col.g+=scene(sb,rot+o).g;col.b+=scene(sb*(1.-ca),rot+o).b;al+=mk(sb,rot+o);n+=1.;}",
+    " col/=n;al/=n;",
     " col*=1.-dark*.28*r2;",
     " col+=(hs(v*res+tm)-.5)*.035;",
-    " gl_FragColor=vec4(mix(bg,col,intro),1.);}"
+    " gl_FragColor=vec4(mix(bg,col,intro),mix(1.,max(ov,al),intro));}"
   ].join("\n");
 
   /* ---------- El interruptor de cromo líquido ---------- */
@@ -110,6 +113,7 @@
     var X = el("div", "bx");
     var ESC = function (x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) };
     X.innerHTML =
+      '<div class="bxbg" aria-hidden="true"><img alt=""><img alt=""></div>' +
       '<canvas class="bxc" aria-hidden="true"></canvas><div class="bxlt" aria-hidden="true"></div>' +
       '<div class="bxhud"><span class="bxst"><i></i><span class="bxstt"></span></span>' +
       '<span class="bxnm"><b></b><em></em><s></s></span>' +
@@ -128,7 +132,7 @@
     st.X = X; st.cv = q(".bxc");
 
     /* WebGL del anillo */
-    var g = ctx(st.cv, { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false }), U = null, tex = null;
+    var g = ctx(st.cv, { antialias: false, alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: false }), U = null, tex = null;
     if (g) { try { U = program(g, RING_FS) } catch (e) { free(g); g = null } }
     var LITE = !g; st.lite = LITE; if (LITE) X.classList.add("lite");
     if (g) {
@@ -223,7 +227,7 @@
       var hd = document.querySelector(".hd"), hb = hd ? Math.max(0, hd.getBoundingClientRect().height) : 68;
       X.style.setProperty("--hdh", hb + "px");
       var w = st.cv.clientWidth, h = st.cv.clientHeight; if (!w || !h) return;
-      if (LITE) { var asp0 = w / h, wd0 = asp0 > 1.05, cwl = Math.min(w * (wd0 ? .62 : .84), (h - 150) * (wd0 ? 1.5 : asp0 < .8 ? 1 : 1.25)); st.lw = cwl; X.style.setProperty("--lw", cwl + "px"); X.style.setProperty("--lh", cwl / (wd0 ? 1.5 : asp0 < .8 ? 1 : 1.25) + "px"); kick(); return }
+      if (LITE) { var asp0 = w / h, wd0 = asp0 > 1.05, cwl = Math.min(w * (wd0 ? .62 : .84), (h - 150) * (wd0 ? 1.5 : asp0 < .8 ? 1 : 1.25)), lh = cwl / (wd0 ? 1.5 : asp0 < .8 ? 1 : 1.25); st.lw = cwl; X.style.setProperty("--lw", cwl + "px"); X.style.setProperty("--lh", lh + "px"); X.style.setProperty("--tky", Math.max(14, (h / 2 - (w <= 760 ? 40 : 28) - lh / 2) / 2) + "px"); kick(); return }
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       st.cv.width = Math.round(w * dpr); st.cv.height = Math.round(h * dpr);
       g.viewport(0, 0, st.cv.width, st.cv.height);
@@ -232,6 +236,8 @@
       var tx = half / (wide ? .64 : .86);
       var maxY = (h / w) * (wide ? .76 : .62); if (Hh / tx > maxY) tx = Hh / maxY;
       st.tx = tx; st.H = Hh; st.cy = -(h / w) * (wide ? .025 : .05);
+      var Y = Hh / tx - st.cy, sy = Y; for (var it = 0; it < 6; it++) sy = Y / (1 + (RM ? 0 : .1) * sy * sy);
+      X.style.setProperty("--tky", Math.max(14, (1 - (sy * w / h + 1) / 2) * h / 2) + "px");
       var dw = half / tx * w;
       if (pa !== st.pa || wide !== st.wide || Math.abs(dw - (st.dispW || 0)) > (st.dispW || 1) * .1) { st.pa = pa; st.wide = wide; st.dispW = dw; clearTimeout(st.at); st.at = setTimeout(atlas, st.atlasOnce ? 120 : 0); st.atlasOnce = 1 }
       g.uniform2f(U("res"), st.cv.width, st.cv.height);
@@ -282,7 +288,7 @@
       g.uniform1f(U("rot"), st.rot); g.uniform1f(U("vel"), vel); g.uniform1i(U("taps"), taps);
       g.uniform1f(U("N"), N); g.uniform1f(U("P"), P); g.uniform1f(U("W"), Wd); g.uniform1f(U("H"), st.H || .25);
       g.uniform1f(U("tx"), st.tx || .7); g.uniform1f(U("cy"), st.cy || 0); g.uniform3f(U("bg"), bg[0], bg[1], bg[2]);
-      g.uniform1f(U("dark"), dark); g.uniform1f(U("intro"), 1 - Math.pow(1 - st.intro, 3)); g.uniform1f(U("lens"), RM ? 0 : .1);
+      g.uniform1f(U("dark"), dark); g.uniform1f(U("intro"), 1 - Math.pow(1 - st.intro, 3)); g.uniform1f(U("lens"), RM ? 0 : .1); g.uniform1f(U("ov"), dark > .5 ? .46 : .6);
       g.uniform1f(U("tm"), (ts % 1000) * .37); g.uniform1i(U("T"), 0);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
       var i = md(Math.round(st.rot), N); if (i !== st.idx) show(i);
@@ -293,8 +299,15 @@
     function step(d) { go(Math.round(st.tgt) + d) }
 
     /* Textos de abajo: el título rueda hacia arriba o hacia abajo */
+    var BGI = X.querySelectorAll(".bxbg img"), bgi = 0, bgv = 0;
+    function setBg(src) {
+      if (!src || BGI[bgi].getAttribute("src") === src) return; var my = ++bgv, im = new Image();
+      im.onload = function () { if (my !== bgv) return; bgi ^= 1; BGI[bgi].src = src; BGI[bgi].classList.add("on"); BGI[bgi ^ 1].classList.remove("on") };
+      im.src = src;
+    }
     function show(i) {
       st.idx = i; var a = st.o.apps[i]; ss("bc-ring", a.id);
+      clearTimeout(st.bgt); st.bgt = setTimeout(function () { setBg(a.bg || a.cover) }, st.drag ? 260 : 60);
       q(".bxnm b").textContent = a.title; q(".bxnm em").textContent = pad(i) + "/" + pad(N - 1);
       q(".bxnm s").style.setProperty("--p", ((i + 1) / N).toFixed(3));
       [].forEach.call(q(".bxtk").children, function (b, j) { b.className = j === i ? "on" : "" });
