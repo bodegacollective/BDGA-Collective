@@ -327,14 +327,14 @@ html .mvinfo,html .ab-man.ab-con{--bg:#15161A;--ink:#E8E9EC;--mute:#9A9DA4;--lin
 
 /* ══ Hero de Membership: la B del logo cruza toda la pantalla, muy tenue, detrás del texto ══
    Vector recortado del logo (img/bodega-b.svg) usado como máscara con relleno cromado.
-   Solo transform: no repinta. Va y vuelve en 46 s; quieta con «reducir movimiento». */
+   Solo transform: no repinta. Va y vuelve en 26 s, de la altura entera de la hero; quieta con «reducir movimiento». */
 .mvbmark{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
-.mvbmark i{position:absolute;top:50%;left:0;height:min(128%,1100px);aspect-ratio:568/672;margin-top:calc(min(128%,1100px) / -2);
+.mvbmark i{position:absolute;top:0;bottom:0;left:0;height:100%;aspect-ratio:502/572;
   -webkit-mask:url(../img/bodega-b.svg) center/contain no-repeat;mask:url(../img/bodega-b.svg) center/contain no-repeat;
   background:linear-gradient(160deg,#fff 0%,#8d9096 38%,#f4f5f7 52%,#6e7177 70%,#d9dbdf 100%);opacity:.045;
-  will-change:transform;animation:bcBDrift 46s cubic-bezier(.45,0,.55,1) infinite alternate}
+  will-change:transform;animation:bcBDrift 26s cubic-bezier(.45,0,.55,1) infinite alternate}
 html:not([data-theme="dark"]) .mvbmark i{background:linear-gradient(160deg,#0d0e10 0%,#55585e 45%,#1a1b1f 100%);opacity:.032}
-@keyframes bcBDrift{0%{transform:translate3d(-35%,0,0) rotate(-4deg)}100%{transform:translate3d(calc(100vw - 65%),0,0) rotate(3deg)}}
+@keyframes bcBDrift{0%{transform:translate3d(-30%,0,0)}100%{transform:translate3d(calc(100vw - 70%),0,0)}}
 @media (prefers-reduced-motion:reduce){.mvbmark i{animation:none;transform:translate3d(calc(50vw - 50%),0,0)}}
 
 /* ══ Galería · Archivo de rollos (hoja de contactos) ══
