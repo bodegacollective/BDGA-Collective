@@ -15,7 +15,7 @@ import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-JS = ["js/bdga-membership.js", "js/bdga-shop.js", "js/bdga-config.js", "js/bdga-ring.js", "js/bdga-faq.js", "js/bdga-agenda.js", "js/bdga-fx.js", "js/bdga-mercury.js", "js/bdga-home.js"]
+JS = ["js/bdga-membership.js", "js/bdga-shop.js", "js/bdga-config.js", "js/bdga-ring.js", "js/bdga-faq.js", "js/bdga-agenda.js", "js/bdga-plans.js", "js/bdga-fx.js", "js/bdga-mercury.js", "js/bdga-home.js"]
 CSS = ["css/eclipse.css"]
 # Clases que se arman con texto dinámico en el JS.
 DINAMICAS = re.compile(r"^(st-|pat\d)")
