@@ -1,11 +1,12 @@
 #!/bin/sh
 # Arma la carpeta pública de la web (dist/) solo con lo que se debe servir.
 # Lo usa Cloudflare Pages (Build command: sh build.sh · Output: dist).
-# No entran las notas internas (README, CLAUDE.md, docs/, supabase/).
+# No entran las notas internas (README, CLAUDE.md, docs/, supabase/). La carpeta functions/
+# (vista previa al compartir) la toma Cloudflare aparte; _routes.json dice dónde corre.
 set -e
 rm -rf dist
 mkdir -p dist
-cp index.html 404.html _headers _redirects dist/
+cp index.html 404.html _headers _redirects _routes.json dist/
 cp -R img js css fonts dist/
 # js/ y css/ de cada publicación viven en su propia carpeta, /v/<commit>/, y la página
 # los pide de ahí. Así un servidor de Cloudflare que todavía tenga la publicación

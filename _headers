@@ -2,6 +2,14 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  # Nadie de afuera puede meter la web dentro de su página (evita engaños de clic).
+  X-Frame-Options: SAMEORIGIN
+  # Siempre por https.
+  Strict-Transport-Security: max-age=31536000
+  # Política de contenido mínima: las apps se abren en iframes que heredan esta política, así que
+  # solo se bloquean los plugins (<object>/<embed>), que nadie usa. Más estricta rompería las apps.
+  Content-Security-Policy: object-src 'none'
+  Permissions-Policy: usb=(), serial=(), hid=(), bluetooth=(), browsing-topics=()
 
 /img/*
   Cache-Control: public, max-age=604800
