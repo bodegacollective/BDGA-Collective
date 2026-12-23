@@ -39,5 +39,6 @@ Respuestas en español. Claude mantiene la web y las apps.
   Vista previa al compartir: `functions/_middleware.js` (Cloudflare Pages Function, solo en las rutas de `_routes.json`).
 - Antes de publicar un cambio de la web: `python3 tools/revisar.py` (debe decir «Todo limpio»). Para cambios grandes,
   `node tools/probar.js base <url-de-main>` y después `comparar <url-nueva>` (capturas de todas las páginas).
+  Tras cambios de CSS: `python3 tools/limpiar_css.py` debe decir «0 de …» (si no, `--aplicar`; necesita tinycss2).
 - Agregar una app nueva: tile en `COLL` de `index.html` (id, title, sub, cover), portada en `img/`,
   repo propio y, si no es gratis, nada más: `can_open_app` ya exige membresía.

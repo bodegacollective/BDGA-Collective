@@ -2,7 +2,7 @@
 
 La web de **Bodega Collective** (tienda, galería, eventos y colectivo) y su sistema de cuentas y membresías. Es la puerta de entrada a todas las apps: cada una se abre desde **Interactive**.
 
-Todo es HTML, CSS y JS sin framework (el build solo copia y versiona los archivos). **El código de las apps no está aquí**: cada app tiene su propio repo privado y se publica en un almacenamiento privado de Supabase, que solo la entrega a quien tiene permiso.
+Todo es HTML, CSS y JS sin framework (el build copia, versiona y achica con esbuild los archivos publicados; si esbuild no está, los publica tal cual). **El código de las apps no está aquí**: cada app tiene su propio repo privado y se publica en un almacenamiento privado de Supabase, que solo la entrega a quien tiene permiso.
 
 - Sitio: `https://bodegacollective.net` (dominio comprado en Cloudflare; Cloudflare Pages, proyecto `bodega-collective`, publica `main`; cada pull request tiene su link de vista previa).
   Cloudflare corre `sh build.sh`, que arma `dist/` solo con lo público (sin README, CLAUDE.md, docs ni migraciones);
@@ -98,6 +98,7 @@ functions/_middleware.js   Cloudflare Pages Function: título, descripción e im
                            la vista previa al compartir (eventos y productos desde Supabase)
 _routes.json               En qué direcciones corre esa función (solo páginas, no archivos)
 tools/revisar.py           Revisión de código muerto, CSS e imágenes sin uso (solo lee)
+tools/limpiar_css.py       Borra del CSS las reglas que nunca pueden aplicarse (`--aplicar`; sin eso solo cuenta)
 tools/servir.py            Servidor local con las direcciones de _redirects (`servir.py 8000 dist` sirve lo publicado)
 tools/probar.js            Prueba de toda la web: 18 páginas × celular/escritorio × claro/oscuro; anota errores y
                            compara capturas (`node tools/probar.js base <url>`, cambiar, `… comparar <url>`)
