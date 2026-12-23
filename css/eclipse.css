@@ -3,10 +3,13 @@
    Grafito y plata, halo difuso, Geist + Geist Mono.
    Títulos: un solo sistema en Geist (ver «Tipografía única» al final); Cormorant solo en el logo. Sin azul.
 
-   Es una capa encima del estilo anterior, que sigue intacto dentro de
-   index.html. Para volver al estilo anterior: quitar la línea
-   <link rel="stylesheet" href="css/eclipse.css"> de index.html
-   (o ver la etiqueta de git «estilos-v1»).
+   Es una capa encima de css/base.css (se carga después). Sin !important:
+   cada regla gana por orden o por especificidad, así que para cambiar algo
+   basta una regla igual o más específica, más abajo. Solo quedan !important
+   donde algo debe ganar siempre: [hidden], movimiento reducido y el cambio
+   de tema (en base.css), el cursor propio (html.fxnc) y el texto con
+   efecto (.fxtx). Copia del estilo anterior: docs/estilos-v1/ (o la
+   etiqueta de git «estilos-v1»).
    ===================================================================== */
 
 /* ---- Fuentes (alojadas aquí, licencia OFL) ----
@@ -38,24 +41,24 @@ html[data-theme="dark"] body{background:radial-gradient(1100px 680px at 88% -8%,
 /* ---- Títulos: Geist, sin cursiva, tracking cerrado ---- */
 h1,h2{letter-spacing:-.03em}
 h1{font-weight:600}
-.info h2,.dhead h2,.line h2{font-family:var(--f-s)!important;font-style:normal!important;font-weight:500!important;text-transform:none!important;letter-spacing:-.02em!important}
+.info h2,.dhead h2,.line h2{font-family:var(--f-s);font-style:normal;font-weight:500;text-transform:none;letter-spacing:-.02em}
 .info h2{font-size:clamp(15px,1.4vw,19px)}
 .mtext p.aname{font-weight:600;letter-spacing:-.02em}
 .mtext p.dim{color:var(--mute)}
 
 /* Subtítulos de tarjetas y portadas: sin cursiva, gris tranquilo */
-.itile em,#gallery .dhead h2{font-family:var(--f-s)!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.005em!important;text-transform:none!important}
+.itile em,#gallery .dhead h2{font-family:var(--f-s);font-style:normal;font-weight:400;letter-spacing:-.005em;text-transform:none}
 .itile em{font-size:clamp(13px,1.15vw,15px);color:rgba(218,220,223,.62);margin-top:6px}
-#gallery .dhead h2{font-size:clamp(15px,1.6vw,19px);color:var(--mute)}
+#gallery .dhead h2{color:var(--mute)}
 
 /* Titulares de eventos, legal y tarjetas: Geist (sin cursiva) */
-.evcdate b,.evcs,.evcb h2,.lg h1{font-family:var(--f-s)!important;font-style:normal!important;font-weight:600!important;letter-spacing:-.035em!important}
+.evcdate b,.evcs,.evcb h2,.lg h1{font-family:var(--f-s);font-style:normal;font-weight:600;letter-spacing:-.035em}
 .itile h2{font-weight:600;letter-spacing:-.03em}
 
 /* Cursiva fina: solo como acento editorial */
 
 /* ---- Etiquetas: Geist Mono, mayúsculas, aire ---- */
-.gmeta dt,.gph figcaption,.lbc,.evtop,.evsec h3,.evcdate i,.evcv,.ups h3 em,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption{font-family:var(--f-m)!important;font-weight:400;letter-spacing:.14em}
+.gmeta dt,.gph figcaption,.lbc,.evtop,.evsec h3,.evcdate i,.evcv,.ups h3 em,.ab-lab,.ab-row i,.ist span,.grp span,.lgn,.lgs h3,.iload,.code,.ft-nav i,.itile .itop,.cur span,.sf figcaption{font-family:var(--f-m);font-weight:400;letter-spacing:.14em}
 .itile .itop{font-size:11px;text-transform:uppercase;color:rgba(218,220,223,.8)}
 .gmeta dt,.gph figcaption{color:var(--mute)}
 
@@ -162,7 +165,7 @@ html .bm-p .bm-ac.on{border-radius:10px}
 .ab-rd{text-transform:none}
 /* Collective: el manifiesto, más sobrio (tamaño contenido, interlínea amplia, palabras apagadas más visibles) */
 .ab-man p{max-width:20em;text-wrap:pretty}
-.ab-man2 p{font-size:clamp(22px,2.4vw,38px)!important;line-height:1.3;max-width:24em}
+.ab-man2 p{font-size:clamp(22px,2.4vw,38px);line-height:1.3;max-width:24em}
 .ab-man .w{opacity:.18}
 
 /* ── Celular: zonas seguras del iPhone (notch y barra de estado) y nada se sale de lado ── */
@@ -174,7 +177,7 @@ header.hd{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max
 .bm-ov{padding-top:env(safe-area-inset-top,0px)}
 
 /* ── Fondo 1: película. El grano, el parpadeo y la raya viven en #bcfilm (abajo); el grano viejo del body se apaga ── */
-html body::after{content:none!important;display:none!important}
+html body::after{content:none;display:none}
 
 /* ── Fondo 2: luz tenue que sigue el cursor (manifiestos de Collective; no en celular) ── */
 .ab-man{position:relative;isolation:isolate}
@@ -224,12 +227,9 @@ html[data-theme="dark"]{--chs:rgba(255,255,255,.95);--chv:linear-gradient(180deg
    Títulos grandes en Cormorant recta; la cursiva solo como acento (cromada); Geist para lo funcional. */
 /* Intro: recta, con la frase final en cursiva cromada */
 .wman .w.i{background-image:linear-gradient(180deg,#FFFFFF 0%,#C6C9CE 40%,#6C6F75 52%,#B2B5BA 64%,#F1F2F4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.wman small{font-family:var(--f-m)!important;font-weight:400!important;letter-spacing:.18em}
+.wman small{font-family:var(--f-m);font-weight:400;letter-spacing:.18em}
 /* Carrito y encabezados de página en serif recta */
-html #cartpage .dhead h2{font-family:"Cormorant Garamond","Cormorant",serif!important;font-weight:400!important;letter-spacing:-.025em!important;font-size:clamp(44px,5.6vw,84px);line-height:1}
 #cartbody .empty{color:var(--mute);font-size:16px}
-/* Eventos: el nombre del evento en serif, igual que su ficha */
-html .evcb h2{font-family:"Cormorant Garamond","Cormorant",serif!important;font-weight:400!important;letter-spacing:-.02em!important;font-size:clamp(30px,2.6vw,40px);line-height:1.02}
 /* Teclado: foco visible y coherente en todo lo que se puede tocar */
 a:focus-visible,[role="button"]:focus-visible,.itile:focus-visible,.rcard:focus-visible,.evc:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px;border-radius:var(--r-s)}
 
@@ -501,7 +501,6 @@ body.ixon .ft,body.ixon .banner{display:none}
 
 /* Contacto compacto: título más bajo y los tres correos en una fila de tarjetas */
 .ab-man.ab-con{padding-block:clamp(56px,6.5vw,100px)}
-.ab-con .ab-ch{font-size:clamp(26px,2.5vw,40px);line-height:1.15}
 .ab-con .ab-cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(20px,2.2vw,30px);border-top:0}
 .ab-con .ab-cr{position:relative;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 44px 18px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);transition:border-color .3s,background .3s}
 .ab-con .ab-cr i{display:none}
@@ -563,7 +562,7 @@ body.ixon .ft,body.ixon .banner{display:none}
 .hlp-m.me{align-self:flex-end;background:linear-gradient(180deg,#f4f5f6,#c9ccd1);color:#0d0e10;border-bottom-right-radius:5px}
 .hlp-m a{text-decoration:underline;text-underline-offset:3px}
 .hlp-m .hlp-go,.hlp-mail{display:inline-block;margin-top:10px}
-.hlp-mail{font:500 10px/1.4 var(--f-m);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);text-decoration:none!important}
+.hlp-mail{font:500 10px/1.4 var(--f-m);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink)}a.hlp-mail{text-decoration:none}
 .hlp-dots{display:inline-flex;gap:4px;padding:4px 0}
 .hlp-dots i{width:5px;height:5px;border-radius:50%;background:var(--mute);animation:hlpDot 1s ease-in-out infinite}
 .hlp-dots i:nth-child(2){animation-delay:.15s}.hlp-dots i:nth-child(3){animation-delay:.3s}
@@ -1129,26 +1128,26 @@ html:not([data-theme="dark"]) .pl-tb thead th i{background:var(--td)}
    ===================================================================== */
 :root{--tk:500 10px/1.4 var(--f-m);--tt:400 clamp(18px,1.6vw,24px)/1.22 var(--f-s);--td:300 clamp(22px,2.5vw,36px)/1.28 var(--f-s);--tn:400 clamp(26px,2.8vw,40px)/1.08 var(--f-s)}
 /* etiquetas */
-html .pl-k,html .rlab,html .ab-mk,html .hm-n{font:var(--tk)!important;letter-spacing:.24em!important;text-transform:uppercase}
+html .pl-k,html .rlab,html .ab-mk,html .hm-n{font:var(--tk);letter-spacing:.24em;text-transform:uppercase}
 html .rlab{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--mute)}
 html .hm-n{color:var(--mute)}html .hm-n i{color:var(--mute);opacity:.7}
 /* títulos de página y de sección */
 html body .pl-h1,html body .pl .pl-h2,html body .rhl p,html body .dhead h2,html body #cartpage .dhead h2,
 html body #account .dhead h2,html body #inventory .dhead h2,html body #evup .dhead h2,html body .lg h1,
-html body .hm-h,html body .ab-ch,html body .bm-p h2{font:var(--tt)!important;letter-spacing:-.01em!important;text-transform:none!important;font-style:normal!important}
+html body .hm-h,html body .ab-ch,html body .bm-p h2{font:var(--tt);letter-spacing:-.01em;text-transform:none;font-style:normal}
 html body .pl .pl-h2{max-width:24ch}
 html body .rhl p{color:var(--ink)}
 /* frases grandes */
-html body .hm-big,html body .ab-man p,html body .wman{font:var(--td)!important;letter-spacing:-.015em!important;text-transform:none;font-style:normal}
+html body .hm-big,html body .ab-man p,html body .wman{font:var(--td);letter-spacing:-.015em;text-transform:none;font-style:normal}
 html body .hm-big b{font-weight:300}
 /* palabras resaltadas dentro de una frase: misma letra, solo el brillo cromado */
-html body .ab-man p .w,html body .ab-man p .w.i,html body .ab-ch em,html body .wman .w.i{font-family:var(--f-s)!important;font-style:normal!important;font-weight:inherit}
+html body .ab-man p .w,html body .ab-man p .w.i,html body .ab-ch em,html body .wman .w.i{font-family:var(--f-s);font-style:normal;font-weight:inherit}
 /* nombres en fichas de detalle */
 html body #detail .dhead h2,html body #gallery .dhead h1,html body .agp-h,html body .e2h,html body .smphead h1,
-html body .evfi h2,html body .evrm h2,html body .evcb h2{font:var(--tn)!important;letter-spacing:-.02em!important;text-transform:none!important;font-style:normal!important}
+html body .evfi h2,html body .evrm h2,html body .evcb h2{font:var(--tn);letter-spacing:-.02em;text-transform:none;font-style:normal}
 /* listas de palabras grandes (Música · Film · Merch) y el pie */
-html body .ab-rt,html body .hm-tw b{font:300 clamp(30px,4vw,60px)/1 var(--f-s)!important;letter-spacing:-.03em!important;font-style:normal!important}
-html body .ft-nav span{font-family:var(--f-s)!important;font-style:normal!important;font-weight:300!important;letter-spacing:-.02em}
+html body .ab-rt,html body .hm-tw b{font:300 clamp(30px,4vw,60px)/1 var(--f-s);letter-spacing:-.03em;font-style:normal}
+html body .ft-nav span{font-family:var(--f-s);font-style:normal;font-weight:300;letter-spacing:-.02em}
 html body .evnone{font:400 15px/1.55 var(--f-s);color:var(--mute)}
-html body .evposter.evph b,html body .wc .cb b{font-family:var(--f-s)!important;font-style:normal!important;font-weight:500!important;letter-spacing:-.02em}
+html body .evposter.evph b,html body .wc .cb b{font-family:var(--f-s);font-style:normal;font-weight:500;letter-spacing:-.02em}
 html body .e2{--sr:var(--f-s)}

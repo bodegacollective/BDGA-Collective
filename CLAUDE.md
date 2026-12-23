@@ -40,5 +40,7 @@ Respuestas en español. Claude mantiene la web y las apps.
 - Antes de publicar un cambio de la web: `python3 tools/revisar.py` (debe decir «Todo limpio»). Para cambios grandes,
   `node tools/probar.js base <url-de-main>` y después `comparar <url-nueva>` (capturas de todas las páginas).
   Tras cambios de CSS: `python3 tools/limpiar_css.py` debe decir «0 de …» (si no, `--aplicar`; necesita tinycss2).
+- CSS sin `!important`: para cambiar algo, una regla igual o más específica más abajo. Solo se permite en
+  `[hidden]`, movimiento reducido, cambio de tema (`html.tt`), cursor propio (`html.fxnc`) y texto con efecto (`.fxtx`).
 - Agregar una app nueva: tile en `COLL` de `index.html` (id, title, sub, cover), portada en `img/`,
   repo propio y, si no es gratis, nada más: `can_open_app` ya exige membresía.
