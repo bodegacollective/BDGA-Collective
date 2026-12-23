@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "description": "La función de vista previa (functions/_middleware.js) solo corre en páginas; imágenes, JS y CSS salen directo.",
+  "include": ["/shop", "/shop/*", "/cart", "/checkout", "/order", "/account", "/membership", "/collective", "/about", "/gallery", "/gallery/*", "/interactive", "/interactive/*", "/events", "/events/*", "/legal/*", "/inventory"],
+  "exclude": []
+}

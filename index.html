@@ -1162,8 +1162,10 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function fmt(p){return "$"+Number(p).toLocaleString(lang==="es"?"es-CO":"en-US")}
 function img(id){id=String(id||"");return /[\/.]/.test(id)?id:window.BDGA_SHOP?window.BDGA_SHOP+id:"/_blob/"+id}
 function byId(i){return P.filter(function(p){return p.id===i})[0]}
-function cover2(p){return p.images&&p.images[1]?'<img class="cover cover2" alt="" loading="lazy" src="'+img(p.images[1])+'">':''}
-function cover(p){return p.images&&p.images[0]?'<img class="cover" alt="" decoding="async" src="'+img(p.images[0])+'">':''}
+function cover2(p){return p.images&&p.images[1]?'<img class="cover cover2" alt="" loading="lazy" decoding="async" src="'+imgS(p.images[1])+'" data-full="'+img(p.images[1])+'" onerror="if(this.dataset.full&&this.src!==this.dataset.full)this.src=this.dataset.full">':''}
+/* En las cuadrículas va la copia chica de la foto (<id>_s, la sube bdga-shop.js); si no existe, la grande. */
+function imgS(id){var u=img(id);return /[\/.]/.test(String(id||""))?u:u+"_s"}
+function cover(p){return p.images&&p.images[0]?'<img class="cover" alt="" loading="lazy" decoding="async" src="'+imgS(p.images[0])+'" data-full="'+img(p.images[0])+'" onerror="if(this.dataset.full&&this.src!==this.dataset.full)this.src=this.dataset.full">':''}
 function st(p){return p.stock<=0?"Sold out":p.stock<=3?"Low stock":"In stock"}
 function pruneCart(){if(!P.length)return;var ch=false;for(var k in cart){var p=byId(k);if(!p||p.stock<=0){delete cart[k];ch=true}else if(cart[k]>p.stock){cart[k]=p.stock;ch=true}}if(ch)badge()}
 function calc(){P.forEach(function(p){p.stock=Math.max(0,(p.raw||0)-(sold[p.id]||0))})}
@@ -1671,7 +1673,21 @@ function route(keep){
   if(ac)renderAccount();
   if(cf)renderDone();
   if(!keep){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)});seen={}}
+  bcTitle(h);
   tr();
+}
+/* Título de la pestaña según la página (el de compartir lo pone functions/_middleware.js en el servidor). */
+function bcTitle(h){
+  var B="Bodega Collective",x="",o;
+  try{
+    if(h.indexOf("p-")===0){o=byId(h.slice(2));x=o?o.name+(o.artist?" · "+o.artist:""):t("Shop")}
+    else if(h.indexOf("e-")===0){o=EVENTS.filter(function(e){return e.id===h.slice(2)})[0];x=o?o.title:t("Events")}
+    else if(h.indexOf("c-")===0){o=collById(h.slice(2));x=o?(typeof tcase==="function"?tcase(o.title):o.title):t("Gallery")}
+    else if(h.indexOf("legal-")===0){o=LEGAL[h.slice(6)];x=o?o[lang==="es"?"es":"en"][0]:""}
+    else x={"":t("Shop"),cart:t("Cart"),checkout:t("Checkout"),order:t("Order"),account:t("Account"),membership:t("Membership"),about:t("Collective"),collections:t("Gallery"),interactive:t("Interactive"),events:t("Events"),inventory:t("Inventory"),"upload-event":t("Events")}[h]||"";
+  }catch(e){x=""}
+  x=String(x||"").replace(/\s+/g," ").trim();
+  document.title=x?x+" · "+B:B;
 }
 
 var COLL=[

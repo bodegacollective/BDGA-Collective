@@ -127,16 +127,18 @@
     doc: function (path) { var p = split(path); return docRef(p[0], p[1]); }
   };
 
-  /* Fotos: se achican en el navegador (máx. 1600 px, WebP) antes de subirlas. */
-  async function shrink(f) {
+  /* Fotos: se achican en el navegador (máx. 1600 px, WebP) antes de subirlas. Además se sube
+     una copia chica (<id>_s, máx. 720 px) para las cuadrículas de la tienda. */
+  async function shrink(f, max, q) {
+    max = max || 1600; q = q || 0.85;
     if (!/^image\/(jpeg|png|webp)$/.test(f.type) || !window.createImageBitmap) return f;
     try {
-      var bm = await createImageBitmap(f), s = Math.min(1, 1600 / Math.max(bm.width, bm.height));
-      if (s === 1 && f.size < 900000) return f;
+      var bm = await createImageBitmap(f), s = Math.min(1, max / Math.max(bm.width, bm.height));
+      if (s === 1 && f.size < (max < 1000 ? 250000 : 900000)) return f;
       var cv = document.createElement("canvas");
       cv.width = Math.round(bm.width * s); cv.height = Math.round(bm.height * s);
       cv.getContext("2d").drawImage(bm, 0, 0, cv.width, cv.height);
-      var b = await new Promise(function (ok) { cv.toBlob(ok, "image/webp", 0.85); });
+      var b = await new Promise(function (ok) { cv.toBlob(ok, "image/webp", q); });
       return b && b.size < f.size ? b : f;
     } catch (e) { return f; }
   }
@@ -148,6 +150,10 @@
     upload: async function (f) {
       var c = await sb(), b = await shrink(f), id = rid();
       check(await c.storage.from("shop").upload(id, b, { contentType: b.type || f.type, cacheControl: "31536000", upsert: false }));
+      try {
+        var sm = await shrink(f, 720, 0.8);
+        await c.storage.from("shop").upload(id + "_s", sm, { contentType: sm.type || f.type, cacheControl: "31536000", upsert: false });
+      } catch (e) { /* sin copia chica la tienda usa la grande */ }
       return { id: id };
     }
   };
