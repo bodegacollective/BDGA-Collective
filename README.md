@@ -2,7 +2,7 @@
 
 La web de **Bodega Collective** (tienda, galería, eventos y colectivo) y su sistema de cuentas y membresías. Es la puerta de entrada a todas las apps: cada una se abre desde **Interactive**.
 
-Todo es HTML, CSS y JS sin build. **El código de las apps no está aquí**: cada app tiene su propio repo privado y se publica en un almacenamiento privado de Supabase, que solo la entrega a quien tiene permiso.
+Todo es HTML, CSS y JS sin framework (el build solo copia y versiona los archivos). **El código de las apps no está aquí**: cada app tiene su propio repo privado y se publica en un almacenamiento privado de Supabase, que solo la entrega a quien tiene permiso.
 
 - Sitio: `https://bodegacollective.net` (dominio comprado en Cloudflare; Cloudflare Pages, proyecto `bodega-collective`, publica `main`; cada pull request tiene su link de vista previa).
   Cloudflare corre `sh build.sh`, que arma `dist/` solo con lo público (sin README, CLAUDE.md, docs ni migraciones);
@@ -69,27 +69,38 @@ La web abre cada app en un iframe con `<base href=".../object/public/assets/<app
 ## Archivos
 
 ```
-index.html                 La web
+index.html                 La web: solo el esqueleto de las páginas (el código está en css/ y js/)
 404.html                   Página de error
-css/eclipse.css            Estilo Eclipse (capa encima del CSS de index.html)
+css/base.css               Estilo base de toda la web
+css/eclipse.css            Estilo Eclipse (capa encima de base.css); al final, la «Tipografía única»
 fonts/                     Geist, Geist Mono, Cormorant y Cormorant Italic (OFL)
 img/                       Fotos de los rollos (r1-…, r2-…, r3-…), flyer, portadas de las apps (tool-*.jpg),
                            logos, loader e intro; img/hm/ (tiras de la homepage) e img/thumb/ (portadas chicas)
+js/bdga-app.js             La web: rutas, tienda, carrito, galería, eventos, colectivo, idioma y tema.
+                           Carga bajo demanda (función lz) ring, agenda, plans y faq: solo cuando
+                           la página los necesita, y los demás en segundo plano después
+js/bdga-intro.js           La intro (billetera de entrada)
 js/bdga-home.js            Homepage (/): tienda, manifiesto, galería y colectivo
 js/bdga-mercury.js         Portada de la homepage: cromo líquido (WebGL propio)
 js/bdga-fx.js              Efectos de cromo líquido del resto de la web (cursor, títulos, pie, galería, llave)
 js/bdga-ring.js            Interactive: la pantalla de apps
 js/bdga-agenda.js          Eventos: la agenda de vidrio
 js/bdga-faq.js             Ayuda y preguntas frecuentes
+js/bdga-plans.js           Membresía: las tarjetas de los planes
 js/bdga-config.js          URL de Supabase y llave pública (publishable): pública por diseño
 js/bdga-membership.js      Panel de cuenta, membresías, pagos, pantallas de acceso y carga de apps
 js/bdga-shop.js            Conecta la tienda con Supabase
 js/supabase-2.119.2.js     Cliente oficial de Supabase (MIT)
 supabase/migrations/       Base de datos: membresías, respaldos, archivos públicos, tienda y pagos
 supabase/functions/        wompi-webhook (avisos de pago de Wompi)
-build.sh, _headers         Arman y configuran lo que publica Cloudflare Pages
+build.sh, _headers         Arman y configuran lo que publica Cloudflare Pages (cabeceras de seguridad en _headers)
+functions/_middleware.js   Cloudflare Pages Function: título, descripción e imagen de cada página para
+                           la vista previa al compartir (eventos y productos desde Supabase)
+_routes.json               En qué direcciones corre esa función (solo páginas, no archivos)
 tools/revisar.py           Revisión de código muerto, CSS e imágenes sin uso (solo lee)
-tools/servir.py            Servidor local con las direcciones de _redirects
+tools/servir.py            Servidor local con las direcciones de _redirects (`servir.py 8000 dist` sirve lo publicado)
+tools/probar.js            Prueba de toda la web: 18 páginas × celular/escritorio × claro/oscuro; anota errores y
+                           compara capturas (`node tools/probar.js base <url>`, cambiar, `… comparar <url>`)
 docs/                      Mapa de la web y copia del estilo anterior (estilos-v1/)
 ```
 
