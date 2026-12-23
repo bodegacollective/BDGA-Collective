@@ -104,7 +104,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-of
 input[type=radio]{width:auto}
 .oh{margin:36px 0 8px;font-size:20px}
 .ost{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.ost select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);color:var(--ink)}.owarn{color:#c0392b;font-size:12px;font-weight:600}.ocx{opacity:.55}
-.morow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.morow span{opacity:.7}.mst{font-weight:600;opacity:1!important}.st-cancelled{color:#c0392b}.st-shipped,.st-delivered,.st-paid{color:#2e7d32}
+.morow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.morow span{opacity:.7}.mst{font-weight:600}.morow .mst{opacity:1}.st-cancelled{color:#c0392b}.st-shipped,.st-delivered,.st-paid{color:#2e7d32}
 .orow{display:grid;grid-template-columns:1fr 1.4fr 1.4fr 1.4fr 1fr;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 @media (max-width:900px){.orow{grid-template-columns:1fr}}
 :root{--bh:52px}
@@ -228,7 +228,6 @@ html #inventory .dhead .back:hover{border-color:var(--ink);transform:translateX(
 html #inventory .dhead .back svg{width:18px;height:18px}
 html #inventory .dhead>div{display:flex;flex-direction:column;gap:8px}
 html #inventory .dhead>div:before{content:"Bodega Collective — Admin";font:400 10px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;opacity:.55}
-html #inventory .dhead h2{font-size:clamp(34px,4.2vw,56px);line-height:.95}
 html #inventory .itabs{display:flex;gap:28px;width:100%;margin:clamp(18px,2.4vw,30px) 0 0;border:0;border-bottom:1px solid var(--line)}
 html #inventory .itabs button{position:relative;flex:none;padding:0 0 14px;border:0;border-radius:0;background:none;box-shadow:none;font:500 14px/1 inherit;color:color-mix(in srgb,var(--ink) 55%,var(--bg));transition:color .3s}
 html #inventory .itabs button:hover{color:var(--ink)}
@@ -239,7 +238,7 @@ html #inventory .itabs em{font:400 11px/1 "Geist Mono",ui-monospace,monospace;ma
 html #inventory .istats{gap:1px;margin:24px 0 22px;background:var(--line);border:1px solid var(--line)}
 html #inventory .itabs:not([hidden])+.istats{margin-top:24px}
 html #inventory .ist{gap:10px;padding:16px 18px 14px;border:0;border-radius:0;background:var(--bg)}
-html #inventory .ist span{font:400 10px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.16em}
+html #inventory .ist span{font:400 10px/1.3 var(--f-m);letter-spacing:.16em}
 html #inventory .ist b{font:300 clamp(26px,2.4vw,34px)/1 var(--f-s,sans-serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 html #inventory .ist.warn{border:0}html #inventory .ist.warn b{color:#e0533f}html #inventory .ist.warn span:after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:#e0533f;vertical-align:1px}
 @media (max-width:520px){html #inventory .itabs{gap:22px}html #inventory .itabs button{flex:none}html #inventory .dhead{gap:0 14px}html #inventory .dhead .back{width:38px;height:38px}}
@@ -332,14 +331,14 @@ header.hd{grid-template-columns:auto 1fr auto;grid-template-areas:"logo nav tool
 .lb img{max-width:92vw;max-height:86vh;object-fit:contain}
 .lb button{color:#fff;position:absolute;border:0;font-size:28px;padding:12px 16px;line-height:1}
 .lb button:hover{border:0;opacity:.7}
-.lbx{right:8px}.lbn{right:8px;top:50%;transform:translateY(-50%);font-size:44px!important}.lbp{left:8px;right:auto}
+.lbx{right:8px}.lbn{right:8px;top:50%;transform:translateY(-50%)}.lb .lbn{font-size:44px}.lbp{left:8px;right:auto}
 .lbc{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ccc;font-size:12px}
 @media (max-width:700px){.hd .hnav{gap:20px}}
 
 #gallery .dhead{align-items:center;gap:16px 20px}
 #gallery .dhead>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
 #gallery .dhead h1{position:static;margin:0}
-#gallery .dhead h2{position:static;margin:0;font:400 clamp(18px,2.4vw,30px)/1.15 "Times New Roman",serif}
+#gallery .dhead h2{position:static;margin:0}
 .gal{grid-template-columns:1fr 1fr}
 .gph{max-width:none}
 @media (max-width:700px){.gph figcaption{font-size:10px}}
@@ -365,7 +364,7 @@ html[data-theme="dark"] .hd #aboutlink.on{color:var(--bg)}
 .gph{overflow:hidden}
 .hd .hnav button,.hd #aboutlink{position:relative}
 @media (min-width:821px){
-.hd .hnav button{border-bottom:0!important;transition:color .25s}
+.hd .hnav button{border-bottom:0;transition:color .25s}
 .hd .hnav button::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:2px;background:currentColor;transition:right .45s cubic-bezier(.16,1,.3,1)}
 .hd .hnav button:hover::after,.hd .hnav button.on::after{right:0}
 }
@@ -385,11 +384,10 @@ body.hascur [data-cur] button:not(.rcard){cursor:pointer}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
 .banner,.intro,.lb,.strip{position:relative}
 .intro,.lb{position:fixed}
-.banner::after,.intro::after,.lb::after,.strip::after,html[data-theme="dark"] body::after{content:"";position:absolute;inset:-60%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;opacity:.13;mix-blend-mode:screen;pointer-events:none;animation:grain .9s steps(1) infinite}
+.banner::after,.intro::after,.lb::after,.strip::after{content:"";position:absolute;inset:-60%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;opacity:.13;mix-blend-mode:screen;pointer-events:none;animation:grain .9s steps(1) infinite}
 .intro::after{opacity:.16}
 .lb::after{position:fixed;inset:-60%}
-html[data-theme="dark"] body::after{position:fixed;opacity:.055;z-index:90}
-@media (max-width:700px){.banner::after,.intro::after,.lb::after,.strip::after,html[data-theme="dark"] body::after{background-size:160px 160px}}
+@media (max-width:700px){.banner::after,.intro::after,.lb::after,.strip::after{background-size:160px 160px}}
 /* gallery view menu */
 .dhead .gview{position:relative;margin-left:auto;align-self:flex-start;flex:none;min-width:0}
 .dhead .gview .menu{flex:none;min-width:150px}
@@ -707,7 +705,7 @@ a.e2row:hover b{text-decoration-color:var(--ink)}
 .upact button{flex:1;padding:8px;border:1px solid #000;background:#fff;color:#000;font:inherit;font-size:13px;cursor:pointer}
 .upwarn{position:absolute;left:0;right:0;top:0;margin:0;padding:6px 8px;background:#f0b84a;color:#000;opacity:1;font-size:11px}
 .uphint{font-size:12px;opacity:.65;margin:8px 0 0}
-.bad{border-color:#c0392b!important;outline:2px solid #c0392b!important;outline-offset:-1px}
+.bad{outline-offset:-1px}.bad,.bad:focus,.up .bad,.up .bad:focus{border-color:#c0392b;outline:2px solid #c0392b}
 .upv{position:sticky;top:96px}
 .upvt{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font:400 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .upseg{display:flex;border:1px solid var(--ink)}
@@ -770,7 +768,7 @@ button{text-transform:capitalize}
 /* events admin */
 @media (min-width:901px){.irow.ev{grid-template-columns:24px 56px minmax(0,2fr) 1fr 1fr 1fr 1fr 250px}}
 .irow.ev .ith{background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
-.irow.ev .mst{font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.1em;margin-left:6px}
+.irow.ev .mst{font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-left:6px}
 .itabs{display:flex;margin:12px 0 16px;width:max-content;max-width:100%}
 .itabs button{padding:10px 22px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);cursor:pointer}
 .itabs{border:0;gap:8px}
@@ -782,10 +780,10 @@ button{text-transform:capitalize}
 @media (max-width:360px){.hd .hnav #shopnow,.hd .hnav #colllink,.hd .hnav #intlink,.hd .hnav #evlink,.hd .hnav #mblink,.hd .hnav #aboutlink{font-size:8px;letter-spacing:.06em}}
 
 /* ---------- intro wallet stack (after the B loader) ---------- */
-.intro.on .ibg{opacity:0!important}
+.intro.on .ibg{opacity:0}
 .intro::after{transition:opacity 1.2s ease}
-.intro.on::after{opacity:.05!important}
-.intro .ibox{display:none!important}
+.intro.on::after{opacity:.05}
+.intro .ibox{display:none}
 #wfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
 .intro.on #wfx{opacity:1}
 .wl{--cw:min(380px,88vw);--ch:calc(var(--cw)*.64);--strip:calc(var(--cw)*.118);position:relative;width:var(--cw);height:var(--wh,600px);perspective:1400px;opacity:0;pointer-events:none;transition:opacity .5s ease;font-family:"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -820,26 +818,25 @@ button{text-transform:capitalize}
 .ws .bc{display:flex;justify-content:space-between;align-items:stretch;height:34px;margin:16px 0 6px}
 .ws .bc i{display:block;background:#fff;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,1.2,.3,1)}
 .wl.open .ws .bc i{transform:scaleY(1)}
-.ws .code{text-align:center;font:600 9px/1 "Courier New",ui-monospace,monospace;letter-spacing:.3em;color:#6d6d6d}
+.ws .code{text-align:center;font:600 9px/1 var(--f-m);letter-spacing:.3em;color:#6d6d6d}
 .ws .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:12px 14px;background:#fff;color:#000;border:0;border-radius:8px;font:800 11px/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .45s ease .32s,transform .55s cubic-bezier(.2,1,.3,1) .32s,background .2s}
 .wl.open .ws .go{opacity:1;transform:none}
 .ws .go:hover{background:#e9e9e9}
 .ws .go svg{width:14px;height:14px}
 .whint{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);font:600 10px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.32);opacity:0;transition:opacity 1s ease 1.6s;white-space:nowrap;pointer-events:none}
 .intro.on .whint{opacity:1}
-.intro.on .wl.open~.whint{opacity:0;transition-delay:0s}
+.intro.on:not(.man) .wl.open:not(.dealing)~.whint{opacity:0;transition-delay:0s}
 .wskip{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));background:none;border:0;color:rgba(255,255,255,.45);font:700 10px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:10px;cursor:pointer;opacity:0;transition:opacity .8s ease 1.2s,color .2s}
 .intro.on .wskip{opacity:1}
 .wskip:hover{color:#fff}
-@media (prefers-reduced-motion:reduce){.wc,.ws,.ws *{transition:none!important;animation:none!important}}
 .wl.dealing .wc{pointer-events:none}
-.wl.dealing~.whint{opacity:0!important}
+.wl.dealing~.whint{opacity:0}
 /* Collective manifesto: lights up word by word after the B loader, before the cards */
 .wman{position:absolute;left:50%;top:50%;width:min(86vw,15.5em);transform:translate(-50%,-50%);z-index:5;margin:0;color:#fff;text-align:left;opacity:0;pointer-events:none;transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter .8s ease}
 .wman small{display:block;margin-bottom:22px;font:700 10px/1 "Helvetica Neue",Arial,sans-serif;font-style:normal;text-transform:uppercase;opacity:0;transition:opacity .6s ease}
 .wman .w{opacity:.13;transition:opacity .45s ease}
 .wman .w.lit{opacity:1}
-.intro.on.man .wman{opacity:1;pointer-events:auto;cursor:pointer}
+.intro.on.man .wman{cursor:pointer}.intro.on.man .wman:not(.gone){opacity:1;pointer-events:auto}
 .intro.on.man .wman small{opacity:.55}
-.wman.gone{opacity:0!important;transform:translate(-50%,calc(-50% - 36px));filter:blur(6px);pointer-events:none!important}
-.intro.man .wl,.intro.man .whint{opacity:0!important;pointer-events:none!important}
+.wman.gone{opacity:0;transform:translate(-50%,calc(-50% - 36px));filter:blur(6px);pointer-events:none}
+.intro.man .wl,.intro.man .whint{opacity:0;pointer-events:none}
