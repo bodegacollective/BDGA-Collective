@@ -15,8 +15,8 @@ import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-JS = ["js/bdga-membership.js", "js/bdga-shop.js", "js/bdga-config.js", "js/bdga-ring.js", "js/bdga-faq.js", "js/bdga-agenda.js", "js/bdga-plans.js", "js/bdga-fx.js", "js/bdga-mercury.js", "js/bdga-home.js"]
-CSS = ["css/eclipse.css"]
+JS = ["js/bdga-app.js", "js/bdga-intro.js", "js/bdga-membership.js", "js/bdga-shop.js", "js/bdga-config.js", "js/bdga-ring.js", "js/bdga-faq.js", "js/bdga-agenda.js", "js/bdga-plans.js", "js/bdga-fx.js", "js/bdga-mercury.js", "js/bdga-home.js"]
+CSS = ["css/base.css", "css/eclipse.css"]
 # Clases que se arman con texto dinámico en el JS.
 DINAMICAS = re.compile(r"^(st-|pat\d)")
 # Galerías: img/rN-XX.jpg se generan con un bucle (ver COLL en index.html).
@@ -41,7 +41,8 @@ def usado(token, texto):
 # 1. Funciones sin uso
 for nombre, src in [("index.html", code)] + [(p, read(p)) for p in JS]:
     fns = set(re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", src))
-    muertas = sorted(f for f in fns if len(re.findall(r"(?<![\w$.])" + re.escape(f) + r"(?![\w$])", src)) <= 1)
+    # se cuenta en todo el código: una función de un archivo puede usarse desde otro
+    muertas = sorted(f for f in fns if len(re.findall(r"(?<![\w$.])" + re.escape(f) + r"(?![\w$])", code + js)) <= 1)
     if muertas:
         problemas += len(muertas)
         print(f"[funciones sin uso] {nombre}: {', '.join(muertas)}")

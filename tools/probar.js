@@ -104,6 +104,8 @@ async function comparar(b, a, n) {
     let err = [];
     p.on("pageerror", e => err.push(e.message));
     p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|net::ERR|status of 40[14]/.test(m.text())) err.push(m.text()) });
+    /* archivos propios que no cargan (una imagen o un JS con la ruta mal) */
+    p.on("response", r => { const u = r.url(); if (r.status() >= 400 && u.startsWith(BASE) && !/\/no-existe$/.test(u)) err.push(r.status() + " " + u.slice(BASE.length)) });
     for (const r of rutas) {
       err = [];
       const nombre = [vn, tema, (r || "home").replace(/[\/]/g, "_")].join("-") + ".png";
